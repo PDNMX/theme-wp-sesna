@@ -283,12 +283,6 @@
     display: flex;
     flex-direction: column;
     box-shadow: var(--sesna-card-shadow);
-    transition: box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out;
-}
-
-.pna-group-card:hover {
-    box-shadow: var(--sesna-card-shadow-hover);
-    border-color: var(--pguinda300, #CE92A6);
 }
 
 .cp-admin-card {

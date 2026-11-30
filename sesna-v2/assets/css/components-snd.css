@@ -142,23 +142,11 @@
 
 /* ============================================================
    BLOQUE 6 — Sistema de Cards unificado SND v1
-   Estándar de hover, sombra y transición para todas las cards del sitio.
-   Las clases específicas de cada página extienden estas reglas base.
+   Regla: Las cards informativas, contenedores o filas con botón interno
+   (.boton__*) NO llevan efecto hover flotante. Solo las cards que son
+   en sí mismas enlaces o disparadores interactivos (<a>, [role="tab"],
+   [role="button"], .enlace--expandido) se elevan al pasar el cursor.
    ============================================================ */
-
-/* Base card — usada por todos los cards interactivos */
-
-[class*="-card"]:not([class*="card__"]):not([class*="card-"]) {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-    will-change: transform;
-}
-
-/* Hover estándar SND: elevación sutil + sombra */
-
-[class*="-card"]:not([class*="card__"]):not([class*="card-"]):hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(97, 18, 50, 0.12) !important;
-}
 
 /* Contenedor de documentos descargables */
 
@@ -1521,7 +1509,9 @@ nav.navbar .container {
     border-bottom: 1px solid var(--neutro400);
 }
 
-/* Tarjeta de Sesión/Resolución — SND UI Kit (Cards *: 12022:57247 / 37597:51336) */
+/* Tarjeta de Sesión/Resolución — SND UI Kit (Cards *: 12022:57247 / 37597:51336)
+   Nota: El evento clicable vive en su botón interno (.boton__fantasma), por lo que
+   la card contenedora no lleva efecto hover flotante. */
 
 .tx-comite-card {
     display: flex;
@@ -1532,11 +1522,6 @@ nav.navbar .container {
     border: var(--sesna-card-border);
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
-    transition: box-shadow 0.15s ease-in-out;
-}
-
-.tx-comite-card:hover {
-    box-shadow: var(--sesna-card-shadow-hover);
 }
 
 .tx-comite-card-date {
@@ -2722,11 +2707,6 @@ select.tx-comite-filter-control:disabled {
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
     overflow: hidden;
-    transition: box-shadow 0.15s ease-in-out;
-}
-
-.tx-oc-card:hover {
-    box-shadow: var(--sesna-card-shadow-hover);
 }
 
 /* ── page-presupuestacion ─────────────────────── */

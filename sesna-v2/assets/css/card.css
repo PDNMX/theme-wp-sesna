@@ -100,9 +100,16 @@
     outline-offset: 2px;
 }
 
-/* Sin elevación al pasar el cursor (cards informativas) */
-.sesna-card--estatica:hover,
-.sesna-card--estatica:focus-within {
+/* Sin elevación al pasar el cursor (cards informativas o sin evento clicable propio) */
+.sesna-card.sesna-card--estatica,
+.sesna-card:not(a):not([role="button"]):not([role="tab"]):not(:has(.enlace--expandido)) {
+    --sesna-card-lift: 0px;
+}
+
+.sesna-card.sesna-card--estatica:hover,
+.sesna-card.sesna-card--estatica:focus-within,
+.sesna-card:not(a):not([role="button"]):not([role="tab"]):not(:has(.enlace--expandido)):hover,
+.sesna-card:not(a):not([role="button"]):not([role="tab"]):not(:has(.enlace--expandido)):focus-within {
     transform: none;
     box-shadow: var(--sesna-card-shadow);
 }

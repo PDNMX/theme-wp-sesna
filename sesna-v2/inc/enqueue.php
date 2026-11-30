@@ -167,6 +167,10 @@ function sesna_template_scripts_map()
 			'src'       => '/script/diseno-pna.js',
 			'templates' => array('page-diseno-pna.php'),
 		),
+		'sesna-politica-nacional-anticorrupcion' => array(
+			'src'       => '/script/politica-nacional-anticorrupcion.js',
+			'templates' => array('page-politica-nacional-anticorrupcion.php'),
+		),
 		'sesna-implementacion-pna' => array(
 			'src'       => '/script/implementacion-pna.js',
 			'templates' => array('page-programa-implemetancion-pna.php'),
@@ -286,11 +290,6 @@ function sesna_theme_scripts()
 
 	if (is_page('transparencia')) {
 		wp_enqueue_script('transparencia-script', get_theme_file_uri('/script/transparencia.js'), array(), wp_get_theme()->get('Version'), true);
-	}
-
-	if (is_page('politica-nacional-anticorrupcion')) {
-		wp_enqueue_script('d3-script', 'https://d3js.org/d3.v4.min.js', array(), 'v4', true);
-		wp_enqueue_script('pna-script', get_theme_file_uri('/script/pna.js'), array('d3-script'), wp_get_theme()->get('Version'), true);
 	}
 
 	if (is_page_template('page-derechos-humanos.php') || is_page('derechos-humanos-y-perspectiva-de-genero')) {

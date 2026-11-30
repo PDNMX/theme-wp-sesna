@@ -32,7 +32,7 @@
     line-height: 1.4;
 }
 
-/* Tarjetas de Estadísticas (Sesiones, Acuerdos, Recomendaciones, Exhortos) */
+/* Tarjetas de Estadísticas (Sesiones, Acuerdos, Recomendaciones, Exhortos) — Informativas (sin evento onclick) */
 
 .ocn-stat-card {
     background-color: var(--sesna-card-bg);
@@ -46,12 +46,6 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ocn-stat-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--sesna-card-shadow-hover);
 }
 
 .tx-oc-card__main {

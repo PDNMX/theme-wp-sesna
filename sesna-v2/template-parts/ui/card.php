@@ -52,8 +52,9 @@ $icon      = isset($args['icon']) ? (string) $args['icon'] : '';
 $icon_img  = isset($args['icon_img']) ? (string) $args['icon_img'] : '';
 $icon_alt  = isset($args['icon_alt']) ? (string) $args['icon_alt'] : '';
 $action    = isset($args['action']) && is_array($args['action']) ? $args['action'] : null;
-$class     = 'sesna-card' . ( !empty($args['class']) ? ' ' . $args['class'] : '' );
 $attrs     = isset($args['attrs']) && is_array($args['attrs']) ? $args['attrs'] : array();
+$is_interactive = ( $tag === 'a' ) || ( $stretched && $href !== '' ) || isset( $attrs['role'] );
+$class     = 'sesna-card' . ( ! $is_interactive ? ' sesna-card--estatica' : '' ) . ( !empty($args['class']) ? ' ' . $args['class'] : '' );
 
 $new_window = ( $target === '_blank' );
 $link_attrs = '';

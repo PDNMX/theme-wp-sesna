@@ -87,7 +87,8 @@
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-/* Tarjetas compactas horizontales (Componente SND "Card": neutro100/neutro400/16px/dropLV1) */
+/* Tarjetas compactas horizontales (Componente SND "Card": neutro100/neutro400/16px/dropLV1).
+   Nota: Contienen enlaces o botones internos, por lo que la tarjeta contenedora no flota en hover. */
 
 .page-pna .pna-doc-card-compact,
 .page-pna-diseno .pna-accordion-card {
@@ -96,7 +97,6 @@
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
     padding: 16px;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 @media (min-width: 640px) {
@@ -104,15 +104,6 @@
     .page-pna-diseno .pna-accordion-card {
         padding: 24px;
     }
-}
-
-.page-pna .pna-doc-card-compact:hover {
-    box-shadow: var(--sesna-card-shadow-hover);
-    transform: translateY(-2px);
-}
-
-.page-pna .pna-doc-card-compact:hover .pna-guinda-icon-box {
-    transform: scale(1.05);
 }
 
 .page-pna .pna-anexo-link {

@@ -30,14 +30,14 @@ get_header();
     </section>
 
     <!-- Documento principal: portada + descarga -->
-    <section class="pb-5">
+    <section class="pb--48">
         <div class="contenedor">
             <div class="pna-doc-card">
                 <div class="reticulaGrid__12 align-items-stretch">
 
                     <!-- Portada -->
                     <div class="columna__12 columna__4--lg muestra--flex align-items-center justify-content-center">
-                        <div class="pna-doc-cover mx-auto" style="max-width: 260px;">
+                        <div class="pna-doc-cover">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/pna_portada.png' ); ?>" alt="Portada Política Nacional Anticorrupción">
                         </div>
                     </div>
@@ -76,7 +76,7 @@ get_header();
     </section>
 
     <!-- Estructura de la Política -->
-    <section class="pb-5">
+    <section class="pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--16">Estructura de la Política</h2>
             <p class="sh1r color--neutro600 mb--24">
@@ -90,7 +90,7 @@ get_header();
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/Ejes_estrategicos.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="h1b mb--2" style="color:#72588F;">4</p>
+                            <p class="pna-stat-tile__num h1b mb--2">4</p>
                             <p class="b1r mb--0">Ejes estratégicos</p>
                         </div>
                     </div>
@@ -100,7 +100,7 @@ get_header();
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/Objetivos_especificos.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="h1b mb--2" style="color:#72588F;">10</p>
+                            <p class="pna-stat-tile__num h1b mb--2">10</p>
                             <p class="b1r mb--0">Objetivos específicos</p>
                         </div>
                     </div>
@@ -110,7 +110,7 @@ get_header();
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/40_prioridades.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="h1b mb--2" style="color:#72588F;">40</p>
+                            <p class="pna-stat-tile__num h1b mb--2">40</p>
                             <p class="b1r mb--0">Prioridades de política pública</p>
                         </div>
                     </div>
@@ -120,28 +120,28 @@ get_header();
     </section>
 
     <!-- Ciclo de la Política Pública -->
-    <section class="pb-5">
+    <section class="pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 texto--centro mb--16">Ciclo de la Política Pública</h2>
             <div class="pna-ciclo-section">
-            <div class="pna-ciclo-diagram mt-4">
+            <div class="pna-ciclo-diagram mt--24">
 
                 <a href="<?php echo esc_url( home_url('/acciones-y-programas/politica-nacional-anticorrupcion/diseno-pna/') ); ?>" class="pna-ciclo-step pna-ciclo-step--1 decoracion--ninguna">
                     <img class="pna-ciclo-step__watermark" aria-hidden="true" src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('diseño.svg') ); ?>" alt="">
                     <div class="pna-ciclo-step__header">
                         <span class="pna-ciclo-step__number">1</span>
-                        <p class="pna-ciclo-step__title sh1b">Diseño</p>
+                        <h3 class="pna-ciclo-step__title sh1b">Diseño</h3>
                     </div>
-                    <p class="b1r color--neutro600">Define el rumbo estratégico de la política a partir de prioridades, objetivos y participación de diversos actores.</p>
+                    <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">Define el rumbo estratégico de la política a partir de prioridades, objetivos y participación de diversos actores.</p>
                 </a>
 
                 <a href="<?php echo esc_url( home_url('/acciones-y-programas/politica-nacional-anticorrupcion/seguimiento-evaluacion/') ); ?>" class="pna-ciclo-step pna-ciclo-step--4 decoracion--ninguna">
                     <img class="pna-ciclo-step__watermark" aria-hidden="true" src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('seguimiento y evaluacion.svg') ); ?>" alt="">
                     <div class="pna-ciclo-step__header">
                         <span class="pna-ciclo-step__number">4</span>
-                        <p class="pna-ciclo-step__title sh1b">Seguimiento y evaluación</p>
+                        <h3 class="pna-ciclo-step__title sh1b">Seguimiento y evaluación</h3>
                     </div>
-                    <p class="b1r color--neutro600">El sistema de seguimiento y evaluación tiene como objetivo dar seguimiento a los avances y retos en el combate a la corrupción a nivel de impacto, resultados y procesos, derivados de la implementación de políticas.</p>
+                    <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">El sistema de seguimiento y evaluación tiene como objetivo dar seguimiento a los avances y retos en el combate a la corrupción a nivel de impacto, resultados y procesos, derivados de la implementación de políticas.</p>
                 </a>
 
                 <!-- Centro: SVG de flechas + iconos superpuestos en cada esquina + logo -->
@@ -176,48 +176,29 @@ get_header();
                     <img class="pna-ciclo-step__watermark" aria-hidden="true" src="<?php echo esc_url( get_template_directory_uri() ); ?>/img/ciclo_pna/presupuestacion.svg" alt="">
                     <div class="pna-ciclo-step__header">
                         <span class="pna-ciclo-step__number">2</span>
-                        <p class="pna-ciclo-step__title sh1b">Presupuestación</p>
+                        <h3 class="pna-ciclo-step__title sh1b">Presupuestación</h3>
                     </div>
-                    <p class="b1r color--neutro600">El Anexo Transversal en materia anticorrupción identifica a las instituciones responsables y los montos de recursos públicos destinados a la prevención, detección, investigación y sanción de hechos de corrupción.</p>
+                    <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">El Anexo Transversal en materia anticorrupción identifica a las instituciones responsables y los montos de recursos públicos destinados a la prevención, detección, investigación y sanción de hechos de corrupción.</p>
                 </a>
 
                 <a href="<?php echo esc_url( home_url('/acciones-y-programas/politica-nacional-anticorrupcion/implementacion/') ); ?>" class="pna-ciclo-step pna-ciclo-step--3 decoracion--ninguna">
                     <img class="pna-ciclo-step__watermark" aria-hidden="true" src="<?php echo esc_url( get_template_directory_uri() ); ?>/img/ciclo_pna/implementacion.svg" alt="">
                     <div class="pna-ciclo-step__header">
                         <span class="pna-ciclo-step__number">3</span>
-                        <p class="pna-ciclo-step__title sh1b">Implementación</p>
+                        <h3 class="pna-ciclo-step__title sh1b">Implementación</h3>
                     </div>
-                    <p class="b1r color--neutro600">Instrumenta las prioridades de la PNA a través del Programa de Implementación con estrategias, líneas de acción e indicadores de desempeño.</p>
+                    <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">Instrumenta las prioridades de la PNA a través del Programa de Implementación con estrategias, líneas de acción e indicadores de desempeño.</p>
                 </a>
 
             </div><!-- /.pna-ciclo-diagram -->
 
-            <div class="cp-nota__inner fondo--azul100 mt-4">
-                <?= sesna_render_snd_svg_icon('snd-select--window', 'icono--20 cp-nota__icono color--azul500') ?>
-                <p class="cp-nota__texto b1r color--azul500 mb--0"><strong>Haz clic</strong> en cada etapa para conocer más información, instrumentos y resultados de la Política Nacional Anticorrupción.</p>
+            <!-- Mensaje informativo SND v1.0.0 (Informativo) -->
+            <div id="pna-ciclo-hint-msg" class="mensajeInformativo mensajeInformativo--informativo mt--24" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="pna-ciclo-hint-msg">
+                Haz clic en cada etapa para conocer más información, instrumentos y resultados de la Política Nacional Anticorrupción.
             </div>
             </div><!-- /.pna-ciclo-section -->
         </div>
     </section>
-
-    <script>
-    (function () {
-        var section = document.querySelector('.pna-ciclo-section');
-        if (!section || !('IntersectionObserver' in window)) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        section.classList.add('pna-ciclo-pre');
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    section.classList.add('pna-ciclo-visible');
-                    io.unobserve(section);
-                }
-            });
-        }, { threshold: 0.2 });
-        io.observe(section);
-    })();
-    </script>
 
 </div>
 
