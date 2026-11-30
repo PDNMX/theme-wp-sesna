@@ -427,16 +427,16 @@ function sesna_render_recurso_card($post) {
 
         <!-- Thumbnail del documento -->
         <?php if (has_post_thumbnail($post)) : ?>
-            <div class="cp-doc-thumb cp-doc-thumb--<?php echo esc_attr($color); ?>" style="padding: 0; align-items: center; justify-content: center;">
+            <div class="cp-doc-thumb cp-doc-thumb--has-img cp-doc-thumb--<?php echo esc_attr($color); ?>">
                 <?php echo get_the_post_thumbnail($post, 'medium', array(
-                    'style' => 'display: block; width: 100%; height: 100%; object-fit: contain;',
+                    'class' => 'cp-doc-thumb__img',
                     'alt'   => esc_attr($titulo),
                 )); ?>
             </div>
         <?php else : ?>
             <div class="cp-doc-thumb cp-doc-thumb--<?php echo esc_attr($color); ?>">
                 <div class="cp-doc-thumb__logo">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
+                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                 </div>
                 <p class="cp-doc-thumb__nombre"><?php echo esc_html($titulo); ?></p>
             </div>
@@ -470,7 +470,7 @@ function sesna_render_recurso_card($post) {
             </a>
             <?php endif; ?>
             <?php if (!empty($video_url)) : ?>
-            <a href="<?php echo esc_url($video_url); ?>" class="boton__secundario" target="_blank" rel="noopener" title="El enlace abre en ventana nueva">
+            <a href="<?php echo esc_url($video_url); ?>" class="boton__secundario" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'Ver video de ' . $titulo . ' (se abre en pestaña nueva)' ); ?>">
                 <?php echo sesna_render_snd_svg_icon('snd-play', 'icono--16'); ?> Ver video
             </a>
             <?php endif; ?>

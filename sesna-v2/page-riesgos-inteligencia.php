@@ -1,11 +1,48 @@
 <?php
 /**
  * Template Name: Riesgos e Inteligencia
+ * Homologada al Sistema Nacional de Diseño (SND v1.0.0 — Tema Guinda)
  *
  * @package sesna
  */
 
-get_header(); ?>
+get_header();
+
+$ri_cards = array(
+    'contrataciones' => array(
+        'id'     => 'contrataciones',
+        'target' => '#sec-contrataciones',
+        'hash'   => 'contrataciones',
+        'title'  => 'Contrataciones públicas',
+        'img'    => 'contrataciones.png',
+        'desc'   => 'Estudios y propuestas metodológicas orientadas a identificar riesgos de corrupción y fortalecer la integridad en los procesos de contratación pública.',
+    ),
+    'conflicto' => array(
+        'id'     => 'conflicto',
+        'target' => '#sec-conflicto',
+        'hash'   => 'conflicto',
+        'title'  => 'Conflicto de interés',
+        'img'    => 'conflicto_de_interes.png',
+        'desc'   => 'Documentos técnicos para la prevención, detección y atención de conflictos de interés.',
+    ),
+    'verificacion' => array(
+        'id'     => 'verificacion',
+        'target' => '#sec-verificacion',
+        'hash'   => 'verificacion',
+        'title'  => 'Verificación patrimonial',
+        'img'    => 'verificacion_patrimonial.png',
+        'desc'   => 'Documentos técnicos y herramientas que facilitan el proceso de verificación patrimonial.',
+    ),
+    'deporte' => array(
+        'id'     => 'deporte',
+        'target' => '#sec-deporte',
+        'hash'   => 'deporte',
+        'title'  => 'Deporte',
+        'img'    => 'deporte.png',
+        'desc'   => 'Herramientas y guías para fortalecer la integridad en el sector deportivo.',
+    ),
+);
+?>
 
 <div class="page-riesgos-inteligencia front-page-bg">
 
@@ -24,7 +61,7 @@ get_header(); ?>
                 <div class="columna__12 columna__8--md columna__6--lg posicion--relativa z--1">
                     <h1 class="h1b patria color--pguinda600">Riesgos e <br>Inteligencia Anticorrupción</h1>
                     <p class="sh1r texto--justify">
-                        Elaboramos propuestas de metodologías,herramnientas y estudios especializados en materia de análisis, gestión y mitigación de riesgos de corrupción.
+                        Elaboramos propuestas de metodologías, herramientas y estudios especializados en materia de análisis, gestión y mitigación de riesgos de corrupción.
                     </p>
                 </div>
                 <div class="columna__12 columna__4--md columna__6--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end posicion--relativa">
@@ -46,91 +83,35 @@ get_header(); ?>
             Consulta los estudios, análisis y herramientas desarrolladas.
         </p>
 
-        <div class="reticulaGrid__12 pt--24">
-            <!-- Card 1 -->
-            <div class="columna__12 columna__6--md columna__3--lg">
-                <a href="javascript:void(0)" data-target="#sec-contrataciones" class="sna-noticias-card alto--100 muestra--flex flex-direction-column align-items-center texto--centro px--24 py--48 ancho--100 decoracion--ninguna color--neutro800 sna-tab-trigger">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/dgria/contrataciones.png' ); ?>" alt="" width="80" height="80" class="mb--24">
-                    <h3 class="sh1b mb--16">Contrataciones públicas</h3>
-                    <p class="b1r texto--justify">Estudios y propuestas metodológicas orientadas a identificar riesgos de corrupción y fortalecer la integridad en los procesos de contratación pública.</p>
-                    <div class="mt--auto texto--derecha--md ancho--100"><span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Consultar</span></div>
-                </a>
-            </div>
-            <!-- Card 2 -->
-            <div class="columna__12 columna__6--md columna__3--lg">
-                <a href="javascript:void(0)" data-target="#sec-conflicto" class="sna-noticias-card alto--100 muestra--flex flex-direction-column align-items-center texto--centro px--24 py--48 ancho--100 decoracion--ninguna color--neutro800 sna-tab-trigger">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/dgria/conflicto_de_interes.png' ); ?>" alt="" width="80" height="80" class="mb--24">
-                    <h3 class="sh1b mb--16">Conflicto de interés</h3>
-                    <p class="b1r texto--justify">Documentos técnicos para la prevención, detección y atención de conflictos de interés.</p>
-                    <div class="mt--auto texto--derecha--md ancho--100"><span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Consultar</span></div>
-                </a>
-            </div>
-            <!-- Card 3 -->
-            <div class="columna__12 columna__6--md columna__3--lg">
-                <a href="javascript:void(0)" data-target="#sec-verificacion" class="sna-noticias-card alto--100 muestra--flex flex-direction-column align-items-center texto--centro px--24 py--48 ancho--100 decoracion--ninguna color--neutro800 sna-tab-trigger">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/dgria/verificacion_patrimonial.png' ); ?>" alt="" width="80" height="80" class="mb--24">
-                    <h3 class="sh1b mb--16">Verificación patrimonial</h3>
-                    <p class="b1r texto--justify">Documentos técnicos y herramientas que facilitan el proceso de verificación patrimonial.</p>
-                    <div class="mt--auto texto--derecha--md ancho--100"><span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Consultar</span></div>
-                </a>
-            </div>
-            <!-- Card 4 -->
-            <div class="columna__12 columna__6--md columna__3--lg">
-                <a href="javascript:void(0)" data-target="#sec-deporte" class="sna-noticias-card alto--100 muestra--flex flex-direction-column align-items-center texto--centro px--24 py--48 ancho--100 decoracion--ninguna color--neutro800 sna-tab-trigger">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/dgria/deporte.png' ); ?>" alt="" width="80" height="80" class="mb--24">
-                    <h3 class="sh1b mb--16">Deporte</h3>
-                    <p class="b1r texto--justify">Herramientas y guías para fortalecer la integridad en el el sector deportivo.</p>
-                    <div class="mt--auto texto--derecha--md ancho--100"><span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Consultar</span></div>
-                </a>
-            </div>
+        <div class="reticulaGrid__12 pt--24" id="ri-cards-grid" role="tablist" aria-label="Categorías de documentos de Riesgos e Inteligencia Anticorrupción">
+            <?php foreach ( $ri_cards as $key => $card ) : ?>
+                <div class="columna__12 columna__6--md columna__3--lg" role="presentation">
+                    <?php get_template_part( 'template-parts/ui/card', null, array(
+                        'href'     => '#' . $card['hash'],
+                        'title'    => $card['title'],
+                        'text'     => $card['desc'],
+                        'icon_img' => get_template_directory_uri() . '/img/dgria/' . rawurlencode( $card['img'] ),
+                        'icon_alt' => '',
+                        'action'   => array( 'type' => 'link', 'label' => 'Consultar' ),
+                        'class'    => 'sna-tab-trigger',
+                        'attrs'    => array(
+                            'id'            => 'ri-card-' . $key,
+                            'data-target'   => $card['target'],
+                            'data-hash'     => $card['hash'],
+                            'role'          => 'tab',
+                            'aria-controls' => ltrim( $card['target'], '#' ),
+                            'aria-selected' => 'false',
+                        ),
+                    ) ); ?>
+                </div>
+            <?php endforeach; ?>
         </div>
     </section>
 
-    <!-- Filtro por subsección (chips) de "Recursos metodológicos" -->
-    <style>
-        .cp-subsec-filtros {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-
-        /* Enlace externo (no es un documento descargable) dentro de una subsección */
-        .cp-subsec-enlace {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px 20px;
-            padding: 18px 24px;
-            border: 1px solid var(--pguinda600);
-            border-radius: 8px;
-            background: rgba(155, 34, 71, 0.06);
-        }
-        .cp-subsec-enlace__icono {
-            width: 44px;
-            height: 44px;
-            min-width: 44px;
-            border-radius: 50%;
-            background: var(--pguinda600);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-        .cp-subsec-enlace__texto {
-            flex: 1;
-            min-width: 200px;
-        }
-        .cp-subsec-enlace__titulo {
-            margin: 0;
-        }
-    </style>
-
     <!-- CONTENEDORES DINÁMICOS -->
-    <div id="dinamic-content-wrapper" class="contenedor mt--48 mb--48 pt--24 borde--superior" style="display: none; scroll-margin-top: 100px;">
+    <div id="dinamic-content-wrapper" class="contenedor mt--48 mb--48 pt--24 borde--superior muestra--ninguno">
 
-        <div id="sec-contrataciones" class="dinamic-section" style="display: none;">
+        <div id="sec-contrataciones" class="dinamic-section muestra--ninguno" role="tabpanel" aria-labelledby="ri-card-contrataciones">
             <!-- Texto descriptivo -->
             <div class="fila">
                 <div class="columna__12 posicion--relativa z--1">
@@ -161,16 +142,13 @@ get_header(); ?>
 
             </section>
 
-            <!-- ── Nota informativa ──────────────────────────────────── -->
-            <div class="cp-nota pb--48">
-                <div class="cp-nota__inner fondo--azul100">
-                    <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 cp-nota__icono color--azul500') ?>
-                    <p class="cp-nota__texto b1r color--azul500 mb--0">Estos recursos forman parte del trabajo técnico de la SESNA para fortalecer la integridad en los procesos de contratación pública y prevenir riesgos de corrupción.</p>
-                </div>
+            <!-- ── Mensaje informativo SND v1.0.0 ──────────────────── -->
+            <div id="ri-contrataciones-nota-msg" class="mensajeInformativo mensajeInformativo--informativo mb--48" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="ri-contrataciones-nota-msg">
+                Estos recursos forman parte del trabajo técnico de la SESNA para fortalecer la integridad en los procesos de contratación pública y prevenir riesgos de corrupción.
             </div>
         </div>
 
-        <div id="sec-verificacion" class="dinamic-section" style="display: none;">
+        <div id="sec-verificacion" class="dinamic-section muestra--ninguno" role="tabpanel" aria-labelledby="ri-card-verificacion">
             <!-- Texto descriptivo -->
             <div class="fila">
                 <div class="columna__12 posicion--relativa z--1">
@@ -221,7 +199,7 @@ get_header(); ?>
                             <span class="insignia-borde insignia-guinda mb--4">Herramienta</span>
                             <p class="cp-subsec-enlace__titulo b1sb color--neutro800">ALEA, Muestreo Aleatorio Simple</p>
                         </div>
-                        <a href="https://alea.sesna.gob.mx" class="boton__primario" target="_blank" title="El enlace abre en ventana nueva" rel="noopener">
+                        <a href="https://alea.sesna.gob.mx" class="boton__primario" target="_blank" rel="noopener" aria-label="Visitar sitio ALEA, Muestreo Aleatorio Simple (se abre en pestaña nueva)">
                             <?= sesna_render_snd_svg_icon('snd-launch', 'icono--16') ?> Visitar sitio
                         </a>
                     </div>
@@ -231,19 +209,16 @@ get_header(); ?>
 
             </section>
 
-            <!-- ── Nota informativa ──────────────────────────────────── -->
-            <div class="cp-nota pb--48">
-                <div class="cp-nota__inner fondo--azul100">
-                    <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 cp-nota__icono color--azul500') ?>
-                    <p class="cp-nota__texto b1r color--azul500 mb--0">Esta herramienta y los documentos asociados forman parte del trabajo técnico de la SESNA para fortalecer la integridad en el servicio público y prevenir riesgos de corrupción.</p>
-                </div>
+            <!-- ── Mensaje informativo SND v1.0.0 ──────────────────── -->
+            <div id="ri-verificacion-nota-msg" class="mensajeInformativo mensajeInformativo--informativo mb--48" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="ri-verificacion-nota-msg">
+                Esta herramienta y los documentos asociados forman parte del trabajo técnico de la SESNA para fortalecer la integridad en el servicio público y prevenir riesgos de corrupción.
             </div>
         </div>
 
         <?php
         $recursos_conflicto = sesna_get_recursos_por_seccion('conflicto');
         ?>
-        <div id="sec-conflicto" class="dinamic-section" style="display: none;">
+        <div id="sec-conflicto" class="dinamic-section muestra--ninguno" role="tabpanel" aria-labelledby="ri-card-conflicto">
             <!-- Texto descriptivo -->
             <div class="fila">
                 <div class="columna__12 posicion--relativa z--1">
@@ -276,7 +251,7 @@ get_header(); ?>
         <?php
         $recursos_deporte = sesna_get_recursos_por_seccion('deporte');
         ?>
-        <div id="sec-deporte" class="dinamic-section" style="display: none;">
+        <div id="sec-deporte" class="dinamic-section muestra--ninguno" role="tabpanel" aria-labelledby="ri-card-deporte">
             <?php if ( ! empty( $recursos_deporte ) ) : ?>
             <section class="py--24 pb--48">
 
@@ -299,89 +274,6 @@ get_header(); ?>
         </div>
 
     </div>
-
-    <!-- JAVASCRIPT PARA PESTAÑAS -->
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const triggers = document.querySelectorAll('.sna-tab-trigger');
-        const sections = document.querySelectorAll('.dinamic-section');
-        const wrapper = document.getElementById('dinamic-content-wrapper');
-
-        triggers.forEach(trigger => {
-            trigger.addEventListener('click', function(e) {
-                e.preventDefault();
-
-                // Remover active de todas las tarjetas (opcional para estilo visual)
-                triggers.forEach(t => t.style.boxShadow = '');
-                this.style.boxShadow = '0 0 0 2px rgba(155, 34, 66, 1)'; // Estilo activo guinda
-
-                // Ocultar todas las secciones
-                sections.forEach(sec => sec.style.display = 'none');
-
-                // Mostrar wrapper principal
-                wrapper.style.display = 'block';
-
-                // Mostrar sección seleccionada
-                const targetId = this.getAttribute('data-target');
-                const targetSec = document.querySelector(targetId);
-                if (targetSec) {
-                    targetSec.style.display = 'block';
-
-                    // Hacer scroll suave hacia el contenido
-                    wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Filtro por subsección (chips) de "Recursos metodológicos"
-        const filtros = document.getElementById('vp-metodologicos-filtros');
-        const lista = document.getElementById('vp-metodologicos-lista');
-        if (filtros && lista) {
-            const chips = filtros.querySelectorAll('.cp-subsec-chip');
-            const items = lista.querySelectorAll('[data-subseccion]');
-
-            const aplicarFiltro = (filtro) => {
-                items.forEach(item => {
-                    const coincide = !filtro || item.getAttribute('data-subseccion') === filtro;
-                    item.style.display = coincide ? '' : 'none';
-                });
-            };
-
-            chips.forEach(chip => {
-                chip.addEventListener('click', function() {
-                    const yaActivo = this.classList.contains('is-active');
-                    chips.forEach(c => {
-                        c.classList.remove('is-active');
-                        c.setAttribute('aria-pressed', 'false');
-                    });
-
-                    // Clic sobre la píldora ya activa = quitar filtro (mostrar todos)
-                    const filtro = yaActivo ? '' : this.getAttribute('data-filter');
-                    if (!yaActivo) {
-                        this.classList.add('is-active');
-                        this.setAttribute('aria-pressed', 'true');
-                    }
-
-                    // Sincronizar aria-pressed después del listener delegado de snd.js en document
-                    setTimeout(() => {
-                        chips.forEach(c => {
-                            c.setAttribute('aria-pressed', c.classList.contains('is-active') ? 'true' : 'false');
-                        });
-                    }, 0);
-
-                    aplicarFiltro(filtro);
-                });
-            });
-
-            // Estado inicial: el primer chip viene marcado "is-active" desde PHP,
-            // así que por default solo se ve esa subsección (ej. "ALEA").
-            const chipActivoInicial = filtros.querySelector('.cp-subsec-chip.is-active');
-            if (chipActivoInicial) {
-                aplicarFiltro(chipActivoInicial.getAttribute('data-filter'));
-            }
-        }
-    });
-    </script>
 
 </div>
 

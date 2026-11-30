@@ -175,6 +175,10 @@ function sesna_template_scripts_map()
 			'src'       => '/script/implementacion-pna.js',
 			'templates' => array('page-programa-implemetancion-pna.php'),
 		),
+		'sesna-riesgos-inteligencia' => array(
+			'src'       => '/script/riesgos-inteligencia.js',
+			'templates' => array('page-riesgos-inteligencia.php'),
+		),
 		'sesna-transparencia-comite' => array(
 			'src'       => '/script/transparencia-comite.js',
 			'templates' => array('template-transparencia-comite.php'),

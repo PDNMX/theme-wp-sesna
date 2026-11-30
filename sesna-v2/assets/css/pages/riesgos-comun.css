@@ -6,6 +6,80 @@
  * El orden relativo original de las reglas se conserva dentro de cada archivo.
  */
 
+/* ── Dashboard de Riesgos e Inteligencia (page-riesgos-inteligencia.php) ── */
+
+#dinamic-content-wrapper {
+    scroll-margin-top: 100px;
+}
+
+.page-riesgos-inteligencia .sesna-card.sna-tab-trigger.active,
+.page-riesgos-inteligencia .sesna-card.sna-tab-trigger.active:hover {
+    border-color: var(--pguinda600);
+    box-shadow: 0 0 0 2px var(--pguinda600);
+}
+
+.cp-subsec-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.cp-subsec-enlace {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+    padding: 18px 24px;
+    border: 1px solid var(--pguinda600);
+    border-radius: 8px;
+    background: rgba(155, 34, 71, 0.06);
+}
+
+.cp-subsec-enlace__icono {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: var(--pguinda600);
+    color: var(--neutro100, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.cp-subsec-enlace__texto {
+    flex: 1;
+    min-width: 200px;
+}
+
+.cp-subsec-enlace__titulo {
+    margin: 0;
+}
+
+/* Miniatura con imagen destacada o logo (sesna_render_recurso_card) */
+
+.cp-doc-thumb.cp-doc-thumb--has-img {
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-doc-thumb__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cp-doc-thumb__logo-img {
+    max-width: 38px;
+    max-height: 22px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
 /* ── Encabezado Recursos (compartido) ── */
 
 .cp-recursos__icono-box {
