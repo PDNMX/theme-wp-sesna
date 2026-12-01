@@ -1,29 +1,7 @@
 /**
  * derechos-humanos.js
- * Modal dinámica para Campañas de Sensibilización (CPT: dh_campania)
- *
- * LÓGICA DE LAYOUT:
- * ─────────────────────────────────────────────────────────────────
- * CASO A — Solo texto (sin imagen ni video):
- *   └─ col-12: ícono + título + texto
- *
- * CASO B — Solo una imagen (thumbnail), sin video ni galería:
- *   ├─ col-lg-6 IZQUIERDA: ícono + título + texto
- *   └─ col-lg-6 DERECHA:   imagen (como "Infografía")
- *
- * CASO C — Video + múltiples imágenes (galería):
- *   ├─ col-lg-6 IZQUIERDA: ícono + título + texto + "Video" label + player
- *   └─ col-lg-6 DERECHA:   thumbnail ("Infografía") + galería grid ("Evidencias")
- *
- * CASO D — Solo video, sin imágenes:
- *   ├─ col-lg-6 IZQUIERDA: ícono + título + texto
- *   └─ col-lg-6 DERECHA:   player de video
- *
- * CASO E — Solo galería múltiple, sin video:
- *   ├─ col-lg-6 IZQUIERDA: ícono + título + texto
- *   └─ col-lg-6 DERECHA:   thumbnail ("Infografía") + galería grid
- *
- * En todos los casos, el banner informativo inferior se muestra si existe.
+ * Modal dinámica para Campañas de Sensibilización (CPT: dh_campania), Lightbox de galería y
+ * filtros + carga progresiva por scroll para Sesiones del Comité de Igualdad de Género.
  */
 (function () {
     'use strict';
@@ -54,15 +32,13 @@
     /** Construye el bloque de video (iframe o <video>) */
     function buildVideoBlock(videoUrl) {
         var embedUrl = getEmbedUrl(videoUrl);
-        var html = '<div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm w-100">';
+        var html = '<div class="dh-modal-video-wrap">';
         if (embedUrl) {
             html += '<iframe id="dh-modal-iframe" src="' + escHtml(embedUrl) + '"' +
                 ' title="Video campaña" frameborder="0"' +
                 ' allow="autoplay; encrypted-media" allowfullscreen></iframe>';
         } else {
-            // preload="metadata" mejora la compatibilidad entre navegadores
-            // (evita descargar el archivo completo solo para mostrar controles).
-            html += '<video id="dh-modal-video" controls preload="metadata" class="w-100 h-100" style="object-fit:cover;">' +
+            html += '<video id="dh-modal-video" controls preload="metadata">' +
                 '<source src="' + escHtml(videoUrl) + '" type="video/mp4">' +
                 'Tu navegador no soporta la reproducción de este video.</video>';
         }
@@ -71,15 +47,15 @@
     }
 
     /** Construye el grid de evidencias (2 o 3 columnas según cantidad) */
-    function buildGaleriaGrid(galeria, color) {
+    function buildGaleriaGrid(galeria) {
         if (!galeria || galeria.length === 0) return '';
         var cols = galeria.length <= 2 ? 'columna__6' : 'columna__4';
-        var containerHeight = galeria.length <= 2 ? '240px' : '150px';
-        var html = '<div class="reticulaGrid__12 mt-1">';
+        var sizeMod = galeria.length <= 2 ? 'dh-galeria-item--2col' : 'dh-galeria-item--3col';
+        var html = '<div class="reticulaGrid__12 mt--4">';
         for (var i = 0; i < galeria.length; i++) {
             html += '<div class="' + cols + '">' +
-                '<div class="rounded-2 overflow-hidden bg-light d-flex align-items-center justify-content-center p-2" style="height:' + containerHeight + ';">' +
-                '<img src="' + escHtml(galeria[i].url) + '" data-lb-full="' + escHtml(galeria[i].full) + '" class="w-100 h-100 dh-lb-img" style="object-fit:contain; cursor:zoom-in;" alt="Evidencia ' + (i + 1) + '">' +
+                '<div class="dh-galeria-item ' + sizeMod + '">' +
+                '<img src="' + escHtml(galeria[i].url) + '" data-lb-full="' + escHtml(galeria[i].full) + '" class="dh-lb-img dh-lb-img--contain" alt="Evidencia ' + (i + 1) + '">' +
                 '</div></div>';
         }
         html += '</div>';
@@ -88,133 +64,111 @@
 
     /* ── Constructor principal del modal body ───────────────────── */
     function buildModalContent(data) {
-        var titulo    = data.titulo    || '';
-        var icono     = data.icono     || 'snd-star';
-        var color     = data.color     || '#9d2449';
-        var contenido = data.contenido || '';
-        var infografia= data.infografia|| [];
-        var galeria   = data.galeria   || [];
-        var videoUrl  = data.video     || '';
-        var banner    = data.banner    || '';
+        var titulo     = data.titulo     || '';
+        var icono      = data.icono      || 'snd-star';
+        var color      = data.color      || '#9d2449';
+        var contenido  = data.contenido  || '';
+        var infografia = data.infografia || [];
+        var galeria    = data.galeria    || [];
+        var videoUrl   = data.video      || '';
+        var banner     = data.banner     || '';
 
-        var hasInfo   = infografia.length > 0;
-        var hasVideo  = hasUsableVideo(videoUrl);
-        var hasGal    = galeria.length > 0;
+        var hasInfo  = infografia.length > 0;
+        var hasVideo = hasUsableVideo(videoUrl);
+        var hasGal   = galeria.length > 0;
 
-        /* ─ Determinar caso ──────────────────────────────────────── */
         // CASO A: sin medios
-        var soloTexto = !hasInfo && !hasVideo && !hasGal;
+        var soloTexto  = !hasInfo && !hasVideo && !hasGal;
         // CASO B: solo una imagen (infografia), sin video ni galería
         var soloImagen = hasInfo && !hasVideo && !hasGal;
-        // CASO C/E: tiene imágenes + puede tener video → layout 2 cols, video en izquierda
-        var mediaComplejo = (hasInfo || hasGal) && (hasVideo || hasGal);
         // CASO D: solo video sin imágenes
-        var soloVideo = hasVideo && !hasInfo && !hasGal;
-
-        /* ─ Bloque de texto base (siempre presente en izquierda) ── */
-        var leftCols = soloTexto ? 'columna__12' : 'columna__12 columna__6--lg';
+        var soloVideo  = hasVideo && !hasInfo && !hasGal;
 
         var textoHtml =
-            '<div class="mb-2" style="height:48px; display:flex; align-items:center;">' +
+            '<div class="dh-modal-icon-row">' +
                 '<i class="snd__icono ' + escHtml(icono) + ' icono--32" style="color:' + escHtml(color) + ';"></i>' +
             '</div>' +
-            '<h3 class="fw-bold mb-3 sna-programas-title" style="color:' + escHtml(color) + ';">' + escHtml(titulo) + '</h3>' +
-            '<div style="width:30px; height:3px; background-color:' + escHtml(color) + '; margin-bottom:1.5rem;"></div>' +
-            '<div class="text-muted fw-light dh-modal-contenido">' + contenido + '</div>';
+            '<h3 class="sh0b mb--12 sna-programas-title" style="color:' + escHtml(color) + ';">' + escHtml(titulo) + '</h3>' +
+            '<div class="dh-modal-divider" style="background-color:' + escHtml(color) + ';"></div>' +
+            '<div class="b1r color--neutro700 dh-modal-contenido">' + contenido + '</div>';
 
         var leftHtml, rightHtml;
 
         if (soloTexto) {
-            /* ── CASO A ── */
-            leftHtml  = '<div class="columna__12 d-flex flex-column justify-content-start">' + textoHtml + '</div>';
+            leftHtml  = '<div class="columna__12 muestra--flex flex-direction-column">' + textoHtml + '</div>';
             rightHtml = '';
-
         } else if (soloImagen) {
-            /* ── CASO B: texto izq / imagen der ── */
             leftHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' + textoHtml + '</div>';
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' + textoHtml + '</div>';
             rightHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' +
-                    '<div style="height:48px; width:100%;" class="mb-2"></div>' +
-                    '<p class="fw-semibold text-muted mb-2" style="font-size:0.82rem; letter-spacing:.05em; text-transform:uppercase;">Infografía</p>';
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' +
+                    '<div class="dh-modal-spacer"></div>' +
+                    '<p class="dh-modal-label">Infografía</p>';
             for (var i = 0; i < infografia.length; i++) {
                 rightHtml +=
-                    '<div class="w-100 rounded-3 overflow-hidden shadow-sm mb-3">' +
+                    '<div class="dh-modal-img-wrap">' +
                         '<img src="' + escHtml(infografia[i].url) + '" data-lb-full="' + escHtml(infografia[i].full) + '" alt="' + escHtml(titulo) + '"' +
-                        ' class="w-100 h-100 dh-lb-img" style="object-fit:cover; max-height:380px; cursor:zoom-in;">' +
+                        ' class="dh-lb-img dh-lb-img--cover">' +
                     '</div>';
             }
             rightHtml += '</div>';
-
         } else if (soloVideo) {
-            /* ── CASO D: texto izq / video der ── */
             leftHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' + textoHtml + '</div>';
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' + textoHtml + '</div>';
             rightHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' + 
-                    '<div style="height:48px; width:100%;" class="mb-2"></div>' +
-                    buildVideoBlock(videoUrl) + 
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' +
+                    '<div class="dh-modal-spacer"></div>' +
+                    buildVideoBlock(videoUrl) +
                 '</div>';
-
         } else {
-            /* ── CASO C / E: texto+video izq / imágenes der ── */
             var videoSection = '';
             if (hasVideo) {
                 videoSection =
-                    '<p class="fw-semibold text-muted mb-2 mt-3" style="font-size:0.82rem; letter-spacing:.05em; text-transform:uppercase;">Video</p>' +
+                    '<p class="dh-modal-label mt--16">Video</p>' +
                     buildVideoBlock(videoUrl);
             }
             leftHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' +
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' +
                     textoHtml + videoSection +
                 '</div>';
 
-            // Columna derecha: thumbnail como Infografía + galería como Evidencias
             var rightInner = '';
             if (hasInfo || hasGal) {
-                // Spacer para alinear con el título
-                rightInner += '<div style="height:48px; width:100%;" class="mb-2"></div>';
+                rightInner += '<div class="dh-modal-spacer"></div>';
             }
             if (hasInfo) {
-                rightInner +=
-                    '<p class="fw-semibold text-muted mb-2" style="font-size:0.82rem; letter-spacing:.05em; text-transform:uppercase;">Infografía</p>';
+                rightInner += '<p class="dh-modal-label">Infografía</p>';
                 for (var j = 0; j < infografia.length; j++) {
                     rightInner +=
-                        '<div class="rounded-3 overflow-hidden shadow-sm mb-3" style="max-height:350px;">' +
+                        '<div class="dh-modal-img-wrap dh-modal-img-wrap--compact">' +
                             '<img src="' + escHtml(infografia[j].url) + '" data-lb-full="' + escHtml(infografia[j].full) + '" alt="Infografía ' + escHtml(titulo) + '"' +
-                            ' class="w-100 h-100 dh-lb-img" style="object-fit:contain; cursor:zoom-in;">' +
+                            ' class="dh-lb-img dh-lb-img--contain">' +
                         '</div>';
                 }
             }
             if (hasGal) {
                 rightInner +=
-                    '<p class="fw-semibold text-muted mb-0 mt-3" style="font-size:0.82rem; letter-spacing:.05em; text-transform:uppercase;">Evidencias de la campaña</p>' +
-                    buildGaleriaGrid(galeria, color);
+                    '<p class="dh-modal-label mt--16 mb--0">Evidencias de la campaña</p>' +
+                    buildGaleriaGrid(galeria);
             }
             rightHtml =
-                '<div class="columna__12 columna__6--lg d-flex flex-column justify-content-start">' + rightInner + '</div>';
+                '<div class="columna__12 columna__6--lg muestra--flex flex-direction-column">' + rightInner + '</div>';
         }
 
-        /* ─ Banner inferior ──────────────────────────────────────── */
         var bannerHtml = '';
         if (banner && banner.trim().length > 0) {
             bannerHtml =
-                '<div class="mt-4 p-3 rounded-3 d-flex align-items-start align-items-md-center gap-3"' +
-                '     style="background-color:#fcf4f5; border:1px solid rgba(157,36,73,0.1);">' +
-                    '<svg class="snd__icono snd-favorite flex-shrink-0 mt-1 mt-md-0 icono--24" data-snd-procesado="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"' +
-                    '   style="font-size:1.5rem; color:' + escHtml(color) + ';"><path d="M22.45,6a5.47,5.47,0,0,1,3.91,1.64,5.7,5.7,0,0,1,0,8L16,26.13,5.64,15.64a5.7,5.7,0,0,1,0-8,5.48,5.48,0,0,1,7.82,0L16,10.24l2.53-2.58A5.44,5.44,0,0,1,22.45,6m0-2a7.47,7.47,0,0,0-5.34,2.24L16,7.36,14.89,6.24a7.49,7.49,0,0,0-10.68,0,7.72,7.72,0,0,0,0,10.82L16,29,27.79,17.06a7.72,7.72,0,0,0,0,10.82A7.49,7.49,0,0,0,22.45,4Z"/></svg>' +
-                    '<p class="mb-0 text-muted fw-light">' + escHtml(banner) + '</p>' +
+                '<div class="dh-modal-banner">' +
+                    '<svg class="snd__icono snd-favorite flex-shrink-0 icono--24" data-snd-procesado="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"' +
+                    '   style="color:' + escHtml(color) + ';"><path d="M22.45,6a5.47,5.47,0,0,1,3.91,1.64,5.7,5.7,0,0,1,0,8L16,26.13,5.64,15.64a5.7,5.7,0,0,1,0-8,5.48,5.48,0,0,1,7.82,0L16,10.24l2.53-2.58A5.44,5.44,0,0,1,22.45,6m0-2a7.47,7.47,0,0,0-5.34,2.24L16,7.36,14.89,6.24a7.49,7.49,0,0,0-10.68,0,7.72,7.72,0,0,0,0,10.82L16,29,27.79,17.06a7.72,7.72,0,0,0,0,10.82A7.49,7.49,0,0,0,22.45,4Z"/></svg>' +
+                    '<p class="b1r color--neutro700 mb--0">' + escHtml(banner) + '</p>' +
                 '</div>';
         }
 
         return '<div class="reticulaGrid__12 align-items-stretch">' + leftHtml + rightHtml + '</div>' + bannerHtml;
     }
 
-    /* ── Listener: abrir modal ──────────────────────────────────── */
-    document.addEventListener('click', function (e) {
-        var trigger = e.target.closest('.dh-campania-trigger');
-        if (!trigger) return;
-
+    function openCampaniaFromTrigger(trigger) {
         var galeria = [];
         try { galeria = JSON.parse(trigger.getAttribute('data-galeria') || '[]'); }
         catch (err) { galeria = []; }
@@ -223,7 +177,6 @@
         try { infografia = JSON.parse(trigger.getAttribute('data-infografia') || '[]'); }
         catch (err) { infografia = []; }
 
-        // Retrocompatibilidad: Si no hay infografías explícitas pero hay thumbnail
         if (infografia.length === 0 && trigger.getAttribute('data-thumbnail')) {
             infografia = [{
                 url: trigger.getAttribute('data-thumbnail'),
@@ -235,24 +188,39 @@
         if (!modalBody) return;
 
         modalBody.innerHTML = buildModalContent({
-            titulo:    trigger.getAttribute('data-titulo')    || '',
-            icono:     trigger.getAttribute('data-icono')     || 'snd-star',
-            color:     trigger.getAttribute('data-color')     || '#9d2449',
-            contenido: trigger.getAttribute('data-contenido') || '',
+            titulo:     trigger.getAttribute('data-titulo')    || '',
+            icono:      trigger.getAttribute('data-icono')     || 'snd-star',
+            color:      trigger.getAttribute('data-color')     || '#9d2449',
+            contenido:  trigger.getAttribute('data-contenido') || '',
             infografia: infografia,
-            galeria:   galeria,
-            video:     trigger.getAttribute('data-video')     || '',
-            banner:    trigger.getAttribute('data-banner')    || ''
+            galeria:    galeria,
+            video:      trigger.getAttribute('data-video')     || '',
+            banner:     trigger.getAttribute('data-banner')    || ''
         });
 
         if (window.sndModal) {
             window.sndModal.show(document.getElementById('modal-campania'), trigger);
         }
+    }
+
+    /* ── Listener: abrir modal ──────────────────────────────────── */
+    document.addEventListener('click', function (e) {
+        var trigger = e.target.closest('.dh-campania-trigger');
+        if (!trigger) return;
+        openCampaniaFromTrigger(trigger);
     });
 
-    // Accesibilidad por teclado (Enter / Space) para tarjetas con data-modal-target="#modal-catalogo"
+    // Accesibilidad por teclado (Enter / Space) para tarjetas de campañas y catálogo
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' && e.key !== ' ') return;
+
+        var campTrigger = e.target.closest('.dh-campania-trigger');
+        if (campTrigger) {
+            e.preventDefault();
+            openCampaniaFromTrigger(campTrigger);
+            return;
+        }
+
         var catTrigger = e.target.closest('[data-modal-target="#modal-catalogo"]');
         if (catTrigger && window.sndModal) {
             e.preventDefault();
@@ -264,19 +232,16 @@
     document.addEventListener('hidden.bs.modal', function (e) {
         if (!e.target || e.target.id !== 'modal-campania') return;
 
-        // Detener video local
         var video = document.getElementById('dh-modal-video');
         if (video) { video.pause(); video.currentTime = 0; }
 
-        // Detener iframe (YouTube/Vimeo) reponiendo src
         var iframe = document.getElementById('dh-modal-iframe');
         if (iframe) { var s = iframe.src; iframe.src = ''; iframe.src = s; }
 
-        // Resetear body a spinner
         var modalBody = document.getElementById('dh-modal-body');
         if (modalBody) {
             modalBody.innerHTML =
-                '<div class="d-flex justify-content-center align-items-center" style="min-height:200px;">' +
+                '<div class="dh-modal-loader">' +
                     '<i class="snd__icono snd-snd-loading2 icono__spin icono--32 color--neutro600" data-snd-procesado="true" aria-hidden="true"></i>' +
                 '</div>';
         }
@@ -286,24 +251,22 @@
 
 /* ═══════════════════════════════════════════════════════════════
    LIGHTBOX — Visor de imágenes de galería
-   Se activa al hacer clic en cualquier imagen dentro de #dh-modal-body
-   con la clase .dh-lb-img (añadida dinámicamente por buildGaleriaGrid)
    ═══════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
 
-    var lb         = document.getElementById('dh-lightbox');
-    var lbOverlay  = document.getElementById('dh-lightbox__overlay');
-    var lbImg      = document.getElementById('dh-lightbox__img');
-    var lbCounter  = document.getElementById('dh-lightbox__counter');
-    var lbClose    = document.getElementById('dh-lightbox__close');
-    var lbPrev     = document.getElementById('dh-lightbox__prev');
-    var lbNext     = document.getElementById('dh-lightbox__next');
+    var lb        = document.getElementById('dh-lightbox');
+    var lbOverlay = document.getElementById('dh-lightbox__overlay');
+    var lbImg     = document.getElementById('dh-lightbox__img');
+    var lbCounter = document.getElementById('dh-lightbox__counter');
+    var lbClose   = document.getElementById('dh-lightbox__close');
+    var lbPrev    = document.getElementById('dh-lightbox__prev');
+    var lbNext    = document.getElementById('dh-lightbox__next');
 
     if (!lb) return;
 
-    var images  = [];   // URLs de imágenes de la galería actual
-    var current = 0;    // Índice actual
+    var images  = [];
+    var current = 0;
 
     function show(idx) {
         if (!images.length) return;
@@ -312,31 +275,28 @@
         lbImg.src = images[current];
         lbImg.onload = function () { lbImg.style.opacity = '1'; };
         lbCounter.textContent = (current + 1) + ' / ' + images.length;
-        // Ocultar prev/next si solo hay una imagen
-        lbPrev.style.display = images.length > 1 ? 'flex' : 'none';
-        lbNext.style.display = images.length > 1 ? 'flex' : 'none';
+        lbPrev.classList.toggle('muestra--ninguno', images.length <= 1);
+        lbNext.classList.toggle('muestra--ninguno', images.length <= 1);
     }
 
     function open(imgs, startIdx) {
-        images  = imgs;
-        lb.style.display = 'block';
+        images = imgs;
+        lb.classList.remove('muestra--ninguno');
         document.body.style.overflow = 'hidden';
         show(startIdx || 0);
     }
 
     function close() {
-        lb.style.display = 'none';
+        lb.classList.add('muestra--ninguno');
         document.body.style.overflow = '';
         lbImg.src = '';
         images = [];
     }
 
-    // Delegación de clic: escucha imágenes con clase dh-lb-img dentro del modal body
     document.addEventListener('click', function (e) {
         var imgEl = e.target.closest('.dh-lb-img');
         if (!imgEl) return;
 
-        // Recoger todas las imágenes del mismo contenedor
         var container = document.getElementById('dh-modal-body');
         if (!container) return;
         var allImgs = Array.from(container.querySelectorAll('.dh-lb-img'));
@@ -344,24 +304,21 @@
         var idx     = allImgs.indexOf(imgEl);
 
         open(srcs, idx);
-        e.stopPropagation(); // No disparar el trigger de la tarjeta
+        e.stopPropagation();
     });
 
-    // Botones del lightbox
     lbClose.addEventListener('click', close);
     lbOverlay.addEventListener('click', close);
     lbPrev.addEventListener('click', function () { show(current - 1); });
     lbNext.addEventListener('click', function () { show(current + 1); });
 
-    // Teclado
     document.addEventListener('keydown', function (e) {
-        if (lb.style.display === 'none') return;
+        if (lb.classList.contains('muestra--ninguno')) return;
         if (e.key === 'Escape')     close();
         if (e.key === 'ArrowLeft')  show(current - 1);
         if (e.key === 'ArrowRight') show(current + 1);
     });
 
-    // Swipe táctil
     var touchStartX = 0;
     lb.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) {
@@ -372,78 +329,233 @@
 })();
 
 /* ═══════════════════════════════════════════════════════════════
-   FILTROS Y PAGINACIÓN — Sesiones del Comité
+   FILTROS, BÚSQUEDA SIN ACENTOS Y CARGA PROGRESIVA POR SCROLL —
+   Sesiones del Comité de Igualdad de Género
    ═══════════════════════════════════════════════════════════════ */
 (function () {
     'use strict';
-    document.addEventListener('DOMContentLoaded', function() {
+
+    function normalizeSearchText(str) {
+        if (!str) return '';
+        var lower = String(str).toLowerCase().trim();
+        return typeof lower.normalize === 'function'
+            ? lower.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            : lower;
+    }
+
+    function getViewportBatchConfig() {
+        var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+
+        var estimatedCardHeight = vw < 640 ? 180 : 120;
+        var cardsInViewport = Math.max(4, Math.ceil(vh / estimatedCardHeight));
+
+        if (vw < 640) {
+            return {
+                initial: Math.min(5, cardsInViewport),
+                step: 4
+            };
+        }
+        if (vw < 1024) {
+            return {
+                initial: Math.max(5, Math.min(7, cardsInViewport)),
+                step: 5
+            };
+        }
+        return {
+            initial: Math.max(6, Math.min(8, cardsInViewport + 1)),
+            step: 6
+        };
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var body = document.getElementById('sesiones-list-container');
         var filterAnio = document.getElementById('filter-anio');
         var filterTipo = document.getElementById('filter-tipo');
+        var searchInput = document.getElementById('search-sesion');
+        var searchForm = document.getElementById('form-search-sesion');
+        var searchBox = searchInput ? searchInput.closest('.tx-comite-search-box') : null;
         var cards = Array.from(document.querySelectorAll('.tx-sesion-card'));
-        var loadMoreBtnContainer = document.getElementById('sesiones-load-more-container');
-        var loadMoreBtn = document.getElementById('sesiones-btn-more');
-        
-        var visibleCount = 5;
-        var filteredCards = [];
+        var countStatus = document.getElementById('sesiones-count-status');
+        var emptyState = document.getElementById('sesiones-empty-state');
+        var resetBtn = document.getElementById('sesiones-btn-reset');
+        var loaderSentinel = document.getElementById('sesiones-load-more-container');
 
-        function applyFilters() {
-            if (!filterAnio || !filterTipo) return;
-            
-            var selectedAnio = filterAnio.value;
-            var selectedTipo = filterTipo.value;
-            
-            filteredCards = [];
-            
-            cards.forEach(function(card) {
-                var anio = card.getAttribute('data-anio');
-                var tipo = card.getAttribute('data-tipo');
-                
-                var matchAnio = (selectedAnio === 'Todos' || anio === selectedAnio);
-                var matchTipo = (selectedTipo === 'Todas' || tipo === selectedTipo);
-                
-                if (matchAnio && matchTipo) {
-                    filteredCards.push(card);
-                }
-                card.style.display = 'none'; // ocultar todos temporalmente
+        if (!filterAnio || !filterTipo || cards.length === 0) return;
+
+        cards.forEach(function (card) {
+            var rawSearch = card.getAttribute('data-titulo') || '';
+            card.dataset.normalizedSearch = normalizeSearchText(rawSearch);
+        });
+
+        var visibleLimit = getViewportBatchConfig().initial;
+        var isLoadingBatch = false;
+        var loadTimer = null;
+
+        function matchesCard(card, anioSel, tipoSel, terminoNorm) {
+            var cardAnio = card.getAttribute('data-anio') || '';
+            var cardTipo = (card.getAttribute('data-tipo') || '').toLowerCase();
+            var cardSearch = card.dataset.normalizedSearch || '';
+
+            var matchAnio = (anioSel === 'Todos') || (cardAnio === anioSel);
+            var matchTipo = (tipoSel === 'Todas') || (cardTipo === tipoSel.toLowerCase());
+            var matchSearch = !terminoNorm || (cardSearch.indexOf(terminoNorm) !== -1);
+
+            return matchAnio && matchTipo && matchSearch;
+        }
+
+        function getMatchingCards() {
+            var anioSel = filterAnio ? filterAnio.value : 'Todos';
+            var tipoSel = filterTipo ? filterTipo.value : 'Todas';
+            var terminoNorm = searchInput ? normalizeSearchText(searchInput.value) : '';
+            return cards.filter(function (card) {
+                return matchesCard(card, anioSel, tipoSel, terminoNorm);
             });
-            
-            visibleCount = 5;
-            updateView();
         }
-        
-        function updateView() {
-            // Mostrar hasta visibleCount
-            for (var i = 0; i < filteredCards.length; i++) {
-                if (i < visibleCount) {
-                    filteredCards[i].style.display = '';
-                } else {
-                    filteredCards[i].style.display = 'none';
-                }
+
+        function render() {
+            var anioSel = filterAnio ? filterAnio.value : 'Todos';
+            var tipoSel = filterTipo ? filterTipo.value : 'Todas';
+            var terminoNorm = searchInput ? normalizeSearchText(searchInput.value) : '';
+            var hasActiveFilters = (anioSel !== 'Todos') || (tipoSel !== 'Todas') || (terminoNorm.length > 0);
+
+            if (searchBox) {
+                searchBox.classList.toggle('is-filled', terminoNorm.length > 0);
             }
-            
-            if (loadMoreBtnContainer) {
-                if (visibleCount < filteredCards.length) {
-                    loadMoreBtnContainer.style.display = 'block';
-                } else {
-                    loadMoreBtnContainer.style.display = 'none';
-                }
+
+            if (resetBtn) {
+                resetBtn.classList.toggle('muestra--ninguno', !hasActiveFilters);
+            }
+
+            var matchingCards = cards.filter(function (card) {
+                return matchesCard(card, anioSel, tipoSel, terminoNorm);
+            });
+
+            var limit = hasActiveFilters ? matchingCards.length : visibleLimit;
+            var shownCount = 0;
+
+            cards.forEach(function (card) {
+                var match = matchesCard(card, anioSel, tipoSel, terminoNorm);
+                var show = match && (shownCount < limit);
+                card.classList.toggle('muestra--ninguno', !show);
+                if (show) shownCount++;
+            });
+
+            if (countStatus) {
+                var total = matchingCards.length;
+                countStatus.textContent = total === 0
+                    ? '0 sesiones encontradas'
+                    : 'Mostrando ' + shownCount + ' de ' + total + ' ' + (total === 1 ? 'sesión' : 'sesiones');
+            }
+
+            if (body) {
+                body.classList.toggle('muestra--ninguno', matchingCards.length === 0);
+            }
+
+            if (emptyState) {
+                emptyState.classList.toggle('muestra--ninguno', matchingCards.length > 0);
+            }
+
+            if (loaderSentinel) {
+                var hasMore = !hasActiveFilters && (matchingCards.length > shownCount);
+                loaderSentinel.classList.toggle('muestra--ninguno', !hasMore);
+                loaderSentinel.setAttribute('aria-busy', hasMore && isLoadingBatch ? 'true' : 'false');
             }
         }
-        
-        if (filterAnio) filterAnio.addEventListener('change', applyFilters);
-        if (filterTipo) filterTipo.addEventListener('change', applyFilters);
-        if (loadMoreBtn) {
-            loadMoreBtn.addEventListener('click', function(e) {
+
+        function loadNextBatch() {
+            if (isLoadingBatch) return;
+
+            var anioSel = filterAnio ? filterAnio.value : 'Todos';
+            var tipoSel = filterTipo ? filterTipo.value : 'Todas';
+            var terminoNorm = searchInput ? normalizeSearchText(searchInput.value) : '';
+            var hasActiveFilters = (anioSel !== 'Todos') || (tipoSel !== 'Todas') || (terminoNorm.length > 0);
+            if (hasActiveFilters) return;
+
+            var matchingCards = getMatchingCards();
+            if (visibleLimit >= matchingCards.length) return;
+
+            isLoadingBatch = true;
+            if (loaderSentinel) {
+                loaderSentinel.setAttribute('aria-busy', 'true');
+            }
+
+            clearTimeout(loadTimer);
+            loadTimer = setTimeout(function () {
+                var step = getViewportBatchConfig().step;
+                visibleLimit = Math.min(matchingCards.length, visibleLimit + step);
+                isLoadingBatch = false;
+                render();
+                checkSentinelInView();
+            }, 260);
+        }
+
+        function checkSentinelInView() {
+            if (!loaderSentinel || isLoadingBatch) return;
+            if (loaderSentinel.classList.contains('muestra--ninguno')) return;
+
+            var rect = loaderSentinel.getBoundingClientRect();
+            var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+            if (rect.top <= vh + 140) {
+                loadNextBatch();
+            }
+        }
+
+        function resetAndRender() {
+            clearTimeout(loadTimer);
+            isLoadingBatch = false;
+            visibleLimit = getViewportBatchConfig().initial;
+            render();
+            checkSentinelInView();
+        }
+
+        filterAnio.addEventListener('change', resetAndRender);
+        filterTipo.addEventListener('change', resetAndRender);
+        if (searchInput) {
+            searchInput.addEventListener('input', resetAndRender);
+            searchInput.addEventListener('search', resetAndRender);
+        }
+        if (searchForm) {
+            searchForm.addEventListener('submit', function (e) {
                 e.preventDefault();
-                visibleCount += 5;
-                updateView();
+                render();
             });
         }
-        
-        // Inicializar si los filtros existen
-        if (filterAnio && filterTipo && cards.length > 0) {
-            applyFilters();
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+                filterAnio.value = 'Todos';
+                filterTipo.value = 'Todas';
+                if (searchInput) searchInput.value = '';
+                resetAndRender();
+            });
         }
+
+        if (loaderSentinel && 'IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        loadNextBatch();
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px 0px 140px 0px',
+                threshold: 0.05
+            });
+            observer.observe(loaderSentinel);
+        }
+
+        window.addEventListener('scroll', checkSentinelInView, { passive: true });
+        window.addEventListener('resize', function () {
+            var minInitial = getViewportBatchConfig().initial;
+            if (visibleLimit < minInitial) {
+                visibleLimit = minInitial;
+                render();
+            }
+            checkSentinelInView();
+        }, { passive: true });
+
+        render();
+        checkSentinelInView();
     });
 })();
-

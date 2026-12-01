@@ -915,6 +915,26 @@ nav.navbar .container {
     gap: 4px;
 }
 
+.cp-doc-thumb.cp-doc-thumb--has-img {
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-doc-thumb__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cp-doc-thumb__logo-img {
+    max-width: 38px;
+    max-height: 22px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
 .cp-doc-thumb__nombre {
     font-size: 8px;
     font-weight: 700;
@@ -926,6 +946,71 @@ nav.navbar .container {
     display: flex;
     align-items: center;
     margin: 8px 0;
+}
+
+/* Lista y tarjeta horizontal de documentos (.cp-doc-item — compartida entre páginas) */
+
+.cp-docs-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cp-doc-item {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    box-shadow: var(--sesna-card-shadow);
+}
+
+.cp-doc-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cp-doc-titulo {
+    margin-bottom: 10px;
+}
+
+.cp-doc-desc {
+    margin-bottom: 14px;
+}
+
+.cp-doc-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cp-doc-meta__sep { color: var(--color-gris); }
+
+.cp-doc-acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 180px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+    .cp-doc-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cp-doc-acciones {
+        width: 100%;
+        flex-direction: row;
+    }
+
+    .cp-doc-acciones .boton__primario,
+    .cp-doc-acciones .boton__secundario {
+        flex: 1;
+    }
 }
 
 /* ============================================================

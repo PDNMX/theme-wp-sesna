@@ -28,7 +28,7 @@ get_header();
                         Promovemos el respeto a los Derechos Humanos, la igualdad de género y la no discriminación, contribuyendo a fortalecer la cultura de integridad y prevenir la violencia en la Secretaría Ejecutiva del Sistema Nacional Anticorrupción.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__6--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end position-relative">
+                <div class="columna__12 columna__4--md columna__6--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end posicion--relativa">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/heroes_section/' . rawurlencode('Derechos humanos Encabezado.png') ); ?>"
                          alt="Derechos Humanos y Perspectiva de Género"
                          class="sesna-hero__img"
@@ -45,50 +45,81 @@ get_header();
     $dh_pdf_nondiscriminacion = $dh_upload_url . '2026/06/pronunciamiento_no_discriminacion2026.pdf';
     $dh_pdf_acoso             = $dh_upload_url . '2026/06/pronunciamiento_has2026.pdf';
     ?>
-    <section class="dh-pronunciamientos pt-3 pb-5">
+    <section class="dh-pronunciamientos pt--16 pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--8">Pronunciamientos</h2>
             <p class="sh1r color--neutro600 mb--0">Conoce nuestros pronunciamientos institucionales.</p>
 
-            <div class="reticulaGrid__12 mt--16">
-                <div class="columna__12 columna__6--md">
-                    <a href="javascript:void(0)"
-                       data-modal-target="#pdfViewerModal"
-                       data-pdf-url="<?php echo esc_url( $dh_pdf_nondiscriminacion ); ?>"
-                       data-pdf-title="Pronunciamiento de No Discriminación 2026"
-                       class="sna-noticias-card alto--100 posicion--relativa decoracion--ninguna color--neutro800 muestra--flex align-items-center ancho--100 gap--16">
-                        <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
-                            <div class="cp-doc-thumb__logo">
-                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
-                            </div>
-                            <p class="cp-doc-thumb__nombre">Pronunciamiento de No Discriminación</p>
+            <div class="cp-docs-lista mt--24">
+                <!-- Pronunciamiento 1 -->
+                <div class="cp-doc-item">
+                    <div class="cp-doc-thumb cp-doc-thumb--burgundi">
+                        <div class="cp-doc-thumb__logo">
+                            <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                         </div>
-                        <h3 class="sh1b mb--0 flex-grow-1 texto--justify">Pronunciamiento de No Discriminación</h3>
-                        <?= sesna_render_snd_svg_icon('snd-chevron--right', 'color--neutro600 flex-shrink-0 icono--16') ?>
-                    </a>
+                        <p class="cp-doc-thumb__nombre">Pronunciamiento de No Discriminación</p>
+                    </div>
+
+                    <div class="cp-doc-info">
+                        <span class="insignia-borde insignia-guinda mb--4">Documento</span>
+                        <h3 class="cp-doc-titulo sh1b">Pronunciamiento de No Discriminación</h3>
+                        <div class="cp-doc-meta">
+                            <span class="muestra--flex-linea align-items-center gap--8">
+                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
+                                <span class="sh1b color--pguinda600 mb--0">PDF</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="cp-doc-acciones">
+                        <button type="button"
+                                class="boton__secundario"
+                                data-modal-target="#pdfViewerModal"
+                                data-pdf-url="<?php echo esc_url( $dh_pdf_nondiscriminacion ); ?>"
+                                data-pdf-title="Pronunciamiento de No Discriminación 2026"
+                                aria-label="Ver documento: Pronunciamiento de No Discriminación">
+                            <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
+                        </button>
+                    </div>
                 </div>
-                <div class="columna__12 columna__6--md">
-                    <a href="javascript:void(0)"
-                       data-modal-target="#pdfViewerModal"
-                       data-pdf-url="<?php echo esc_url( $dh_pdf_acoso ); ?>"
-                       data-pdf-title="Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual 2026"
-                       class="sna-noticias-card alto--100 posicion--relativa decoracion--ninguna color--neutro800 muestra--flex align-items-center ancho--100 gap--16">
-                        <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
-                            <div class="cp-doc-thumb__logo">
-                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
-                            </div>
-                            <p class="cp-doc-thumb__nombre">Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual</p>
+
+                <!-- Pronunciamiento 2 -->
+                <div class="cp-doc-item">
+                    <div class="cp-doc-thumb cp-doc-thumb--burgundi">
+                        <div class="cp-doc-thumb__logo">
+                            <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                         </div>
-                        <h3 class="sh1b mb--0 flex-grow-1 texto--justify">Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual</h3>
-                        <?= sesna_render_snd_svg_icon('snd-chevron--right', 'color--neutro600 flex-shrink-0 icono--16') ?>
-                    </a>
+                        <p class="cp-doc-thumb__nombre">Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual</p>
+                    </div>
+
+                    <div class="cp-doc-info">
+                        <span class="insignia-borde insignia-guinda mb--4">Documento</span>
+                        <h3 class="cp-doc-titulo sh1b">Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual</h3>
+                        <div class="cp-doc-meta">
+                            <span class="muestra--flex-linea align-items-center gap--8">
+                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
+                                <span class="sh1b color--pguinda600 mb--0">PDF</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="cp-doc-acciones">
+                        <button type="button"
+                                class="boton__secundario"
+                                data-modal-target="#pdfViewerModal"
+                                data-pdf-url="<?php echo esc_url( $dh_pdf_acoso ); ?>"
+                                data-pdf-title="Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual 2026"
+                                aria-label="Ver documento: Pronunciamiento de Cero Tolerancia al Acoso y Hostigamiento Sexual">
+                            <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ── Campañas de Sensibilización ───────────────────────── -->
-    <section class="dh-campanias pb-5">
+    <section class="dh-campanias pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--8">Campañas de sensibilización</h2>
             <p class="sh1r color--neutro600 mb--0">Conoce nuestras campañas permanentes para construir espacios libres de violencia y discriminación.</p>
@@ -180,8 +211,8 @@ get_header();
                             }
                         }
                 ?>
-                <div class="columna__12 columna__6--md columna__3--lg mb-4">
-                    <div class="dh-campania-card dh-campania-trigger h-100 d-flex flex-column"
+                <div class="columna__12 columna__6--md columna__3--lg">
+                    <div class="dh-campania-card dh-campania-trigger"
                          role="button"
                          tabindex="0"
                          data-modal-target="#modal-campania"
@@ -204,7 +235,7 @@ get_header();
                         </div>
                         <h3 class="dh-campania-card__title sh1b"><?php echo esc_html($dh_c_titulo); ?></h3>
                         <p class="dh-campania-card__desc b1r flex-grow-1 mb--16 texto--justify"><?php echo esc_html($dh_c_resumen); ?></p>
-                        <div class="dh-campania-card__cta mt-auto texto--derecha--md">
+                        <div class="dh-campania-card__cta mt--auto texto--derecha--md">
                             <span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Leer más</span>
                         </div>
                     </div>
@@ -224,7 +255,7 @@ get_header();
     </section>
 
     <!-- ── Acciones X la Integridad ──────────────────────────── -->
-    <section class="dh-acciones pb-5">
+    <section class="dh-acciones pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--8">Acciones x la integridad</h2>
             <p class="sh1r color--neutro600 mb--0">Acciones X la integridad es nuestra publicación permanente sobre integridad, Derechos Humanos y perspectiva de género.</p>
@@ -274,14 +305,14 @@ get_header();
             ?>
 
             <?php if (!empty($dh_catalogo_paginas)) : ?>
-                <div class="dh-acciones-card cd-clickable mt-4"
+                <div class="dh-acciones-card cd-clickable mt--24"
                      role="button"
                      tabindex="0"
                      data-modal-target="#modal-catalogo"
                      data-titulo="<?php echo esc_attr($dh_catalogo_titulo); ?>"
                      data-paginas="<?php echo esc_attr( json_encode($dh_catalogo_paginas) ); ?>">
             <?php else : ?>
-                <div class="dh-acciones-card mt-4">
+                <div class="dh-acciones-card mt--24">
             <?php endif; ?>
                 <div class="reticulaGrid__12 gap--0 align-items-center">
                     <div class="columna__12 columna__4--md">
@@ -311,50 +342,64 @@ get_header();
     </section>
 
     <!-- ── Comité de Igualdad de Género ──────────────────────── -->
-    <section class="dh-comite pb-5 mb-4">
+    <section class="dh-comite pb--48 mb--24">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--8">Comité de igualdad de género</h2>
             <p class="sh1r color--neutro600 mb--0">Consulta las sesiones y actas del Comité de Igualdad de Género (CIG-SESNA).</p>
 
-            <div class="dh-comite-panel mt--32">
-                <h3 class="sh0b color--neutro800 mb--24">Sesiones del Comité</h3>
-                <!-- Filtros Sesiones -->
-                <?php
-                $sesiones = [];
-                $anios_unicos = [];
-                $args_actas = array(
-                    'post_type'      => 'dh_comite_acta',
-                    'posts_per_page' => -1,
-                    'post_status'    => 'publish',
-                    'meta_key'       => '_dh_cg_anio',
-                    'orderby'        => 'meta_value_num',
-                    'order'          => 'DESC',
-                    'no_found_rows'  => true,
-                    'update_post_term_cache' => false,
-                );
-                $actas_query = new WP_Query($args_actas);
-                if ($actas_query->have_posts()) {
-                    while ($actas_query->have_posts()) {
-                        $actas_query->the_post();
-                        $pid = get_the_ID();
-                        $anio = get_post_meta($pid, '_dh_cg_anio', true);
-                        if (!empty($anio) && !in_array($anio, $anios_unicos)) {
-                            $anios_unicos[] = $anio;
-                        }
-                        $sesiones[] = [
-                            'anio'      => $anio,
-                            'titulo'    => get_the_title(),
-                            'tipo'      => get_post_meta($pid, '_dh_cg_tipo', true),
-                            'modal'     => get_post_meta($pid, '_dh_cg_modalidad', true),
-                            'url'       => sesna_resolve_archivo_url(get_post_meta($pid, '_dh_cg_url', true)),
-                        ];
+            <?php
+            $sesiones = [];
+            $anios_unicos = [];
+            $args_actas = array(
+                'post_type'      => 'dh_comite_acta',
+                'posts_per_page' => -1,
+                'post_status'    => 'publish',
+                'meta_key'       => '_dh_cg_anio',
+                'orderby'        => 'meta_value_num',
+                'order'          => 'DESC',
+                'no_found_rows'  => true,
+                'update_post_term_cache' => false,
+            );
+            $actas_query = new WP_Query($args_actas);
+            if ($actas_query->have_posts()) {
+                while ($actas_query->have_posts()) {
+                    $actas_query->the_post();
+                    $pid = get_the_ID();
+                    $anio = get_post_meta($pid, '_dh_cg_anio', true);
+                    if (!empty($anio) && !in_array($anio, $anios_unicos)) {
+                        $anios_unicos[] = $anio;
                     }
-                    wp_reset_postdata();
+                    $sesiones[] = [
+                        'anio'      => $anio,
+                        'titulo'    => get_the_title(),
+                        'tipo'      => get_post_meta($pid, '_dh_cg_tipo', true),
+                        'modal'     => get_post_meta($pid, '_dh_cg_modalidad', true),
+                        'url'       => sesna_resolve_archivo_url(get_post_meta($pid, '_dh_cg_url', true)),
+                    ];
                 }
-                rsort($anios_unicos);
-                ?>
+                wp_reset_postdata();
+            }
+            rsort($anios_unicos);
+            ?>
+
+            <div class="dh-comite-panel mt--32">
+                <!-- Encabezado y Contador (Atomo/Count & actions — 22373:36067) -->
+                <div class="tx-comite-panel__header mb--24">
+                    <div>
+                        <h3 class="sh0b color--neutro800 mb--4">Sesiones del Comité</h3>
+                        <p class="b1r color--neutro600 mb--0" id="sesiones-count-status" aria-live="polite">
+                            Mostrando <?= min(5, count($sesiones)) ?> de <?= count($sesiones) ?> sesiones
+                        </p>
+                    </div>
+                    <button type="button" id="sesiones-btn-reset" class="boton__fantasma tx-comite-reset-btn muestra--ninguno">
+                        <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
+                        Limpiar filtros
+                    </button>
+                </div>
+
+                <!-- Filtros Sesiones -->
                 <div class="reticulaGrid__12 mb--32 align-items-end">
-                    <div class="columna__12 columna__6--sm columna__3--md mb--16 mb--0--md">
+                    <div class="columna__12 columna__6--md columna__3--lg">
                         <label for="filter-anio" class="b1sb dblock color--neutro800 mb--8">Año</label>
                         <div class="tx-select-wrap">
                             <select id="filter-anio" class="tx-comite-select tx-comite-filter-control">
@@ -366,7 +411,7 @@ get_header();
                             <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20 tx-select-chevron') ?>
                         </div>
                     </div>
-                    <div class="columna__12 columna__6--sm columna__4--md">
+                    <div class="columna__12 columna__6--md columna__3--lg">
                         <label for="filter-tipo" class="b1sb dblock color--neutro800 mb--8">Tipo de sesión</label>
                         <div class="tx-select-wrap">
                             <select id="filter-tipo" class="tx-comite-select tx-comite-filter-control">
@@ -377,11 +422,22 @@ get_header();
                             <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20 tx-select-chevron') ?>
                         </div>
                     </div>
+                    <div class="columna__12 columna__12--md columna__6--lg">
+                        <label for="search-sesion" class="b1sb dblock color--neutro800 mb--8">Buscar sesión</label>
+                        <form class="search-container" role="search" id="form-search-sesion" action="javascript:void(0);">
+                            <div class="form__inset general-search tx-comite-search-box tx-comite-filter-control">
+                                <?= sesna_render_snd_svg_icon('snd-search', 'search-icon icono--24') ?>
+                                <input type="search" id="search-sesion" name="q" placeholder="Buscar por nombre o modalidad de sesión..." class="sh0r js-input tx-comite-search-input" autocomplete="off" />
+                            </div>
+                        </form>
+                    </div>
                 </div>
                 <div class="tx-comite-card-list" id="sesiones-list-container">
-                    <?php foreach ( $sesiones as $dh_idx => $sesion ) : ?>
+                    <?php foreach ( $sesiones as $dh_idx => $sesion ) :
+                        $busqueda_dh = trim($sesion['titulo'] . ' ' . $sesion['tipo'] . ' ' . $sesion['modal'] . ' ' . $sesion['anio']);
+                    ?>
                     <!-- Card — SND UI Kit (Cards *: 12022:57247 / 37597:51336) -->
-                    <div class="tx-comite-card tx-sesion-card" data-anio="<?php echo esc_attr($sesion['anio']); ?>" data-tipo="<?php echo esc_attr($sesion['tipo']); ?>"<?= $dh_idx >= 5 ? ' style="display:none;"' : '' ?>>
+                    <div class="tx-comite-card tx-sesion-card<?= $dh_idx >= 5 ? ' muestra--ninguno' : '' ?>" data-anio="<?php echo esc_attr($sesion['anio']); ?>" data-tipo="<?php echo esc_attr($sesion['tipo']); ?>" data-titulo="<?php echo esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_dh, 'UTF-8') : strtolower($busqueda_dh) ); ?>">
 
                         <!-- Date Column -->
                         <div class="tx-comite-card-date">
@@ -396,10 +452,9 @@ get_header();
 
                         <!-- Action Column — Botón Fantasma Horizontal (4.2 Botones) -->
                         <div class="tx-comite-card-action">
-                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?php echo esc_url($sesion['url']); ?>" data-pdf-title="<?php echo esc_attr($sesion['titulo']); ?>">
-                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24') ?>
-                                Acta
-                                <?= sesna_render_snd_svg_icon('snd-chevron--right', 'icono--20') ?>
+                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?php echo esc_url($sesion['url']); ?>" data-pdf-title="<?php echo esc_attr($sesion['titulo']); ?>" aria-label="<?php echo esc_attr('Consultar acta: ' . $sesion['titulo']); ?>">
+                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?>
+                                Consultar
                             </button>
                         </div>
 
@@ -407,32 +462,35 @@ get_header();
                     <?php endforeach; ?>
                 </div>
 
-                <!-- Ver más Sesiones -->
-                <?php if (count($sesiones) > 5) : ?>
-                <div class="text-center mt-5" id="sesiones-load-more-container">
-                    <a href="javascript:void(0)" id="sesiones-btn-more" class="boton__fantasma">
-                        Ver más sesiones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16') ?>
-                    </a>
+                <!-- Estado vacío Sesiones — Mensajes informativos SND v1.0.0 (Informativo) -->
+                <div role="status">
+                    <div id="sesiones-empty-state" class="mensajeInformativo mensajeInformativo--informativo mt--16 muestra--ninguno" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="sesiones-empty-state">
+                        No se encontraron sesiones que coincidan con los filtros seleccionados.
+                    </div>
                 </div>
-                <?php endif; ?>
+
+                <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                <div id="sesiones-load-more-container" class="sesna-inline-loader mt--16" role="status" aria-live="polite">
+                    <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
+                </div>
             </div>
         </div>
     </section>
 
 </div>
 
-<!-- ── Modal Unificada: Campañas de Sensibilización (SND v1.1.0) ──────── -->
+<!-- ── Modal Unificada: Campañas de Sensibilización (SND v1.0.0) ──────── -->
 <div class="modal tx-pdf-modal snd-modal" id="modal-campania" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-content dh-modal-content">
             <!-- Botón de Cerrar -->
-            <button type="button" class="boton__fantasma tx-pdf-modal__close-btn position-absolute top-0 end-0 m-3 z--3" data-modal-dismiss aria-label="Cerrar modal">
+            <button type="button" class="boton__fantasma tx-pdf-modal__close-btn dh-modal-close" data-modal-dismiss aria-label="Cerrar modal">
                 <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
             </button>
 
-            <div class="modal-body p-4 p-md-5 position-relative" id="dh-modal-body">
+            <div class="modal-body dh-modal-body" id="dh-modal-body">
                 <!-- Contenido inyectado dinámicamente por derechos-humanos.js -->
-                <div class="d-flex justify-content-center align-items-center" style="min-height: 200px;">
+                <div class="dh-modal-loader">
                     <i class="snd__icono snd-snd-loading2 icono__spin icono--32 color--neutro600" data-snd-procesado="true" aria-hidden="true"></i>
                 </div>
             </div>
@@ -440,7 +498,7 @@ get_header();
     </div>
 </div>
 
-<!-- ── Modal: Catálogo Digital (flipbook) (SND v1.1.0) ────────────────── -->
+<!-- ── Modal: Catálogo Digital (flipbook) (SND v1.0.0) ────────────────── -->
 <div class="modal tx-pdf-modal snd-modal" id="modal-catalogo" tabindex="-1" role="dialog" aria-labelledby="cd-flipbook-title" aria-hidden="true">
     <div class="tx-pdf-modal__dialog cd-flipbook-dialog">
         <div class="tx-pdf-modal__content cd-flipbook-content">
@@ -456,7 +514,7 @@ get_header();
             <div class="cd-flipbook-body" id="cd-flipbook-container">
                 <div class="cd-flipbook-loader" id="cd-flipbook-loader">
                     <i class="snd__icono snd-snd-loading2 icono__spin icono--32 color--principal mb--8" data-snd-procesado="true" aria-hidden="true"></i>
-                    <p class="b2r color--neutro700 mb--0">Cargando publicación...</p>
+                    <p class="b1r color--neutro700 mb--0">Cargando publicación...</p>
                 </div>
                 <div class="cd-flipbook-stage" id="cd-flipbook-stage">
                     <div id="cd-flipbook-book" class="cd-flipbook-book"></div>
@@ -466,7 +524,7 @@ get_header();
             <!-- Footer con controles de navegación SND -->
             <div class="tx-pdf-modal__footer cd-flipbook-footer">
                 <div class="cd-flipbook-controls" id="cd-flipbook-controls">
-                    <button type="button" class="boton__fantasma cd-flipbook-btn cd-flipbook-btn--home" id="cd-btn-home" aria-label="Volver a la portada" title="Volver a la portada">
+                    <button type="button" class="boton__fantasma cd-flipbook-btn cd-flipbook-btn--home" id="cd-btn-home" aria-label="Volver a la portada">
                         <?= sesna_render_snd_svg_icon('snd-renew', 'icono--20') ?>
                         <span class="cd-flipbook-btn__label">Portada</span>
                     </button>
@@ -486,24 +544,19 @@ get_header();
 </div>
 
 <!-- ── Lightbox: Visor de imágenes de galería ────────────── -->
-<div id="dh-lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen" style="display:none; position:fixed; inset:0; z-index:20000010;">
-    <div id="dh-lightbox__overlay" style="position:absolute; inset:0; background:rgba(0,0,0,0.88); cursor:zoom-out;"></div>
-    <div id="dh-lightbox__box" style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; padding:20px;">
+<div id="dh-lightbox" class="muestra--ninguno" role="dialog" aria-modal="true" aria-label="Visor de imagen">
+    <div id="dh-lightbox__overlay"></div>
+    <div id="dh-lightbox__box">
         <!-- Cerrar -->
-        <button id="dh-lightbox__close" aria-label="Cerrar"
-            style="position:absolute; top:16px; right:20px; background:rgba(255,255,255,0.15); border:none; border-radius:50%; width:40px; height:40px; font-size:24px; color:#fff; cursor:pointer; line-height:1; display:flex; align-items:center; justify-content:center;">&times;</button>
+        <button type="button" id="dh-lightbox__close" class="dh-lightbox__btn" aria-label="Cerrar">&times;</button>
         <!-- Prev -->
-        <button id="dh-lightbox__prev" aria-label="Anterior"
-            style="position:absolute; left:16px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; border-radius:50%; width:46px; height:46px; font-size:28px; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;">&#8249;</button>
+        <button type="button" id="dh-lightbox__prev" class="dh-lightbox__btn" aria-label="Anterior">&#8249;</button>
         <!-- Imagen -->
-        <img id="dh-lightbox__img" src="" alt=""
-            style="max-width:90vw; max-height:82vh; object-fit:contain; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,0.5); transition:opacity .2s;">
+        <img id="dh-lightbox__img" src="" alt="">
         <!-- Next -->
-        <button id="dh-lightbox__next" aria-label="Siguiente"
-            style="position:absolute; right:16px; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.15); border:none; border-radius:50%; width:46px; height:46px; font-size:28px; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center;">&#8250;</button>
+        <button type="button" id="dh-lightbox__next" class="dh-lightbox__btn" aria-label="Siguiente">&#8250;</button>
         <!-- Contador -->
-        <div id="dh-lightbox__counter"
-            style="margin-top:14px; color:rgba(255,255,255,0.7); font-size:13px; font-weight:500; letter-spacing:.05em;"></div>
+        <div id="dh-lightbox__counter"></div>
     </div>
 </div>
 

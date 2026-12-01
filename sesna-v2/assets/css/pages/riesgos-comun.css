@@ -58,28 +58,6 @@
     margin: 0;
 }
 
-/* Miniatura con imagen destacada o logo (sesna_render_recurso_card) */
-
-.cp-doc-thumb.cp-doc-thumb--has-img {
-    padding: 0;
-    align-items: center;
-    justify-content: center;
-}
-
-.cp-doc-thumb__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.cp-doc-thumb__logo-img {
-    max-width: 38px;
-    max-height: 22px;
-    object-fit: contain;
-    filter: brightness(0) invert(1);
-}
-
 /* ── Encabezado Recursos (compartido) ── */
 
 .cp-recursos__icono-box {
@@ -108,75 +86,4 @@
     margin-top: 8px;
     margin-bottom: 0;
     border-radius: 2px;
-}
-
-/* ── Lista de documentos (compartida) ── */
-
-.cp-docs-lista {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.cp-doc-item {
-    background-color: var(--sesna-card-bg);
-    border: var(--sesna-card-border);
-    border-radius: var(--sesna-card-radius);
-    padding: 24px 28px;
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    box-shadow: var(--sesna-card-shadow);
-}
-
-/* Info */
-
-.cp-doc-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.cp-doc-titulo {
-    margin-bottom: 10px;
-}
-
-.cp-doc-desc {
-    margin-bottom: 14px;
-}
-
-.cp-doc-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.cp-doc-meta__sep { color: var(--color-gris); }
-
-/* Botones */
-
-.cp-doc-acciones {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 180px;
-    flex-shrink: 0;
-}
-
-/* ── Responsive ── */
-
-@media (max-width: 767px) {
-    .cp-doc-item {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .cp-doc-acciones {
-        width: 100%;
-        flex-direction: row;
-    }
-
-    .cp-doc-acciones .boton__primario,
-    .cp-doc-acciones .boton__secundario {
-        flex: 1;
-    }
 }

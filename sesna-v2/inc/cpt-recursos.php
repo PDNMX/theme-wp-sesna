@@ -447,14 +447,19 @@ function sesna_render_recurso_card($post) {
             <span class="insignia-borde insignia-guinda mb--4"><?php echo esc_html($badge); ?></span>
             <h3 class="cp-doc-titulo sh1b"><?php echo esc_html($titulo); ?></h3>
             <p class="cp-doc-desc b1r"><?php echo esc_html($descripcion); ?></p>
-            <div class="cp-doc-meta b1r">
-                <span><?php echo sesna_render_snd_svg_icon('snd-calendar', 'icono--16'); ?> <?php echo esc_html($anio); ?></span>
-                <span class="cp-doc-meta__sep">·</span>
-                <span><?php echo sesna_render_snd_svg_icon('snd-document', 'icono--16'); ?> <?php echo esc_html($formato); ?></span>
-                <?php if (!empty($paginas)) : ?>
-                <span class="cp-doc-meta__sep">·</span>
-                <span><?php echo esc_html($paginas); ?></span>
+            <div class="cp-doc-meta">
+                <?php if (!empty($anio)) : ?>
+                <span class="muestra--flex-linea align-items-center gap--8">
+                    <?php echo sesna_render_snd_svg_icon('snd-calendar', 'icono--20 color--neutro600'); ?>
+                    <span class="b1r color--neutro700 mb--0"><?php echo esc_html($anio); ?></span>
+                </span>
+                <span class="cp-doc-meta__sep" aria-hidden="true">·</span>
                 <?php endif; ?>
+                <?php $formato_icono = (strtoupper($formato) === 'PDF') ? 'snd-document--pdf' : 'snd-document'; ?>
+                <span class="muestra--flex-linea align-items-center gap--8">
+                    <?php echo sesna_render_snd_svg_icon($formato_icono, 'icono--20 color--pguinda600'); ?>
+                    <span class="sh1b color--pguinda600 mb--0"><?php echo esc_html($formato); ?></span>
+                </span>
             </div>
         </div>
 
