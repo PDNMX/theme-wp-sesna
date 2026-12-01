@@ -56,15 +56,6 @@
 }
 
 
-/* Accesos rápidos: cards de 4 columnas → ícono más compacto (tamaño propio de esta página; el diseño vive en card.css) */
-.tx-accesos .sesna-card {
-    --sesna-card-icon-size: 48px;
-    --sesna-card-icon-glyph: 28px;
-    --sesna-card-gap: 12px;
-    --sesna-card-header-gap: 16px;
-    --sesna-card-text-align: left;   /* 4 columnas: el texto justificado deja huecos */
-}
-
 /* Overlay para consultar manual */
 
 .page-transparencia .tx-card-manual-overlay {
@@ -74,6 +65,9 @@
     width: 100%;
     background: rgba(97, 18, 50, 0.96);
     color: var(--color-blanco) !important;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
     padding: 14px 16px;
     text-align: center;
     transform: translateY(100%);
@@ -95,6 +89,18 @@
     box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
 }
 
+@media (min-width: 768px) {
+    .page-transparencia .sesna-card:has(.tx-card-manual-overlay) .sesna-card__action {
+        transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+
+    .page-transparencia .sesna-card:has(.tx-card-manual-overlay):hover .sesna-card__action,
+    .page-transparencia .sesna-card:has(.tx-card-manual-overlay):focus-within .sesna-card__action {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
 .page-transparencia .tx-card-manual-overlay:hover,
 .page-transparencia .tx-card-manual-overlay:focus-visible {
     background: var(--pguinda950, #4a0c26);
@@ -112,12 +118,7 @@
     }
 }
 
-/* Banda de contacto */
-
-.page-transparencia .tx-contacto {
-    background-color: var(--neutro200);
-    border-top: 1px solid var(--neutro400);
-}
+/* Card de contacto */
 
 .page-transparencia .tx-contacto__icon-wrap {
     width: 48px;

@@ -121,6 +121,7 @@ function sesna_template_scripts_map()
 				'page-programa-implemetancion-pna.php',
 				'page-riesgos-inteligencia.php',
 				'page-seguimiento-evaluacion.php',
+				'page-transparencia.php',
 				'template-transparencia-archivos.php',
 				'template-transparencia-comite.php',
 				'template-transparencia-datospersonales.php',

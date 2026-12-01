@@ -150,12 +150,15 @@ img.sesna-card__icon {
 
 .sesna-card__title {
     min-width: 0;
+    margin-bottom: 0;
     color: var(--sesna-card-title-color);
     overflow-wrap: anywhere;   /* una palabra larga nunca desborda la card */
 }
 
 .sesna-card .sesna-card__title a {
     color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
     text-decoration: none;
 }
 

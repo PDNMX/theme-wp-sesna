@@ -100,7 +100,7 @@ $documentos = sesna_get_datos_personales_docs();
                     $busqueda_dp = trim($doc['titulo'] . ' ' . $doc['tipo'] . ' ' . $doc['anio']);
                 ?>
                 <!-- Card — SND UI Kit (Cards *: 12022:57247 / 37597:51336) -->
-                <div class="tx-comite-card tx-sesion-card" data-anio="<?= esc_attr($doc['anio']) ?>" data-tipo="<?= esc_attr($doc['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_dp, 'UTF-8') : strtolower($busqueda_dp) ) ?>"<?= $dp_idx >= 5 ? ' style="display:none;"' : '' ?>>
+                <div class="tx-comite-card tx-sesion-card<?= $dp_idx >= 5 ? ' muestra--ninguno' : '' ?>" data-anio="<?= esc_attr($doc['anio']) ?>" data-tipo="<?= esc_attr($doc['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_dp, 'UTF-8') : strtolower($busqueda_dp) ) ?>">
 
                     <!-- Date Column -->
                     <div class="tx-comite-card-date">
@@ -115,10 +115,9 @@ $documentos = sesna_get_datos_personales_docs();
 
                     <!-- Action Column — Botón Fantasma Horizontal (4.2 Botones) -->
                     <div class="tx-comite-card-action">
-                        <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($doc['enlace']) ?>" data-pdf-title="<?= esc_attr($doc['titulo']) ?>">
-                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24') ?>
+                        <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($doc['enlace']) ?>" data-pdf-title="<?= esc_attr($doc['titulo']) ?>" aria-label="<?= esc_attr('Consultar ' . $doc['titulo']) ?>">
+                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?>
                             Consultar
-                            <?= sesna_render_snd_svg_icon('snd-chevron--right', 'icono--20') ?>
                         </button>
                     </div>
 
@@ -133,11 +132,9 @@ $documentos = sesna_get_datos_personales_docs();
                 </div>
             </div>
 
-            <!-- Ver más Documentos -->
-            <div class="texto--centro mt--32" id="documentos-load-more-container">
-                <button type="button" id="documentos-btn-more" class="boton__fantasma">
-                    Ver más documentos <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                </button>
+            <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+            <div id="documentos-load-more-container" class="sesna-inline-loader mt--16" role="status" aria-live="polite">
+                <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
             </div>
         </div>
 

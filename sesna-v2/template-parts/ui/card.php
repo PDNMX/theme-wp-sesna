@@ -44,14 +44,15 @@ if (!defined('ABSPATH')) {
 $href      = isset($args['href']) ? (string) $args['href'] : '';
 $target    = isset($args['target']) ? (string) $args['target'] : '';
 $stretched = !empty($args['stretched']);
-$tag       = isset($args['tag']) ? (string) $args['tag'] : ( ( $href !== '' && !$stretched ) ? 'a' : 'div' );
+$action    = isset($args['action']) && is_array($args['action']) ? $args['action'] : null;
+$is_button_action = ( isset($action['type']) && $action['type'] === 'button' );
+$tag       = isset($args['tag']) ? (string) $args['tag'] : ( ( $href !== '' && !$stretched && !$is_button_action ) ? 'a' : 'div' );
 $title_tag = isset($args['title_tag']) ? (string) $args['title_tag'] : 'h3';
 $title     = isset($args['title']) ? (string) $args['title'] : '';
 $text      = isset($args['text']) ? (string) $args['text'] : '';
 $icon      = isset($args['icon']) ? (string) $args['icon'] : '';
 $icon_img  = isset($args['icon_img']) ? (string) $args['icon_img'] : '';
 $icon_alt  = isset($args['icon_alt']) ? (string) $args['icon_alt'] : '';
-$action    = isset($args['action']) && is_array($args['action']) ? $args['action'] : null;
 $attrs     = isset($args['attrs']) && is_array($args['attrs']) ? $args['attrs'] : array();
 $is_interactive = ( $tag === 'a' ) || ( $stretched && $href !== '' ) || isset( $attrs['role'] );
 $class     = 'sesna-card' . ( ! $is_interactive ? ' sesna-card--estatica' : '' ) . ( !empty($args['class']) ? ' ' . $args['class'] : '' );
@@ -78,9 +79,9 @@ foreach ( $attrs as $attr_name => $attr_val ) {
             <span class="sesna-card__icon" aria-hidden="true"><?= sesna_render_snd_svg_icon( $icon, 'icono--32' ) ?></span>
         <?php endif; ?>
         <?php if ( $title !== '' ) : ?>
-            <<?php echo esc_html( $title_tag ); ?> class="sesna-card__title sh1b">
+            <<?php echo esc_html( $title_tag ); ?> class="sesna-card__title sh1b mb--0">
                 <?php if ( $stretched && $href !== '' ) : ?>
-                    <a href="<?php echo esc_url( $href ); ?>"<?php echo $new_window ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="enlace--expandido decoracion--ninguna"><?php echo esc_html( $title ); ?><?php if ( $new_window ) : ?><span class="oculto"> (abre en ventana nueva)</span><?php endif; ?></a>
+                    <a href="<?php echo esc_url( $href ); ?>"<?php echo $new_window ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="enlace--expandido sh1b decoracion--ninguna"><?php echo esc_html( $title ); ?><?php if ( $new_window ) : ?><span class="oculto"> (abre en ventana nueva)</span><?php endif; ?></a>
                 <?php else : ?>
                     <?php echo esc_html( $title ); ?>
                 <?php endif; ?>
@@ -97,11 +98,17 @@ foreach ( $attrs as $attr_name => $attr_val ) {
         <div class="sesna-card__action">
             <?php if ( ( $action['type'] ?? 'link' ) === 'arrow' ) : ?>
                 <?= sesna_render_snd_svg_icon( 'snd-chevron--right', 'icono--20 sesna-card__arrow' ) ?>
-            <?php elseif ( ( $action['type'] ?? 'link' ) === 'button' ) : ?>
-                <span class="boton__primario"<?php echo !empty($action['aria_label']) ? ' aria-label="' . esc_attr( $action['aria_label'] ) . '"' : ''; ?>>
+            <?php elseif ( ( $action['type'] ?? 'link' ) === 'button' ) :
+                $btn_href  = isset($action['href']) ? (string) $action['href'] : $href;
+                $btn_aria  = !empty($action['aria_label']) ? (string) $action['aria_label'] : ( !empty($args['aria_label']) ? (string) $args['aria_label'] : '' );
+                $btn_attrs = ' href="' . esc_url( $btn_href ) . '"';
+                $btn_attrs .= $new_window ? ' target="_blank" rel="noopener noreferrer"' : '';
+                $btn_attrs .= $btn_aria !== '' ? ' aria-label="' . esc_attr( $btn_aria ) . '"' : '';
+                ?>
+                <a class="boton__primario"<?php echo $btn_attrs; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
                     <?php if ( !empty($action['icon']) ) { echo sesna_render_snd_svg_icon( $action['icon'], 'icono--16' ); } ?>
                     <?php echo esc_html( $action['label'] ?? '' ); ?>
-                </span>
+                </a>
             <?php else : ?>
                 <span class="sesna-card__link sh1b"><?php echo esc_html( $action['label'] ?? '' ); ?></span>
             <?php endif; ?>

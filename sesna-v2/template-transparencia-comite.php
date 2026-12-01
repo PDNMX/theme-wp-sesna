@@ -170,7 +170,7 @@ wp_reset_postdata();
                     <div class="tx-comite-card-list" id="sesiones-list-container">
                         <?php foreach ($sesiones as $s_idx => $sesion): ?>
                         <!-- Card — SND UI Kit (Cards *: 12022:57247 / 37597:51336) -->
-                        <div class="tx-comite-card tx-sesion-card" data-anio="<?= esc_attr($sesion['anio']) ?>" data-tipo="<?= esc_attr($sesion['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($sesion['titulo'], 'UTF-8') : strtolower($sesion['titulo']) ) ?>"<?= $s_idx >= 5 ? ' style="display:none;"' : '' ?>>
+                        <div class="tx-comite-card tx-sesion-card<?= $s_idx >= 5 ? ' muestra--ninguno' : '' ?>" data-anio="<?= esc_attr($sesion['anio']) ?>" data-tipo="<?= esc_attr($sesion['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($sesion['titulo'], 'UTF-8') : strtolower($sesion['titulo']) ) ?>">
 
                             <!-- Date Column -->
                             <div class="tx-comite-card-date">
@@ -185,10 +185,9 @@ wp_reset_postdata();
 
                             <!-- Action Column — Botón Fantasma Horizontal (4.2 Botones) -->
                             <div class="tx-comite-card-action">
-                                <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($sesion['enlace']) ?>" data-pdf-title="<?= esc_attr($sesion['titulo']) ?>">
-                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24') ?>
-                                    Acta
-                                    <?= sesna_render_snd_svg_icon('snd-chevron--right', 'icono--20') ?>
+                                <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($sesion['enlace']) ?>" data-pdf-title="<?= esc_attr($sesion['titulo']) ?>" aria-label="<?= esc_attr('Consultar acta: ' . $sesion['titulo']) ?>">
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?>
+                                    Consultar
                                 </button>
                             </div>
 
@@ -203,11 +202,9 @@ wp_reset_postdata();
                         </div>
                     </div>
 
-                    <!-- Ver más Sesiones -->
-                    <div class="texto--centro mt--32" id="sesiones-load-more-container">
-                        <button type="button" id="sesiones-btn-more" class="boton__fantasma">
-                            Ver más sesiones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                        </button>
+                    <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                    <div id="sesiones-load-more-container" class="sesna-inline-loader mt--16" role="status" aria-live="polite">
+                        <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
                     </div>
 
                 </div>
@@ -283,7 +280,7 @@ wp_reset_postdata();
                             }
                         ?>
                         <!-- Card — SND UI Kit (Cards *: 12022:57247 / 37597:51336) -->
-                        <div class="tx-comite-card tx-resolucion-card" data-anio="<?= esc_attr($res['anio']) ?>" data-tipo="<?= esc_attr($res['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_res, 'UTF-8') : strtolower($busqueda_res) ) ?>"<?= $r_idx >= 5 ? ' style="display:none;"' : '' ?>>
+                        <div class="tx-comite-card tx-resolucion-card<?= $r_idx >= 5 ? ' muestra--ninguno' : '' ?>" data-anio="<?= esc_attr($res['anio']) ?>" data-tipo="<?= esc_attr($res['tipo']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_res, 'UTF-8') : strtolower($busqueda_res) ) ?>">
 
                             <!-- Date Column -->
                             <div class="tx-comite-card-date">
@@ -300,10 +297,9 @@ wp_reset_postdata();
 
                             <!-- Action Column — Botón Fantasma Horizontal (4.2 Botones) -->
                             <div class="tx-comite-card-action">
-                                <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($res['enlace']) ?>" data-pdf-title="<?= esc_attr($res['titulo']) ?>">
-                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24') ?>
-                                    Resolución
-                                    <?= sesna_render_snd_svg_icon('snd-chevron--right', 'icono--20') ?>
+                                <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($res['enlace']) ?>" data-pdf-title="<?= esc_attr($res['titulo']) ?>" aria-label="<?= esc_attr('Consultar resolución: ' . $res['titulo']) ?>">
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?>
+                                    Consultar
                                 </button>
                             </div>
 
@@ -318,11 +314,9 @@ wp_reset_postdata();
                         </div>
                     </div>
 
-                    <!-- Ver más Resoluciones -->
-                    <div class="texto--centro mt--32" id="resoluciones-load-more-container">
-                        <button type="button" id="resoluciones-btn-more" class="boton__fantasma">
-                            Ver más resoluciones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                        </button>
+                    <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                    <div id="resoluciones-load-more-container" class="sesna-inline-loader mt--16" role="status" aria-live="polite">
+                        <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
                     </div>
 
                 </div>

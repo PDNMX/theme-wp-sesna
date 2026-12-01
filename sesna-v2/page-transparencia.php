@@ -77,7 +77,6 @@ $tx_cards = [
                 <a href="https://www.plataformadetransparencia.org.mx" 
                    target="_blank" 
                    rel="noopener noreferrer" 
-                   title="El enlace abre en ventana nueva" 
                    class="boton__primario" 
                    aria-label="Solicitar información (abre la Plataforma Nacional de Transparencia en nueva ventana)">
                     <?= sesna_render_snd_svg_icon('snd-launch', 'icono--16') ?>
@@ -88,7 +87,7 @@ $tx_cards = [
     </section>
 
     <!-- ── Accesos Rápidos ────────────────────────────────────── -->
-    <section class="tx-accesos py--48" aria-labelledby="tx-accesos-titulo">
+    <section class="tx-accesos pt--48 pb--32" aria-labelledby="tx-accesos-titulo">
         <div class="contenedor">
             <div class="fila mb--24">
                 <div class="columna__12">
@@ -98,24 +97,25 @@ $tx_cards = [
 
             <div class="reticulaGrid__12">
                 <?php foreach ( $tx_cards as $card ): ?>
-                    <div class="columna__12 columna__6--sm columna__6--md columna__3--lg mb--24">
+                    <div class="columna__12 columna__6--sm columna__6--md columna__3--lg">
                         <?php get_template_part( 'template-parts/ui/card', null, array(
                             'href'      => $card['url'],
                             'target'    => !empty($card['target']) ? $card['target'] : '',
-                            'stretched' => true,
+                            'stretched' => !empty($card['manual']),
                             'title'     => $card['title'],
                             'text'      => $card['desc'],
                             'icon'      => $card['icon'],
-                            'action'    => array( 'type' => 'arrow' ),
+                            'action'    => array( 'type' => 'link', 'label' => 'Consultar' ),
                             'after'     => !empty($card['manual']) ? function () use ( $card ) { ?>
-                                <a href="<?= esc_url( $card['manual'] ); ?>"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   title="Consultar manual de acceso en formato PDF (abre en ventana nueva)"
-                                   class="tx-card-manual-overlay z--2 decoracion--ninguna">
+                                <button type="button"
+                                        data-modal-target="#pdfViewerModal"
+                                        data-pdf-url="<?= esc_url( $card['manual'] ); ?>"
+                                        data-pdf-title="Manual de acceso al Portal de Obligaciones de Transparencia"
+                                        aria-label="Consultar manual de acceso al Portal de Obligaciones de Transparencia"
+                                        class="tx-card-manual-overlay z--2 decoracion--ninguna">
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 pe--8') ?>
                                     <span>Consultar manual</span>
-                                </a>
+                                </button>
                             <?php } : null,
                         ) ); ?>
                     </div>
@@ -125,7 +125,7 @@ $tx_cards = [
     </section>
 
     <!-- ── Consulta Información Pública ───────────────────────── -->
-    <section class="tx-consulta py--48" aria-labelledby="tx-consulta-titulo">
+    <section class="tx-consulta pb--24" aria-labelledby="tx-consulta-titulo">
         <div class="contenedor">
             <div class="fila mb--24">
                 <div class="columna__12">
@@ -136,26 +136,28 @@ $tx_cards = [
             <div class="reticulaGrid__12">
 
                 <!-- Tarjeta 1: Transparencia para el Pueblo -->
-                <div class="columna__12 columna__6--md mb--24">
+                <div class="columna__12 columna__6--md">
                     <?php get_template_part( 'template-parts/ui/card', null, array(
-                        'href'   => get_option('options_url_transparencia_pueblo') ?: 'https://www.transparencia.gob.mx/',
-                        'target' => '_blank',
-                        'title'  => 'Transparencia para el Pueblo',
-                        'text'   => 'Conoce el nuevo modelo nacional de transparencia y consulta información de interés público.',
-                        'icon'   => 'snd-group',
-                        'action' => array( 'type' => 'button', 'label' => 'Ir al portal', 'icon' => 'snd-launch', 'aria_label' => 'Ir al portal de Transparencia para el Pueblo (abre en nueva ventana)' ),
+                        'href'       => get_option('options_url_transparencia_pueblo') ?: 'https://www.transparencia.gob.mx/',
+                        'target'     => '_blank',
+                        'title'      => 'Transparencia para el Pueblo',
+                        'text'       => 'Conoce el nuevo modelo nacional de transparencia y consulta información de interés público.',
+                        'icon'       => 'snd-group',
+                        'aria_label' => 'Acceder al portal de Transparencia para el Pueblo (abre en nueva ventana)',
+                        'action'     => array( 'type' => 'button', 'label' => 'Acceder', 'icon' => 'snd-launch' ),
                     ) ); ?>
                 </div>
 
                 <!-- Tarjeta 2: Plataforma Nacional de Transparencia -->
-                <div class="columna__12 columna__6--md mb--24">
+                <div class="columna__12 columna__6--md">
                     <?php get_template_part( 'template-parts/ui/card', null, array(
-                        'href'   => 'https://www.plataformadetransparencia.org.mx/',
-                        'target' => '_blank',
-                        'title'  => 'Plataforma Nacional de Transparencia',
-                        'text'   => 'Realiza solicitudes de información y consulta obligaciones de transparencia.',
-                        'icon'   => 'snd-search',
-                        'action' => array( 'type' => 'button', 'label' => 'Acceder', 'icon' => 'snd-launch', 'aria_label' => 'Acceder a la Plataforma Nacional de Transparencia (abre en nueva ventana)' ),
+                        'href'       => 'https://www.plataformadetransparencia.org.mx/',
+                        'target'     => '_blank',
+                        'title'      => 'Plataforma Nacional de Transparencia',
+                        'text'       => 'Realiza solicitudes de información y consulta obligaciones de transparencia.',
+                        'icon'       => 'snd-search',
+                        'aria_label' => 'Acceder a la Plataforma Nacional de Transparencia (abre en nueva ventana)',
+                        'action'     => array( 'type' => 'button', 'label' => 'Acceder', 'icon' => 'snd-launch' ),
                     ) ); ?>
                 </div>
 
@@ -163,43 +165,47 @@ $tx_cards = [
         </div>
     </section>
 
-    <!-- ── Banda de Contacto ──────────────────────────────────── -->
-    <section class="tx-contacto py--32" aria-label="Datos de contacto de la Unidad de Transparencia">
+    <!-- ── Card de Contacto ───────────────────────────────────── -->
+    <section class="tx-contacto pb--48" aria-label="Datos de contacto de la Unidad de Transparencia">
         <div class="contenedor">
-            <div class="reticulaGrid__12 align-items-center">
+            <div class="tx-normativa-card">
+                <div class="reticulaGrid__12 align-items-center">
 
-                <div class="columna__12 columna__6--md">
-                    <div class="reticulaFlex align-items-center justify-content-flex-start justify-content-center--md gap--16">
-                        <div class="tx-contacto__icon-wrap flex-none" aria-hidden="true">
-                            <?= sesna_render_snd_svg_icon('snd-email', 'icono--24 color--blanco') ?>
-                        </div>
-                        <div>
-                            <span class="sdr dblock color--neutro600 mb--4">Correo electrónico:</span>
-                            <a href="mailto:unidadtransparencia@sesna.gob.mx" class="tx-contacto__link b1b color--pguinda600 mb--0">
-                                unidadtransparencia@sesna.gob.mx
-                            </a>
+                    <div class="columna__12 columna__6--md">
+                        <div class="reticulaFlex align-items-center justify-content-flex-start justify-content-center--md gap--16">
+                            <div class="tx-contacto__icon-wrap flex-none" aria-hidden="true">
+                                <?= sesna_render_snd_svg_icon('snd-email', 'icono--24 color--blanco') ?>
+                            </div>
+                            <div>
+                                <span class="sdr dblock color--neutro600 mb--4">Correo electrónico:</span>
+                                <a href="mailto:unidadtransparencia@sesna.gob.mx" class="tx-contacto__link b1sb color--pguinda600 mb--0">
+                                    unidadtransparencia@sesna.gob.mx
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="columna__12 columna__6--md">
-                    <div class="reticulaFlex align-items-center justify-content-flex-start justify-content-center--md gap--16">
-                        <div class="tx-contacto__icon-wrap flex-none" aria-hidden="true">
-                            <?= sesna_render_snd_svg_icon('snd-phone', 'icono--24 color--blanco') ?>
-                        </div>
-                        <div>
-                            <span class="sdr dblock color--neutro600 mb--4">Teléfono y extensión:</span>
-                            <a href="tel:+525581178100" class="tx-contacto__link b1b color--pguinda600 mb--0">
-                                55 8117 8100 &nbsp;•&nbsp; Ext. 1116
-                            </a>
+                    <div class="columna__12 columna__6--md">
+                        <div class="reticulaFlex align-items-center justify-content-flex-start justify-content-center--md gap--16">
+                            <div class="tx-contacto__icon-wrap flex-none" aria-hidden="true">
+                                <?= sesna_render_snd_svg_icon('snd-phone', 'icono--24 color--blanco') ?>
+                            </div>
+                            <div>
+                                <span class="sdr dblock color--neutro600 mb--4">Teléfono y extensión:</span>
+                                <a href="tel:+525581178100" class="tx-contacto__link b1sb color--pguinda600 mb--0">
+                                    55 8117 8100 &nbsp;•&nbsp; Ext. 1116
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
     </section>
 
 </div><!-- /.page-transparencia -->
+
+<?php get_template_part( 'template-parts/visor-pdf' ); ?>
 
 <?php get_footer(); ?>
