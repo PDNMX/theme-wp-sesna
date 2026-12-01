@@ -6,32 +6,6 @@
  * El orden relativo original de las reglas se conserva dentro de cada archivo.
  */
 
-.tx-oc-anexos-panel {
-    background-color: var(--neutro200, #F9F9F9);
-}
-
-.tx-oc-anexo-row {
-    background-color: var(--neutro100, #FFFFFF);
-    transition: background-color 0.15s ease;
-    padding-right: 0.75rem !important;
-    cursor: pointer;
-}
-
-.tx-oc-anexo-row:hover,
-.tx-oc-anexo-row:focus-visible {
-    background-color: #fbeef1;
-}
-
-.tx-oc-anexo-row.d-none {
-    display: none !important;
-}
-
-.tx-oc-anexo-nombre {
-    color: #333;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
 /* Tarjetas de Estadísticas (Sesiones, Acuerdos, Recomendaciones, Exhortos) — Informativas (sin evento onclick) */
 
 .ocn-stat-card {
@@ -102,7 +76,10 @@
     justify-content: flex-start;
     gap: 6px;
     padding: 10px 8px;
+    border: none;
     border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
     text-decoration: none;
     text-align: center;
     color: var(--pguinda600);

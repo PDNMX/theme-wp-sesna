@@ -162,11 +162,9 @@ rsort($oc_anios_organo);
                     </div>
                 </div>
 
-                <!-- VER MÁS BTN -->
-                <div class="texto--centro mt--32" id="sesiones-vermas-wrap-comite"<?= count($oc_sesiones_comite) <= 5 ? ' style="display:none;"' : '' ?>>
-                    <button type="button" class="boton__fantasma" id="sesiones-vermas-btn-comite">
-                        Ver más sesiones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                    </button>
+                <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                <div id="sesiones-vermas-wrap-comite" class="sesna-inline-loader mt--16<?= count($oc_sesiones_comite) <= 5 ? ' muestra--ninguno' : '' ?>" role="status" aria-live="polite">
+                    <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
                 </div>
 
             </div> <!-- END sec-comite -->
@@ -236,10 +234,9 @@ rsort($oc_anios_organo);
                     </div>
                 </div>
 
-                <div class="texto--centro mt--32" id="sesiones-vermas-wrap-comision"<?= count($oc_sesiones_comision) <= 5 ? ' style="display:none;"' : '' ?>>
-                    <button type="button" class="boton__fantasma" id="sesiones-vermas-btn-comision">
-                        Ver más sesiones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                    </button>
+                <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                <div id="sesiones-vermas-wrap-comision" class="sesna-inline-loader mt--16<?= count($oc_sesiones_comision) <= 5 ? ' muestra--ninguno' : '' ?>" role="status" aria-live="polite">
+                    <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
                 </div>
 
             </div>
@@ -309,10 +306,9 @@ rsort($oc_anios_organo);
                     </div>
                 </div>
 
-                <div class="texto--centro mt--32" id="sesiones-vermas-wrap-organo"<?= count($oc_sesiones_organo) <= 5 ? ' style="display:none;"' : '' ?>>
-                    <button type="button" class="boton__fantasma" id="sesiones-vermas-btn-organo">
-                        Ver más sesiones <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20') ?>
-                    </button>
+                <!-- Indicador de carga progresiva por scroll (SND v1.0.0 Loading MD 48x48px) -->
+                <div id="sesiones-vermas-wrap-organo" class="sesna-inline-loader mt--16<?= count($oc_sesiones_organo) <= 5 ? ' muestra--ninguno' : '' ?>" role="status" aria-live="polite">
+                    <div class="spin sesna-snd-spin sesna-snd-spin--md">Cargando...</div>
                 </div>
 
             </div>
@@ -367,7 +363,7 @@ rsort($oc_anios_organo);
     'title'         => 'Seleccionar sección',
     'close_label'   => 'Cerrar selección de sección',
     'body'          => function () { ?>
-            <div class="d-flex flex-column gap--8">
+            <div class="muestra--flex flex-direction-column gap--8">
                 <button type="button" class="fin-dictamen-item js-tab-link active" data-target="comite" aria-selected="true">
                     <span>Comité Coordinador</span>
                     <?= sesna_render_snd_svg_icon('snd-checkmark', 'icono--16 ocn-drawer-check') ?>
@@ -394,12 +390,12 @@ rsort($oc_anios_organo);
 
 <?php get_template_part( 'template-parts/visor-pdf' ); ?>
 
-<!-- Modal Visor de Video (Ver sesión) SND v1.1.0 -->
+<!-- Modal Visor de Video (Ver sesión) SND v1.0.0 -->
 <div class="modal tx-pdf-modal snd-modal" id="oc-video-modal" tabindex="-1" role="dialog" aria-labelledby="oc-video-modal-label" aria-hidden="true">
     <div class="tx-pdf-modal__dialog">
         <div class="tx-pdf-modal__content">
             <div class="tx-pdf-modal__header">
-                <h5 class="tx-pdf-modal__title sh1b color--pguinda800" id="oc-video-modal-label">Ver sesión</h5>
+                <h2 class="tx-pdf-modal__title sh1b color--pguinda800 mb--0" id="oc-video-modal-label">Ver sesión</h2>
                 <button type="button" class="boton__fantasma tx-pdf-modal__close-btn" data-modal-dismiss aria-label="Cerrar modal">
                     <?= sesna_render_snd_svg_icon('snd-close', 'icono--24') ?>
                 </button>

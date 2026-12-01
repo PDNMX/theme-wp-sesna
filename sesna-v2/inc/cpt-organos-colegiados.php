@@ -668,10 +668,10 @@ function sesna_oc_map_slots_fijos($sesion) {
 function sesna_render_oc_anexos_toggle($panel_id, $slot) {
     $total = count($slot['documentos']);
     ?>
-    <a href="#<?= esc_attr($panel_id) ?>" role="button" aria-expanded="false" aria-controls="<?= esc_attr($panel_id) ?>" onclick="var p=document.getElementById('<?= esc_attr($panel_id) ?>'); if(p){ p.classList.toggle('muestra--ninguno'); this.setAttribute('aria-expanded', !p.classList.contains('muestra--ninguno')); } return false;" class="tx-oc-slot-btn tx-oc-anexos-toggle">
+    <button type="button" aria-expanded="false" aria-controls="<?= esc_attr($panel_id) ?>" class="tx-oc-slot-btn tx-oc-anexos-toggle">
         <?= sesna_render_snd_svg_icon($slot['icon'], 'icono--24 tx-oc-slot-icon') ?>
         <span class="tx-oc-slot-label"><?= esc_html($slot['label']) ?> (<?= $total ?>)</span>
-    </a>
+    </button>
     <?php
 }
 
@@ -707,14 +707,14 @@ function sesna_render_oc_sesion_card($sesion, $index = 0) {
     // La búsqueda principal de la página también cubre los nombres de los documentos anexos.
     $nombres_anexos = implode(' ', array_map(function ($d) { return $d['nombre']; }, $slots['anexos']['documentos']));
     $busqueda_sesion = trim($sesion['titulo'] . ' ' . $sesion['tipo_sesion'] . ' ' . $dia . ' ' . $mes . ' ' . $anio . ' ' . $nombres_anexos);
-    $hidden_initial = ($index >= 5) ? ' style="display:none;"' : '';
+    $hidden_class = ($index >= 5) ? ' muestra--ninguno' : '';
     ?>
-    <div class="tx-oc-card tx-sesion-card"<?= $hidden_initial ?> data-anio="<?= esc_attr($anio) ?>" data-tipo="<?= esc_attr($sesion['tipo_sesion']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_sesion, 'UTF-8') : strtolower($busqueda_sesion) ) ?>">
+    <div class="tx-oc-card tx-sesion-card<?= $hidden_class ?>" data-anio="<?= esc_attr($anio) ?>" data-tipo="<?= esc_attr($sesion['tipo_sesion']) ?>" data-titulo="<?= esc_attr( function_exists('mb_strtolower') ? mb_strtolower($busqueda_sesion, 'UTF-8') : strtolower($busqueda_sesion) ) ?>">
         <div class="tx-oc-card__main">
             <div class="tx-oc-card__date">
-                <span class="h3b color--neutro800 tx-oc-card__day"><?= esc_html($dia) ?></span>
-                <span class="sdr peso--negrita texto--mayusculas color--pguinda600 tx-oc-card__month"><?= esc_html($mes) ?></span>
-                <span class="b2sb color--neutro600 tx-oc-card__year"><?= esc_html($anio) ?></span>
+                <span class="h2b color--neutro800 mb--0 tx-oc-card__day"><?= esc_html($dia) ?></span>
+                <span class="sdsb texto--mayusculas color--pguinda600 mb--0 tx-oc-card__month"><?= esc_html($mes) ?></span>
+                <span class="sdsb color--neutro600 mb--0 tx-oc-card__year"><?= esc_html($anio) ?></span>
             </div>
 
             <div class="tx-oc-card__info">
@@ -767,9 +767,8 @@ function sesna_render_oc_lista_directa_item($item) {
         <div class="tx-comite-card-action">
             <?php foreach ($item['documentos'] as $doc) : ?>
             <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-url="<?= esc_url($doc['enlace']) ?>" data-pdf-title="<?= esc_attr($item['titulo']) ?>" aria-label="Consultar <?= esc_attr($item['titulo']) ?>">
-                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24') ?>
+                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?>
                 Consultar
-                <?= sesna_render_snd_svg_icon('snd-chevron--right', 'icono--20') ?>
             </button>
             <?php endforeach; ?>
         </div>
