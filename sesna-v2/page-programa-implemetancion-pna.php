@@ -402,6 +402,7 @@ if (empty($fichero_anios)) {
                 ['icono'=>'Programas.svg','titulo'=>'Programa','desc'=>'Versiones del Programa de Implementación de la PNA.','docs'=>[
                     ['label'=>'PI-PNA aprobado 2022','nota'=>'Versión original aprobada por el CC-SNA','file'=>'Programa_Implementacion_PNA_.pdf','path'=>'2024/04/Programa_Implementacion_PNA_.pdf'],
                     ['label'=>'Actualización 2024','nota'=>'Actualización de indicadores','file'=>'PI-PNA_actualizacion-indicadores_2024-1.pdf','path'=>'2024/03/PI-PNA_actualizacion-indicadores_2024-1.pdf'],
+                    ['label'=>'Criterios de Ejecución','nota'=>'Criterios de Ejecución y Seguimiento del PI-PNA','file'=>'Cirterios-Ejecucion-y-Seguimiento-PI-PNA_151223.pdf','path'=>'2023/12/Cirterios-Ejecucion-y-Seguimiento-PI-PNA_151223.pdf'],
                 ]],
                 ['icono'=>'Informes.svg','titulo'=>'Informes','desc'=>'Seguimiento a la ejecución del PI-PNA por periodo.','docs'=>[
                     ['label'=>'Primer Informe','nota'=>'Resultados al 28 de abril de 2023','file'=>'Primer-Informe-de-ejecucion-del-PI-PNA-28.04.2023.pdf','path'=>'2023/04/Primer-Informe-de-ejecucion-del-PI-PNA-28.04.2023.pdf'],
