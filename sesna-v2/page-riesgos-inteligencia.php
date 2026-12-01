@@ -252,6 +252,14 @@ $ri_cards = array(
         $recursos_deporte = sesna_get_recursos_por_seccion('deporte');
         ?>
         <div id="sec-deporte" class="dinamic-section muestra--ninguno" role="tabpanel" aria-labelledby="ri-card-deporte">
+            <!-- Texto descriptivo -->
+            <div class="fila">
+                <div class="columna__12 posicion--relativa z--1">
+                    <h2 class="h2b patria color--pguinda600">Deporte</h2>
+                    <p class="sh1r mb--16 texto--justify">Herramientas y guías para que las instituciones deportivas construyan y fortalezcan la integridad en el marco de sus competencias.</p>
+                </div>
+            </div>
+
             <?php if ( ! empty( $recursos_deporte ) ) : ?>
             <section class="py--24 pb--48">
 
