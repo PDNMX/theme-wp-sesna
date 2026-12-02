@@ -5,7 +5,7 @@
 }
 
 #af-content-wrapper {
-    scroll-margin-top: 80px;
+    scroll-margin-top: calc(var(--mexico-h, 58px) + var(--sesna-subheader-h, 52px) + 20px);
 }
 
 .page-administracion-finanzas .sesna-card.sna-tab-trigger.active,

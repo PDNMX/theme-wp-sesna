@@ -681,6 +681,23 @@ snd-header {
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25) !important;
 }
 
+/* Respaldo fijo para la franja superior de <snd-header> (0..58px):
+   <snd-header> vive en flujo (position: relative, z-index: 1000000) y su barra fija
+   interna solo aparece cuando carga.js (defer) termina de hidratar el Shadow DOM.
+   Al recargar una página con scroll > 0 o con hash (#info-financiera), esos 58px
+   superiores quedaban transparentes dejando ver contenido desplazado. Este ::before
+   sella la franja desde el primer paint y queda detrás de <snd-header> al hidratarse. */
+.sesna-subheader::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--mexico-h, 58px);
+    background-color: var(--pguinda900, #611232);
+    pointer-events: none;
+}
+
 /* Retícula del subheader: 1440px máximo, padding responsivo */
 
 .subheader__contenedor,

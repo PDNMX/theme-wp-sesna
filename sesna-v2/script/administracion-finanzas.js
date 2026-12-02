@@ -29,7 +29,7 @@
             'sec-gestion-documental': 'gestion-documental'
         };
 
-        function switchSection(targetSecId, shouldScroll, updateHash) {
+        function switchSection(targetSecId, shouldScroll, updateHash, scrollBehavior) {
             var targetSec = document.getElementById(targetSecId);
             if (!targetSec) {
                 targetSecId = 'sec-planeacion';
@@ -63,9 +63,9 @@
                 }
             }
 
-            // Scroll suave hacia el contenedor si fue activado por clic
+            // Scroll hacia el contenedor: suave al hacer clic, inmediato al recargar con hash
             if (shouldScroll && wrapper) {
-                wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                wrapper.scrollIntoView({ behavior: scrollBehavior || 'smooth', block: 'start' });
             }
         }
 
@@ -74,7 +74,7 @@
             trigger.addEventListener('click', function (e) {
                 e.preventDefault();
                 var targetId = (this.getAttribute('data-target') || '').replace('#', '');
-                switchSection(targetId, true, true);
+                switchSection(targetId, true, true, 'smooth');
             });
         });
 
@@ -83,7 +83,7 @@
             var rawHash = window.location.hash ? window.location.hash.replace('#', '').toLowerCase() : '';
             var targetSecId = hashMap[rawHash] || 'sec-planeacion';
             var shouldScroll = Boolean(rawHash);
-            switchSection(targetSecId, shouldScroll, false);
+            switchSection(targetSecId, shouldScroll, false, 'auto');
         }
 
         // Escuchar cambios de hash en el navegador (historial atrás/adelante)

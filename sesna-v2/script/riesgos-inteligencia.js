@@ -33,7 +33,7 @@
             'sec-deporte': 'deporte'
         };
 
-        function switchSection(targetSecId, shouldScroll, updateHash) {
+        function switchSection(targetSecId, shouldScroll, updateHash, scrollBehavior) {
             var targetSec = document.getElementById(targetSecId);
             if (!targetSec || !wrapper) return;
 
@@ -66,9 +66,9 @@
                 }
             }
 
-            // Hacer scroll suave hacia el contenido
+            // Scroll hacia el contenido: suave al hacer clic, inmediato al recargar con hash
             if (shouldScroll) {
-                wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                wrapper.scrollIntoView({ behavior: scrollBehavior || 'smooth', block: 'start' });
             }
         }
 
@@ -76,16 +76,16 @@
             trigger.addEventListener('click', function (e) {
                 e.preventDefault();
                 var targetId = (this.getAttribute('data-target') || '').replace('#', '');
-                switchSection(targetId, true, true);
+                switchSection(targetId, true, true, 'smooth');
             });
         });
 
         // Cargar sección si viene un hash en la URL
-        function resolveFromHash(shouldScroll) {
+        function resolveFromHash(shouldScroll, scrollBehavior) {
             var rawHash = window.location.hash ? window.location.hash.replace('#', '').toLowerCase() : '';
             var targetSecId = hashMap[rawHash];
             if (targetSecId) {
-                switchSection(targetSecId, shouldScroll, false);
+                switchSection(targetSecId, shouldScroll, false, scrollBehavior);
             }
         }
 
@@ -93,7 +93,7 @@
             resolveFromHash(false);
         });
 
-        resolveFromHash(true);
+        resolveFromHash(true, 'auto');
 
         // Filtro por subsección (Píldoras SND v1.0.0) de "Recursos metodológicos"
         var filtros = document.getElementById('vp-metodologicos-filtros');

@@ -9,7 +9,7 @@
 /* ── Dashboard de Riesgos e Inteligencia (page-riesgos-inteligencia.php) ── */
 
 #dinamic-content-wrapper {
-    scroll-margin-top: 100px;
+    scroll-margin-top: calc(var(--mexico-h, 58px) + var(--sesna-subheader-h, 52px) + 20px);
 }
 
 .page-riesgos-inteligencia .sesna-card.sna-tab-trigger.active,
