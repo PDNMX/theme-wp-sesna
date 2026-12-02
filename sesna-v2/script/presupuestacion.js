@@ -104,18 +104,19 @@
     });
 
     // Toggle instituciones
-    document.getElementById('btnVerInstituciones').addEventListener('click', function() {
-        var lista = document.getElementById('listaInstituciones');
-        var iconoWrap = document.getElementById('iconVerInstituciones');
-        var chevron = iconoWrap ? iconoWrap.querySelector('.fin-acc-chevron') : null;
-        if (lista.classList.contains('muestra--ninguno')) {
-            lista.classList.remove('muestra--ninguno');
-            if (chevron) chevron.classList.add('is-open');
-        } else {
-            lista.classList.add('muestra--ninguno');
-            if (chevron) chevron.classList.remove('is-open');
-        }
-    });
+    var btnVerInst = document.getElementById('btnVerInstituciones');
+    if (btnVerInst) {
+        btnVerInst.addEventListener('click', function() {
+            var lista = document.getElementById('listaInstituciones');
+            var iconoWrap = document.getElementById('iconVerInstituciones');
+            var chevron = iconoWrap ? iconoWrap.querySelector('.fin-acc-chevron') : null;
+            if (!lista) return;
+            var isOpening = lista.classList.contains('muestra--ninguno');
+            lista.classList.toggle('muestra--ninguno', !isOpening);
+            btnVerInst.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+            if (chevron) chevron.classList.toggle('is-open', isOpening);
+        });
+    }
 
     // Animación de entrada — todas las secciones y cards
     document.addEventListener('DOMContentLoaded', function() {
@@ -180,22 +181,17 @@
     document.querySelectorAll('.inst-anio-btn').forEach(function(btn) {
         btn.addEventListener('click', function() {
             var anio = this.dataset.anio;
-            // Actualizar botones
             document.querySelectorAll('.inst-anio-btn').forEach(function(b) {
                 b.classList.remove('active');
-                b.style.backgroundColor = '#F2EFF5';
-                b.style.color = '#72588F';
-                b.style.borderColor = '#D6CCDF';
+                b.setAttribute('aria-pressed', 'false');
             });
             this.classList.add('active');
-            this.style.backgroundColor = '#72588F';
-            this.style.color = '#fff';
-            this.style.borderColor = '#72588F';
-            // Mostrar panel del año seleccionado
+            this.setAttribute('aria-pressed', 'true');
             document.querySelectorAll('.inst-panel').forEach(function(p) {
                 p.classList.add('muestra--ninguno');
             });
-            document.querySelector('.inst-panel[data-anio="' + anio + '"]').classList.remove('muestra--ninguno');
+            var targetPanel = document.querySelector('.inst-panel[data-anio="' + anio + '"]');
+            if (targetPanel) targetPanel.classList.remove('muestra--ninguno');
         });
     });
 
@@ -313,29 +309,29 @@
     // Chips de activar/desactivar por eje (reemplaza la leyenda del canvas,
     // poco descubrible como elemento clickeable).
     var ejesToggles = document.getElementById('ejesToggles');
-    Object.keys(ejeDatos).forEach(function(eje, i) {
-        var color = ejeColores[eje];
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'eje-toggle-btn b1sb active';
-        btn.setAttribute('aria-pressed', 'true');
-        btn.dataset.ejeIndex = i;
-        btn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:20px;padding:6px 14px;border:1.5px solid ' + color + ';background-color:' + color + ';color:#fff;cursor:pointer;transition:background-color .15s ease,color .15s ease;';
-        btn.innerHTML = '<span style="width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block;"></span>' + eje;
+    if (ejesToggles) {
+        Object.keys(ejeDatos).forEach(function(eje, i) {
+            var color = ejeColores[eje] || '#72588F';
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'eje-toggle-btn b1sb active';
+            btn.setAttribute('aria-pressed', 'true');
+            btn.dataset.ejeIndex = i;
+            btn.style.setProperty('--eje-color', color);
+            btn.innerHTML = '<span class="eje-toggle-btn__dot" aria-hidden="true"></span>' + eje;
 
-        btn.addEventListener('click', function() {
-            var meta = chartEjesInstance.getDatasetMeta(i);
-            meta.hidden = !meta.hidden;
-            chartEjesInstance.update();
+            btn.addEventListener('click', function() {
+                var meta = chartEjesInstance.getDatasetMeta(i);
+                meta.hidden = !meta.hidden;
+                chartEjesInstance.update();
 
-            var visible = !meta.hidden;
-            btn.classList.toggle('active', visible);
-            btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
-            btn.style.backgroundColor = visible ? color : '#fff';
-            btn.style.color = visible ? '#fff' : color;
+                var visible = !meta.hidden;
+                btn.classList.toggle('active', visible);
+                btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+            });
+
+            ejesToggles.appendChild(btn);
         });
-
-        ejesToggles.appendChild(btn);
-    });
+    }
 
 })();

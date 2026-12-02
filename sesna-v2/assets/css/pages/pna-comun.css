@@ -73,18 +73,28 @@
     }
 }
 
-/* Contenedor de ícono guinda en tarjetas PNA (reutilizable en todas las sub-páginas) */
+/* Contenedor de ícono circular guinda en tarjetas PNA (homologado a card.css: círculo 56px / glifo 32px) */
 
 .page-pna .pna-guinda-icon-box {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    background-color: var(--pguinda600);
-    border-radius: 10px;
-    display: flex;
+    width: min(var(--sesna-card-icon-size, 75px), 56px);
+    height: min(var(--sesna-card-icon-size, 75px), 56px);
+    min-width: min(var(--sesna-card-icon-size, 75px), 56px);
+    background-color: var(--sesna-card-icon-bg, var(--pguinda600));
+    color: var(--sesna-card-icon-color, var(--neutro100));
+    border-radius: 50%;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.page-pna .pna-guinda-icon-box .snd__icono {
+    width: min(var(--sesna-card-icon-glyph, 40px), 32px);
+    height: min(var(--sesna-card-icon-glyph, 40px), 32px);
+    font-size: min(var(--sesna-card-icon-glyph, 40px), 32px);
+    line-height: 1;
+    color: inherit;
 }
 
 /* Tarjetas compactas horizontales (Componente SND "Card": neutro100/neutro400/16px/dropLV1).
@@ -96,20 +106,19 @@
     border: var(--sesna-card-border);
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
-    padding: 16px;
-}
-
-@media (min-width: 640px) {
-    .page-pna .pna-doc-card-compact,
-    .page-pna-diseno .pna-accordion-card {
-        padding: 24px;
-    }
+    padding: var(--sesna-card-padding);
 }
 
 .page-pna .pna-anexo-link {
-    padding: 12px 8px;
+    padding: 12px 10px;
+    border-radius: 8px;
     border-bottom: 1px solid var(--neutro400);
-    transition: background-color 0.15s ease, padding-left 0.15s ease;
+    transition: background-color 0.15s ease;
+}
+
+.page-pna .pna-anexo-link:hover,
+.page-pna .pna-anexo-link:focus-visible {
+    background-color: var(--pguinda100, #F9F0F3);
 }
 
 .page-pna .pna-anexo-link:last-child {
@@ -156,22 +165,22 @@
 }
 
 .page-pna .pna-eje-btn {
-    border-radius: 8px !important;
-    box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.12) !important;
-    padding: 24px !important;
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
     transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
     height: 100%;
 }
 
 .page-pna .pna-eje-btn:hover,
 .page-pna .pna-eje-btn.active {
-    box-shadow: 12px 12px 24px rgba(0, 0, 0, 0.15) !important;
-    transform: translateY(-5px);
+    box-shadow: var(--sesna-card-shadow-hover);
+    transform: translateY(var(--sesna-card-lift, -5px));
 }
 
 .page-pna .pna-eje-btn.pna-eje-inactive {
     opacity: 0.45;
-    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: var(--sesna-card-shadow);
 }
 
 .page-pna .pna-eje-btn.pna-eje-inactive:hover {

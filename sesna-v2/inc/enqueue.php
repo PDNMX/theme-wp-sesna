@@ -57,6 +57,8 @@ function sesna_template_styles_map()
 		'finanzas' => array('page-administracion-finanzas.php', 'page-archivo-documental.php', 'page-contrataciones-adquisiciones.php', 'page-informacion-financiera.php', 'page-planeacion-institucional.php'),
 		'pna-politica' => array('page-politica-nacional-anticorrupcion.php'),
 		'pna-diseno' => array('page-diseno-pna.php'),
+		'pna-presupuestacion' => array('page-presupuestacion.php'),
+		'pna-implementacion' => array('page-programa-implemetancion-pna.php'),
 		'seguimiento-evaluacion' => array('page-seguimiento-evaluacion.php'),
 		'indicadores-nacionales' => array('page-indicadores-nacionales.php'),
 	);
@@ -192,6 +194,14 @@ function sesna_template_scripts_map()
 			'src'       => '/script/presupuestacion.js',
 			'templates' => array('page-presupuestacion.php'),
 			'deps'      => array('sesna-chartjs', 'sesna-chartjs-datalabels'),
+		),
+		'sesna-seguimiento-evaluacion' => array(
+			'src'       => '/script/seguimiento-evaluacion.js',
+			'templates' => array('page-seguimiento-evaluacion.php'),
+		),
+		'sesna-indicadores-nacionales' => array(
+			'src'       => '/script/indicadores-nacionales.js',
+			'templates' => array('page-indicadores-nacionales.php'),
 		),
 	);
 }

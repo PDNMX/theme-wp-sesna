@@ -61,12 +61,13 @@ get_header();
                         </p>
 
                         <div class="muestra--flex flex-wrap-wrap gap--16 justify-content-center">
-                            <a href="#" class="boton__primario"
-                               data-modal-target="#pdfViewerModal"
-                               data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PNA-resumen-ejecutivo.pdf', '2020/01/PNA-resumen-ejecutivo.pdf' ) ); ?>"
-                               data-pdf-title="Resumen Ejecutivo — Política Nacional Anticorrupción">
-                                <?= sesna_render_snd_svg_icon('snd-document', 'icono--16') ?> Resumen Ejecutivo
-                            </a>
+                            <button type="button" class="boton__primario"
+                                    data-modal-target="#pdfViewerModal"
+                                    data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PNA-resumen-ejecutivo.pdf', '2020/01/PNA-resumen-ejecutivo.pdf' ) ); ?>"
+                                    data-pdf-title="Resumen Ejecutivo — Política Nacional Anticorrupción"
+                                    aria-label="Consultar Resumen Ejecutivo de la Política Nacional Anticorrupción en formato PDF">
+                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20') ?> Resumen Ejecutivo
+                            </button>
                         </div>
                     </div>
 
@@ -90,27 +91,27 @@ get_header();
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/Ejes_estrategicos.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="pna-stat-tile__num h1b mb--2">4</p>
+                            <p class="pna-stat-tile__num h1b mb--4">4</p>
                             <p class="b1r mb--0">Ejes estratégicos</p>
                         </div>
                     </div>
-                    <div class="pna-stat-sep"></div>
+                    <div class="pna-stat-sep" aria-hidden="true"></div>
                     <div class="pna-stat-tile">
                         <span class="pna-stat-tile__icon pna-stat-tile__icon--img" aria-hidden="true">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/Objetivos_especificos.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="pna-stat-tile__num h1b mb--2">10</p>
+                            <p class="pna-stat-tile__num h1b mb--4">10</p>
                             <p class="b1r mb--0">Objetivos específicos</p>
                         </div>
                     </div>
-                    <div class="pna-stat-sep"></div>
+                    <div class="pna-stat-sep" aria-hidden="true"></div>
                     <div class="pna-stat-tile">
                         <span class="pna-stat-tile__icon pna-stat-tile__icon--img" aria-hidden="true">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/estructura_politica/40_prioridades.jpg' ); ?>" alt="">
                         </span>
                         <div>
-                            <p class="pna-stat-tile__num h1b mb--2">40</p>
+                            <p class="pna-stat-tile__num h1b mb--4">40</p>
                             <p class="b1r mb--0">Prioridades de política pública</p>
                         </div>
                     </div>
@@ -133,6 +134,7 @@ get_header();
                         <h3 class="pna-ciclo-step__title sh1b">Diseño</h3>
                     </div>
                     <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">Define el rumbo estratégico de la política a partir de prioridades, objetivos y participación de diversos actores.</p>
+                    <div class="pna-ciclo-step__action"><span class="b1sb">Consultar</span></div>
                 </a>
 
                 <a href="<?php echo esc_url( home_url('/acciones-y-programas/politica-nacional-anticorrupcion/seguimiento-evaluacion/') ); ?>" class="pna-ciclo-step pna-ciclo-step--4 decoracion--ninguna">
@@ -142,6 +144,7 @@ get_header();
                         <h3 class="pna-ciclo-step__title sh1b">Seguimiento y evaluación</h3>
                     </div>
                     <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">El sistema de seguimiento y evaluación tiene como objetivo dar seguimiento a los avances y retos en el combate a la corrupción a nivel de impacto, resultados y procesos, derivados de la implementación de políticas.</p>
+                    <div class="pna-ciclo-step__action"><span class="b1sb">Consultar</span></div>
                 </a>
 
                 <!-- Centro: SVG de flechas + iconos superpuestos en cada esquina + logo -->
@@ -179,6 +182,7 @@ get_header();
                         <h3 class="pna-ciclo-step__title sh1b">Presupuestación</h3>
                     </div>
                     <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">El Anexo Transversal en materia anticorrupción identifica a las instituciones responsables y los montos de recursos públicos destinados a la prevención, detección, investigación y sanción de hechos de corrupción.</p>
+                    <div class="pna-ciclo-step__action"><span class="b1sb">Consultar</span></div>
                 </a>
 
                 <a href="<?php echo esc_url( home_url('/acciones-y-programas/politica-nacional-anticorrupcion/implementacion/') ); ?>" class="pna-ciclo-step pna-ciclo-step--3 decoracion--ninguna">
@@ -188,6 +192,7 @@ get_header();
                         <h3 class="pna-ciclo-step__title sh1b">Implementación</h3>
                     </div>
                     <p class="pna-ciclo-step__desc b1r color--neutro600 mb--0">Instrumenta las prioridades de la PNA a través del Programa de Implementación con estrategias, líneas de acción e indicadores de desempeño.</p>
+                    <div class="pna-ciclo-step__action"><span class="b1sb">Consultar</span></div>
                 </a>
 
             </div><!-- /.pna-ciclo-diagram -->

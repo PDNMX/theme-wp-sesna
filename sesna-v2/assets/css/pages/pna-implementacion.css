@@ -1,0 +1,552 @@
+/*
+ * Página: pna-implementacion
+ * Programa de Implementación de la PNA (page-programa-implemetancion-pna.php).
+ *
+ * Homologada al Sistema Nacional de Diseño (SND v1.0.0) y a card.css
+ * preservando íntegramente la paleta cromática de los ejes y fases de la PNA.
+ */
+
+/* ── Paneles contenedores (estáticos, sin hover flotante) ───── */
+
+.page-pna-implementacion .pna-impl-panel {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+}
+
+@media (min-width: 768px) {
+    .page-pna-implementacion .pna-impl-panel {
+        padding: 32px;
+    }
+}
+
+/* ── Bloque 2: Introducción PI-PNA y portada ────────────────── */
+
+.page-pna-implementacion .pna-impl-intro__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page-pna-implementacion .pna-impl-intro__media {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--neutro400);
+}
+
+.page-pna-implementacion .pna-impl-intro__cover {
+    max-width: 260px;
+    margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+    .page-pna-implementacion .pna-impl-intro__text {
+        border-right: 1px solid var(--neutro400);
+        padding-right: 24px;
+    }
+
+    .page-pna-implementacion .pna-impl-intro__media {
+        padding-top: 0;
+        border-top: none;
+        padding-left: 24px;
+    }
+}
+
+/* ── Bloque 3A: Proceso de integración (5 Fases) ────────────── */
+
+.page-pna-implementacion .pna-fases-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.page-pna-implementacion .pna-fases-track {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.page-pna-implementacion .pna-fase-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #3A90C5;
+    color: var(--neutro100);
+}
+
+.page-pna-implementacion .pna-fase-step__num {
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1.1;
+    color: inherit;
+}
+
+.page-pna-implementacion .pna-fase-step__title {
+    display: block;
+    line-height: 1.35;
+    color: inherit;
+}
+
+.page-pna-implementacion .pna-fase-end {
+    display: none;
+}
+
+.page-pna-implementacion .pna-fases-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.page-pna-implementacion .pna-fases-cover img {
+    width: 125px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+@media (min-width: 1024px) {
+    .page-pna-implementacion .pna-fases-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .page-pna-implementacion .pna-fases-track {
+        flex: 1 1 0;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .page-pna-implementacion .pna-fase-step {
+        flex: 1 1 0;
+        min-height: 76px;
+        padding: 8px 24px 8px 28px;
+        border-radius: 0;
+        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+    }
+
+    .page-pna-implementacion .pna-fase-step--first {
+        padding-left: 14px;
+        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+    }
+
+    .page-pna-implementacion .pna-fase-end {
+        display: block;
+        width: 22px;
+        min-height: 76px;
+        flex-shrink: 0;
+        background-color: #c8c8c8;
+        clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%);
+    }
+}
+
+/* ── Bloque 3B: Ejes y Objetivos (Rueda + Tarjetas de Eje) ──── */
+
+.page-pna-implementacion .pna-eje-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-pna-implementacion .pna-eje-col--left  { order: 2; }
+.page-pna-implementacion .pna-eje-col--wheel { order: 1; }
+.page-pna-implementacion .pna-eje-col--right { order: 3; }
+
+@media (min-width: 1024px) {
+    .page-pna-implementacion .pna-eje-col--left  { order: 1; }
+    .page-pna-implementacion .pna-eje-col--wheel { order: 2; }
+    .page-pna-implementacion .pna-eje-col--right { order: 3; }
+}
+
+.page-pna-implementacion .pna-eje-btn {
+    --eje-color: #6AC72C;
+    --eje-title-color: #225C0E;
+    --eje-bg: linear-gradient(135deg, #F3FAF0 0%, #E8F5E3 100%);
+    background: var(--eje-bg);
+    border: 1px solid transparent;
+    border-radius: var(--sesna-card-radius);
+    min-height: 128px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-pna-implementacion .pna-eje-btn--1 {
+    --eje-color: #6AC72C;
+    --eje-title-color: #225C0E;
+    --eje-bg: linear-gradient(135deg, #F3FAF0 0%, #E8F5E3 100%);
+}
+
+.page-pna-implementacion .pna-eje-btn--2 {
+    --eje-color: #1D70B8;
+    --eje-title-color: #0C365C;
+    --eje-bg: linear-gradient(135deg, #F0F6FC 0%, #E1EFFC 100%);
+}
+
+.page-pna-implementacion .pna-eje-btn--3 {
+    --eje-color: #74598F;
+    --eje-title-color: #3A2649;
+    --eje-bg: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%);
+}
+
+.page-pna-implementacion .pna-eje-btn--4 {
+    --eje-color: #E14586;
+    --eje-title-color: #701D2D;
+    --eje-bg: linear-gradient(135deg, #FCF0F4 0%, #F9DEE7 100%);
+}
+
+.page-pna-implementacion .pna-eje-btn:focus-visible {
+    outline: 2px solid var(--eje-color);
+    outline-offset: 2px;
+}
+
+.page-pna-implementacion .pna-eje-btn__badge {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 50%;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--dropLV1);
+}
+
+.page-pna-implementacion .pna-eje-btn__badge-label {
+    font-size: 11px;
+    line-height: 1;
+    opacity: 0.95;
+}
+
+.page-pna-implementacion .pna-eje-btn__badge-num {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.page-pna-implementacion .pna-eje-btn__title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--eje-title-color);
+    margin-bottom: 8px;
+}
+
+.page-pna-implementacion .pna-eje-btn__bar {
+    width: 38px;
+    height: 3px;
+    background-color: var(--eje-color);
+    border-radius: 2px;
+}
+
+.page-pna-implementacion .pna-connector--1 .pna-connector__line,
+.page-pna-implementacion .pna-connector--1 .pna-connector__dot { background-color: #6AC72C; }
+.page-pna-implementacion .pna-connector--2 .pna-connector__line,
+.page-pna-implementacion .pna-connector--2 .pna-connector__dot { background-color: #1D70B8; }
+.page-pna-implementacion .pna-connector--3 .pna-connector__line,
+.page-pna-implementacion .pna-connector--3 .pna-connector__dot { background-color: #74598F; }
+.page-pna-implementacion .pna-connector--4 .pna-connector__line,
+.page-pna-implementacion .pna-connector--4 .pna-connector__dot { background-color: #E14586; }
+
+/* Rueda central */
+
+.page-pna-implementacion .pna-wheel-wrap {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.page-pna-implementacion .pna-wheel-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
+}
+
+.page-pna-implementacion .pna-wheel-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.page-pna-implementacion .pna-wheel-icon {
+    filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.page-pna-implementacion .pna-wheel-center {
+    position: absolute;
+    width: min(182px, 54%);
+    height: min(182px, 54%);
+    z-index: 10;
+    background-color: var(--neutro100);
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: var(--dropLV2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page-pna-implementacion .pna-wheel-center__img {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.page-pna-implementacion .pna-wheel-center__label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.page-pna-implementacion .pna-wheel-center__text {
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+@media (max-width: 420px) {
+    .page-pna-implementacion .pna-wheel-center__img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .page-pna-implementacion .pna-wheel-center__label {
+        font-size: 12px;
+    }
+
+    .page-pna-implementacion .pna-wheel-center__text {
+        font-size: 10px;
+    }
+}
+
+/* Paneles de detalle de cada Eje */
+
+.page-pna-implementacion .pna-eje-content {
+    --eje-color: #6AC72C;
+    --eje-metric-secondary: #225C0E;
+    --eje-panel-bg: #6AC72C10;
+    --eje-panel-border: #6AC72C50;
+    background-color: var(--eje-panel-bg);
+    border: 1px solid var(--eje-panel-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--dropLV1);
+    padding: var(--sesna-card-padding);
+}
+
+@media (min-width: 768px) {
+    .page-pna-implementacion .pna-eje-content {
+        padding: 32px;
+    }
+}
+
+.page-pna-implementacion .pna-eje-content--1 { --eje-color: #6AC72C; --eje-metric-secondary: #225C0E; --eje-panel-bg: #6AC72C10; --eje-panel-border: #6AC72C50; }
+.page-pna-implementacion .pna-eje-content--2 { --eje-color: #1D70B8; --eje-metric-secondary: #0C365C; --eje-panel-bg: #1D70B810; --eje-panel-border: #1D70B850; }
+.page-pna-implementacion .pna-eje-content--3 { --eje-color: #74598F; --eje-metric-secondary: #3A2649; --eje-panel-bg: #74598F10; --eje-panel-border: #74598F50; }
+.page-pna-implementacion .pna-eje-content--4 { --eje-color: #E14586; --eje-metric-secondary: #C13670; --eje-panel-bg: #E1458610; --eje-panel-border: #E1458650; }
+
+.page-pna-implementacion .pna-eje-content__pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--dropLV1);
+    margin-bottom: 16px;
+}
+
+.page-pna-implementacion .pna-eje-content__heading,
+.page-pna-implementacion .pna-eje-content__subheading {
+    color: var(--eje-color);
+}
+
+.page-pna-implementacion .pna-eje-content__subheader {
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--neutro400);
+}
+
+.page-pna-implementacion .pna-eje-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.page-pna-implementacion .pna-eje-metric {
+    text-align: center;
+    padding: 10px 20px;
+    min-width: 112px;
+    border-radius: 8px;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+}
+
+.page-pna-implementacion .pna-eje-metric--secondary {
+    background-color: var(--eje-metric-secondary);
+}
+
+.page-pna-implementacion .pna-eje-metric__num {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.page-pna-implementacion .pna-eje-metric__label {
+    font-size: 11px;
+    line-height: 1.25;
+    color: var(--neutro100);
+}
+
+.page-pna-implementacion .pna-eje-obj-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--neutro400);
+}
+
+.page-pna-implementacion .pna-eje-obj-row:last-child {
+    border-bottom: none;
+}
+
+.page-pna-implementacion .pna-eje-obj-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .page-pna-implementacion .pna-eje-content__left {
+        border-right: 1px solid var(--neutro400);
+        padding-right: 24px;
+    }
+
+    .page-pna-implementacion .pna-eje-content__right {
+        padding-left: 24px;
+    }
+}
+
+/* ── Bloque 4: Documentos e informes del PI-PNA (homologado a card.css) ── */
+
+.page-pna-implementacion .pna-impl-doc-card {
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: pna-impl-card;
+}
+
+.page-pna-implementacion .pna-impl-doc-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sesna-card-gap);
+    margin-bottom: var(--sesna-card-header-gap);
+}
+
+.page-pna-implementacion .pna-impl-doc-icon {
+    flex: none;
+    width: var(--sesna-card-icon-size);
+    height: var(--sesna-card-icon-size);
+    min-width: var(--sesna-card-icon-size);
+    border-radius: 50%;
+    object-fit: contain;
+    display: block;
+}
+
+.page-pna-implementacion .pna-impl-doc-title {
+    min-width: 0;
+    margin-bottom: 0;
+    color: var(--sesna-card-title-color);
+    overflow-wrap: anywhere;
+}
+
+@container pna-impl-card (max-width: 270px) {
+    .page-pna-implementacion .pna-impl-doc-icon {
+        width: min(var(--sesna-card-icon-size), 56px);
+        height: min(var(--sesna-card-icon-size), 56px);
+        min-width: min(var(--sesna-card-icon-size), 56px);
+    }
+}
+
+@container pna-impl-card (max-width: 205px) {
+    .page-pna-implementacion .pna-impl-doc-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+}
+
+.page-pna-implementacion .pna-impl-doc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.page-pna-implementacion .pna-impl-doc-link:hover,
+.page-pna-implementacion .pna-impl-doc-link:focus-visible {
+    background-color: var(--pguinda100, #F9F0F3);
+    text-decoration: none;
+}
+
+.page-pna-implementacion .pna-impl-doc-link:focus-visible {
+    outline: 2px solid var(--pguinda900);
+    outline-offset: 2px;
+}
+
+.page-pna-implementacion .pna-impl-doc-disabled {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+}
+
+.page-pna-implementacion .pna-impl-doc-link__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}

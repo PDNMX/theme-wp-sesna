@@ -29,7 +29,7 @@ get_header();
                 <div class="columna__12 columna__8--md columna__7--lg">
                     <h1 class="h1b patria color--pguinda600 mb--24">Diseño PNA</h1>
                     <p class="sh1r mb--0 texto--justify">
-                        Define el rumbo estratégico de la política a partir de prioridades, objetivos  y participación de diversos actores.
+                        Define el rumbo estratégico de la política a partir de prioridades, objetivos y participación de diversos actores.
                     </p>
                 </div>
                 <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
@@ -41,74 +41,78 @@ get_header();
             <div class="reticulaGrid__12 align-items-start justify-content-between">
 
                 <!-- Columna Izquierda: Portada del Documento -->
-                <div class="columna__12 columna__4--lg order-2 order-lg-1 d-flex align-items-start pna-cover-col">
-                    <div class="pna-doc-cover position-relative" style="max-width: 265px; width: 100%; box-shadow: 0 15px 35px rgba(0,0,0,0.18); border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); background: #fff;">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/pna_portada.png' ); ?>" alt="Portada Política Nacional Anticorrupción" class="w-100 h-auto d-block" style="transform: scale(1); transform-origin: center center;">
+                <div class="columna__12 columna__4--lg muestra--flex align-items-start pna-cover-col">
+                    <div class="pna-doc-cover">
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/pna_portada.png' ); ?>" alt="Portada Política Nacional Anticorrupción">
                     </div>
                 </div>
 
                 <!-- Columna Derecha: Tarjetas Compactas (ancho ampliado para evitar saltos de línea) -->
-                <div class="columna__12 columna__8--lg order-1 order-lg-2">
+                <div class="columna__12 columna__8--lg pna-docs-col">
 
                     <!-- Tarjetas de documentos -->
                     <div class="muestra--flex flex-direction-column gap--16">
 
                         <!-- Tarjeta 1: Consultar documento completo -->
-                        <div class="pna-doc-card-compact muestra--flex align-items-center justify-content-between">
-                            <div class="pna-guinda-icon-box mr--16 flex-shrink-0 muestra--flex align-items-center justify-content-center">
-                                <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 color--neutro100') ?>
+                        <div class="pna-doc-card-compact pna-doc-row">
+                            <div class="pna-doc-row__main">
+                                <div class="pna-guinda-icon-box" aria-hidden="true">
+                                    <?= sesna_render_snd_svg_icon('snd-document', 'icono--32 color--neutro100') ?>
+                                </div>
+                                <div class="pna-doc-row__text">
+                                    <p class="sh1b color--pguinda600 mb--0">Política Nacional Anticorrupción</p>
+                                    <p class="b1r color--neutro600 mb--0">Documento completo</p>
+                                </div>
                             </div>
-                            <div class="flex-grow-1">
-                                <p class="sh1b color--pguinda600 mb--0">Política Nacional Anticorrupción</p>
-                                <p class="b1r color--neutro600 mb--0">Documento completo </p>
-                            </div>
-                            <a href="#" class="boton__secundario ml--16 flex-shrink-0 pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Política Nacional Anticorrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Política-Nacional-Anticorrupción.pdf', '/2020/02/Política-Nacional-Anticorrupción.pdf' ) ); ?>">
+                            <button type="button" class="boton__secundario pna-doc-row__btn pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Política Nacional Anticorrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Política-Nacional-Anticorrupción.pdf', '/2020/02/Política-Nacional-Anticorrupción.pdf' ) ); ?>" aria-label="Ver documento: Política Nacional Anticorrupción">
                                 <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                            </a>
+                            </button>
                         </div>
 
                         <!-- Tarjeta 2: Guía para el Diseño de PEA -->
-                        <div class="pna-doc-card-compact muestra--flex align-items-center justify-content-between">
-                            <div class="pna-guinda-icon-box mr--16 flex-shrink-0 muestra--flex align-items-center justify-content-center">
-                                <?= sesna_render_snd_svg_icon('snd-education', 'icono--24 color--neutro100') ?>
+                        <div class="pna-doc-card-compact pna-doc-row">
+                            <div class="pna-doc-row__main">
+                                <div class="pna-guinda-icon-box" aria-hidden="true">
+                                    <?= sesna_render_snd_svg_icon('snd-education', 'icono--32 color--neutro100') ?>
+                                </div>
+                                <div class="pna-doc-row__text">
+                                    <p class="sh1b color--pguinda600 mb--0">Guía para el Diseño de PEA</p>
+                                    <p class="b1r color--neutro600 mb--0">Documento</p>
+                                </div>
                             </div>
-                            <div class="flex-grow-1">
-                                <p class="sh1b color--pguinda600 mb--0">Guía para el Diseño de PEA</p>
-                                <p class="b1r color--neutro600 mb--0">Documento </p>
-                            </div>
-                            <a href="#" class="boton__secundario ml--16 flex-shrink-0 pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Guía para el Diseño de PEA" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Guía-diseño-PEA.pdf', '2020/02/Guía-diseño-PEA.pdf' ) ); ?>">
+                            <button type="button" class="boton__secundario pna-doc-row__btn pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Guía para el Diseño de PEA" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Guía-diseño-PEA.pdf', '2020/02/Guía-diseño-PEA.pdf' ) ); ?>" aria-label="Ver documento: Guía para el Diseño de PEA">
                                 <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                            </a>
+                            </button>
                         </div>
 
-                        <!-- Tarjeta 3: Anexos (Desplegable nativo accesible SND v1.1.0) -->
+                        <!-- Tarjeta 3: Anexos (Desplegable nativo accesible SND v1.0.0) -->
                         <details class="pna-accordion-card desborde--oculto">
                             <summary class="muestra--flex align-items-center decoracion--ninguna">
-                                <div class="pna-guinda-icon-box mr--16 flex-shrink-0 muestra--flex align-items-center justify-content-center">
-                                    <?= sesna_render_snd_svg_icon('snd-folder', 'icono--24 color--neutro100') ?>
+                                <div class="pna-guinda-icon-box" aria-hidden="true">
+                                    <?= sesna_render_snd_svg_icon('snd-folder', 'icono--32 color--neutro100') ?>
                                 </div>
-                                <div class="flex-grow-1">
+                                <div class="pna-doc-row__text">
                                     <p class="sh1b color--pguinda600 mb--0">Anexos</p>
                                     <p class="b1r color--neutro600 mb--0">Consulta los documentos disponibles</p>
                                 </div>
-                                <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 color--pguinda600 ml--8') ?>
+                                <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 color--pguinda600 flex-shrink-0') ?>
                             </summary>
                             <div class="pna-accordion-card__body">
                                 <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Estadísticos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '2-Anexo-1-Estadísticos-23012020.pdf', '2020/01/2-Anexo-1-Estadísticos-23012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Estadísticos</span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 color--pguinda600 ml--8') ?>
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
                                 <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Proceso de consulta, integración y presentación de la PNA" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf', '2020/01/3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Proceso de consulta, integración y presentación de la PNA</span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 color--pguinda600 ml--8') ?>
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
                                 <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones sugeridas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf', '2020/01/4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Acciones sugeridas</span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 color--pguinda600 ml--8') ?>
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
                                 <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones de poderes ejecutivos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf', '2020/01/5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Acciones de poderes ejecutivos</span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 color--pguinda600 ml--8') ?>
+                                    <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
                             </div>
                         </details>
@@ -132,97 +136,97 @@ get_header();
                 La Política Nacional Anticorrupción se estructura en cuatro ejes estratégicos que agrupan diez objetivos específicos orientados a atender las principales causas y manifestaciones de la corrupción en México.
             </p>
 
-            <div class="pna-stats-card p-4 p-md-5">
+            <div class="pna-panel-card">
                 <!-- Gráfica Rueda Interactiva y Botones de Ejes -->
-                <div class="reticulaGrid__12 align-items-center justify-content-center my-4 position-relative">
+                <div class="reticulaGrid__12 align-items-center justify-content-center my--24 posicion--relativa">
 
                     <!-- Columna Izquierda: Tarjetas Eje 1 y Eje 3 -->
-                    <div class="columna__12 columna__6--md columna__4--lg d-flex flex-column order-2 order-lg-1" style="gap: 32px !important;">
-                        
+                    <div class="columna__12 columna__6--md columna__4--lg pna-eje-col pna-eje-col--left">
+
                         <!-- Tarjeta Eje 1 -->
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn active d-flex flex-column justify-content-center" data-eje="1" role="button" tabindex="0" style="background: linear-gradient(135deg, #F3FAF0 0%, #E8F5E3 100%); min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: #6AC72C;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;">1</span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--1 active" data-eje="1" role="button" tabindex="0" aria-pressed="true">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num">1</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: #225C0E;">Combatir la corrupción y la impunidad</p>
-                                        <div style="width: 38px; height: 3px; background-color: #6AC72C; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title">Combatir la corrupción y la impunidad</p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Conector hacia la rueda (Sólo escritorio) -->
-                            <div class="pna-connector pna-connector--right muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: #6AC72C;"></span>
-                                <span class="pna-connector__dot" style="background-color: #6AC72C;"></span>
+                            <div class="pna-connector pna-connector--right pna-connector--1 muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
 
                         <!-- Tarjeta Eje 3 -->
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn d-flex flex-column justify-content-center" data-eje="3" role="button" tabindex="0" style="background: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%); min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: #74598F;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;">3</span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--3" data-eje="3" role="button" tabindex="0" aria-pressed="false">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num">3</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: #3A2649;">Promover la mejora de la gestión pública y de los puntos de contacto gobierno-sociedad</p>
-                                        <div style="width: 38px; height: 3px; background-color: #74598F; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title">Promover la mejora de la gestión pública y de los puntos de contacto gobierno-sociedad</p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Conector hacia la rueda (Sólo escritorio) -->
-                            <div class="pna-connector pna-connector--right muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: #74598F;"></span>
-                                <span class="pna-connector__dot" style="background-color: #74598F;"></span>
+                            <div class="pna-connector pna-connector--right pna-connector--3 muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
 
                     </div>
 
                     <!-- Columna Central: Rueda Donut SVG con los 4 Iconos y Centro de Problema Destacado -->
-                    <div class="columna__12 columna__4--lg d-flex flex-column align-items-center justify-content-center order-1 order-lg-2 my-2 my-lg-0">
-                        <div class="pna-wheel-container d-flex flex-column align-items-center justify-content-center w-100">
-                            
-                            <div class="pna-wheel position-relative d-flex justify-content-center align-items-center my-2" style="max-width: 380px; width: 100%; aspect-ratio: 1/1;">
+                    <div class="columna__12 columna__4--lg muestra--flex flex-direction-column align-items-center justify-content-center pna-eje-col--wheel">
+                        <div class="pna-wheel-container muestra--flex flex-direction-column align-items-center justify-content-center ancho--100">
+
+                            <div class="pna-wheel pna-wheel-wrap">
                                 <!-- Sectores SVG divididos con borde blanco y 4 iconos representativos en vectores nativos -->
-                                <svg class="pna-wheel-svg w-100 h-100" viewBox="0 0 320 320" style="filter: drop-shadow(0 8px 24px rgba(0,0,0,0.08));">
-                                    <!-- EJE 1: Verde (Superior Izquierdo) -> Escudo con candado (Protección y combate a la impunidad) -->
-                                    <g class="pna-wheel-slice active" data-eje="1" role="button" tabindex="0" aria-label="Eje 1: Combatir la corrupción y la impunidad" style="cursor: pointer; transition: transform 0.25s ease;">
+                                <svg class="pna-wheel-svg" viewBox="0 0 320 320">
+                                    <!-- EJE 1: Verde (Superior Izquierdo) -->
+                                    <g class="pna-wheel-slice active" data-eje="1" role="button" tabindex="0" aria-pressed="true" aria-label="Eje 1: Combatir la corrupción y la impunidad">
                                         <path d="M 160 160 L 20 160 A 140 140 0 0 1 160 20 Z" fill="#6AC72C" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="56" y="56" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Combatir.svg' ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Combatir.svg' ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
-                                    <!-- EJE 2: Azul (Superior Derecho) -> Auditoría, control interno y profesionalización -->
-                                    <g class="pna-wheel-slice" data-eje="2" role="button" tabindex="0" aria-label="Eje 2: Combatir la arbitrariedad y el abuso de poder" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <!-- EJE 2: Azul (Superior Derecho) -->
+                                    <g class="pna-wheel-slice" data-eje="2" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 2: Combatir la arbitrariedad y el abuso de poder">
                                         <path d="M 160 160 L 160 20 A 140 140 0 0 1 300 160 Z" fill="#1D70B8" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="208" y="56" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Arbitrariedad.svg' ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Arbitrariedad.svg' ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
-                                    <!-- EJE 4: Rosa/Fucsia (Inferior Derecho) -> Sociedad y sector privado -->
-                                    <g class="pna-wheel-slice" data-eje="4" role="button" tabindex="0" aria-label="Eje 4: Involucrar a la sociedad y el sector privado" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <!-- EJE 4: Rosa/Fucsia (Inferior Derecho) -->
+                                    <g class="pna-wheel-slice" data-eje="4" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 4: Involucrar a la sociedad y el sector privado">
                                         <path d="M 160 160 L 300 160 A 140 140 0 0 1 160 300 Z" fill="#E14586" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="208" y="208" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Involucrar.svg' ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Involucrar.svg' ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
-                                    <!-- EJE 3: Morado (Inferior Izquierdo) -> Interconexión, gestión y puntos de contacto -->
-                                    <g class="pna-wheel-slice" data-eje="3" role="button" tabindex="0" aria-label="Eje 3: Promover la mejora de la gestión pública" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <!-- EJE 3: Morado (Inferior Izquierdo) -->
+                                    <g class="pna-wheel-slice" data-eje="3" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 3: Promover la mejora de la gestión pública">
                                         <path d="M 160 160 L 160 300 A 140 140 0 0 1 20 160 Z" fill="#74598F" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="56" y="208" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Promover.svg' ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/Promover.svg' ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
@@ -231,10 +235,10 @@ get_header();
                                 </svg>
 
                                 <!-- Centro del Problema (Destacado y centrado al 100%) -->
-                                <div class="pna-wheel-center position-absolute bg-white rounded-circle d-flex flex-column align-items-center justify-content-center text-center p-3 shadow" style="width: 182px; height: 182px; z-index: 10;">
-                                    <span class="mb-1"><img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/problema.svg' ); ?>" width="38" height="38" alt="" style="display: block;"></span>
-                                    <strong class="d-block mb-1 color--pguinda600" style="font-size: 13px; line-height: 1.1;">Problema:</strong>
-                                    <span class="color--neutro800 font-montserrat" style="font-size: 11px;  line-height: 1.25;">Incapacidad para controlar la corrupción, esto es, prevenirla, detectarla y sancionarla eficazmente.</span>
+                                <div class="pna-wheel-center">
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/problema.svg' ); ?>" width="38" height="38" alt="" class="pna-wheel-center__img">
+                                    <strong class="pna-wheel-center__label color--pguinda600">Problema:</strong>
+                                    <span class="pna-wheel-center__text color--neutro800">Incapacidad para controlar la corrupción, esto es, prevenirla, detectarla y sancionarla eficazmente.</span>
                                 </div>
                             </div>
 
@@ -242,47 +246,47 @@ get_header();
                     </div>
 
                     <!-- Columna Derecha: Tarjetas Eje 2 y Eje 4 -->
-                    <div class="columna__12 columna__6--md columna__4--lg d-flex flex-column order-3 order-lg-3" style="gap: 32px !important;">
-                        
+                    <div class="columna__12 columna__6--md columna__4--lg pna-eje-col pna-eje-col--right">
+
                         <!-- Tarjeta Eje 2 -->
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn d-flex flex-column justify-content-center" data-eje="2" role="button" tabindex="0" style="background: linear-gradient(135deg, #F0F6FC 0%, #E1EFFC 100%); min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: #1D70B8;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;">2</span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--2" data-eje="2" role="button" tabindex="0" aria-pressed="false">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num">2</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: #0C365C;">Combatir la arbitrariedad y el abuso de poder</p>
-                                        <div style="width: 38px; height: 3px; background-color: #1D70B8; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title">Combatir la arbitrariedad y el abuso de poder</p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Conector hacia la rueda (Sólo escritorio) -->
-                            <div class="pna-connector pna-connector--left muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: #1D70B8;"></span>
-                                <span class="pna-connector__dot" style="background-color: #1D70B8;"></span>
+                            <div class="pna-connector pna-connector--left pna-connector--2 muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
 
                         <!-- Tarjeta Eje 4 -->
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn d-flex flex-column justify-content-center" data-eje="4" role="button" tabindex="0" style="background: linear-gradient(135deg, #FCF0F4 0%, #F9DEE7 100%); min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: #E14586;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;">4</span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--4" data-eje="4" role="button" tabindex="0" aria-pressed="false">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num">4</span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: #701D2D;">Involucrar a la sociedad y el sector privado</p>
-                                        <div style="width: 38px; height: 3px; background-color: #E14586; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title">Involucrar a la sociedad y el sector privado</p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
                             <!-- Conector hacia la rueda (Sólo escritorio) -->
-                            <div class="pna-connector pna-connector--left muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: #E14586;"></span>
-                                <span class="pna-connector__dot" style="background-color: #E14586;"></span>
+                            <div class="pna-connector pna-connector--left pna-connector--4 muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
 
@@ -295,41 +299,38 @@ get_header();
                     Selecciona un eje para conocer sus objetivos específicos.
                 </div>
 
-                <!-- Divider entre la rueda/nota y el detalle del eje seleccionado -->
-                <div class="pt--24" style="border-top: 1px solid var(--neutro400);">
+                <hr class="divisor my--24" />
 
-                <!-- Contenedor Dinámico de Objetivos Específicos (Diseño 2 Columnas como Maqueta 2) -->
-                <div class="pna-objectives-panel d-flex flex-column" id="objectivesPanel" style="width: 100%;">
-                    
+                <!-- Contenedor Dinámico de Objetivos Específicos -->
+                <div class="pna-objectives-panel muestra--flex flex-direction-column ancho--100" id="objectivesPanel">
+
                     <!-- Panel Eje 1 (Activo por defecto) -->
-                    <div class="pna-eje-content active p-4 p-md-5 rounded-4" id="content-eje-1" style="background-color: #6AC72C10; border: 1px solid #6AC72C50; box-shadow: var(--dropLV1);">
+                    <div class="pna-eje-content pna-eje-content--1 active" id="content-eje-1">
                         <div class="reticulaGrid__12 align-items-start">
-                            
+
                             <!-- Columna Izquierda: Viñeta, Título y Descripción del Eje -->
-                            <div class="columna__12 columna__5--lg border-end-lg pe-lg-4">
-                                <div class="d-inline-block px-3 py-1 text-white fw-bold mb-3 rounded-end shadow-sm" style="background-color: #6AC72C; font-size: 13px;">
-                                    Eje 1
-                                </div>
-                                <h3 class="sh0b mb--16" style="color: #6AC72C;">Combatir la corrupción y la impunidad</h3>
+                            <div class="columna__12 columna__5--lg pna-eje-content__left">
+                                <div class="pna-eje-content__pill">Eje 1</div>
+                                <h3 class="sh0b mb--16 pna-eje-content__heading">Combatir la corrupción y la impunidad</h3>
                                 <p class="b1r mb--0 texto--justify">
                                     Busca combatir la corrupción e impunidad mediante la generación, adecuación y fortalecimiento de los procesos de denuncia, detección, investigación, substanciación y sanción; promoviendo mecanismos de coordinación y transparencia proactiva.
                                 </p>
                             </div>
 
                             <!-- Columna Derecha: Objetivos específicos asociados -->
-                            <div class="columna__12 columna__7--lg ps-lg-4">
-                                <div class="pb-2 mb-3 border-bottom">
-                                    <h4 class="b1sb mb--0" style="color: #6AC72C;">Objetivos específicos asociados</h4>
+                            <div class="columna__12 columna__7--lg pna-eje-content__right">
+                                <div class="pna-eje-content__subheader">
+                                    <h4 class="b1sb mb--0 pna-eje-content__subheading">Objetivos específicos asociados</h4>
                                 </div>
-                                <div class="d-flex flex-column">
+                                <div class="muestra--flex flex-direction-column">
                                     <!-- Objetivo 1 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #6AC72C; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">1</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">1</span>
                                         <span class="b1r texto--justify">Promover los mecanismos de coordinación de las autoridades competentes para la mejora de los procesos de prevención, denuncia, detección investigación, substanciación y sanción de faltas administrativa y hechos de corrupción.</span>
                                     </div>
                                     <!-- Objetivo 2 -->
-                                    <div class="d-flex align-items-start gap-3 py-2">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #6AC72C; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">2</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">2</span>
                                         <span class="b1r texto--justify">Fortalecer las capacidades institucionales para el desahogo de carpetas de investigación y causas penales en materia de delitos por hechos de corrupción.</span>
                                     </div>
                                 </div>
@@ -339,38 +340,36 @@ get_header();
                     </div>
 
                     <!-- Panel Eje 2 -->
-                    <div class="pna-eje-content muestra--ninguno p-4 p-md-5 rounded-4" id="content-eje-2" style="background-color: #1D70B810; border: 1px solid #1D70B850; box-shadow: var(--dropLV1);">
-                        <div class="reticulaGrid__12 align-items-start">         
+                    <div class="pna-eje-content pna-eje-content--2 muestra--ninguno" id="content-eje-2">
+                        <div class="reticulaGrid__12 align-items-start">
                             <!-- Columna Izquierda: Viñeta, Título y Descripción del Eje -->
-                            <div class="columna__12 columna__5--lg border-end-lg pe-lg-4">
-                                <div class="d-inline-block px-3 py-1 text-white fw-bold mb-3 rounded-end shadow-sm" style="background-color: #1D70B8; font-size: 13px;">
-                                    Eje 2
-                                </div>
-                                <h3 class="sh0b mb--16" style="color: #1D70B8;">Combatir la arbitrariedad y abuso de poder</h3>
+                            <div class="columna__12 columna__5--lg pna-eje-content__left">
+                                <div class="pna-eje-content__pill">Eje 2</div>
+                                <h3 class="sh0b mb--16 pna-eje-content__heading">Combatir la arbitrariedad y abuso de poder</h3>
                                 <p class="b1r mb--0 texto--justify">
                                     Busca disminuir los márgenes de arbitrariedad en el servicio público mediante mecanismos de profesionalización, integridad, control interno, auditoría, fiscalización, rendición de cuentas en el uso de recursos públicos y en la operación de procesos institucionales clave al interior de las administraciones públicas.
                                 </p>
                             </div>
 
                             <!-- Columna Derecha: Objetivos específicos asociados -->
-                            <div class="columna__12 columna__7--lg ps-lg-4">
-                                <div class="pb-2 mb-3 border-bottom">
-                                    <h4 class="b1sb mb--0" style="color: #1D70B8;">Objetivos específicos asociados</h4>
+                            <div class="columna__12 columna__7--lg pna-eje-content__right">
+                                <div class="pna-eje-content__subheader">
+                                    <h4 class="b1sb mb--0 pna-eje-content__subheading">Objetivos específicos asociados</h4>
                                 </div>
-                                <div class="d-flex flex-column">
+                                <div class="muestra--flex flex-direction-column">
                                     <!-- Objetivo 3 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #1D70B8; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">3</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">3</span>
                                         <span class="b1r texto--justify">Fortalecer el servicio público mediante servicios profesionales de carrera y mecanismos de integridad a escala nacional, bajo principios de mérito, eficiencia, consistencia estructural, capacidad funcional, ética e integridad.</span>
                                     </div>
                                     <!-- Objetivo 4 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #1D70B8; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">4</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">4</span>
                                         <span class="b1r texto--justify">Fomentar el desarrollo y aplicación de procesos estandarizados de planeación presupuestación y ejercicio el gasto con un enfoque de máxima publicidad y participación de la sociedad en la gestión de riesgos y el fomento de la integridad empresarial.</span>
                                     </div>
                                     <!-- Objetivo 5 -->
-                                    <div class="d-flex align-items-start gap-3 py-2">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #1D70B8; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">5</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">5</span>
                                         <span class="b1r texto--justify">Fortalecer los mecanismos de homologación de sistemas, principios, prácticas y capacidades de auditoría, fiscalización, control interno y rendición de cuentas a escala nacional.</span>
                                     </div>
                                 </div>
@@ -380,34 +379,32 @@ get_header();
                     </div>
 
                     <!-- Panel Eje 3 -->
-                    <div class="pna-eje-content muestra--ninguno p-4 p-md-5 rounded-4" id="content-eje-3" style="background-color: #74598F10; border: 1px solid #74598F50; box-shadow: var(--dropLV1);">
+                    <div class="pna-eje-content pna-eje-content--3 muestra--ninguno" id="content-eje-3">
                         <div class="reticulaGrid__12 align-items-start">
 
                             <!-- Columna Izquierda: Viñeta, Título y Descripción del Eje -->
-                            <div class="columna__12 columna__5--lg border-end-lg pe-lg-4">
-                                <div class="d-inline-block px-3 py-1 text-white fw-bold mb-3 rounded-end shadow-sm" style="background-color: #74598F; font-size: 13px;">
-                                    Eje 3
-                                </div>
-                                <h3 class="sh0b mb--16" style="color: #74598F;">Promover la mejora de la gestión pública y de los puntos de contacto gobierno-sociedad</h3>
+                            <div class="columna__12 columna__5--lg pna-eje-content__left">
+                                <div class="pna-eje-content__pill">Eje 3</div>
+                                <h3 class="sh0b mb--16 pna-eje-content__heading">Promover la mejora de la gestión pública y de los puntos de contacto gobierno-sociedad</h3>
                                 <p class="b1r mb--0 texto--justify">
                                     Busca fortalecer los puntos de contacto, espacios de interacción y esquemas de relación entre los entes públicos y distintos sectores de la sociedad, a fin de contener sus riesgos de corrupción.
                                 </p>
                             </div>
 
                             <!-- Columna Derecha: Objetivos específicos asociados -->
-                            <div class="columna__12 columna__7--lg ps-lg-4">
-                                <div class="pb-2 mb-3 border-bottom">
-                                    <h4 class="b1sb mb--0" style="color: #74598F;">Objetivos específicos asociados</h4>
+                            <div class="columna__12 columna__7--lg pna-eje-content__right">
+                                <div class="pna-eje-content__subheader">
+                                    <h4 class="b1sb mb--0 pna-eje-content__subheading">Objetivos específicos asociados</h4>
                                 </div>
-                                <div class="d-flex flex-column">
+                                <div class="muestra--flex flex-direction-column">
                                     <!-- Objetivo 6 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #74598F; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">6</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">6</span>
                                         <span class="b1r texto--justify">Promover la implementación de esquemas que erradiquen áreas de riesgo que propician la corrupción en las interacciones que establecen ciudadanos y empresas con el gobierno al realizar trámites, y acceder a programas y servicios públicos.</span>
                                     </div>
                                     <!-- Objetivo 7 -->
-                                    <div class="d-flex align-items-start gap-3 py-2">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #74598F; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">7</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">7</span>
                                         <span class="b1r texto--justify">Impulsar la adopción y homologación de reglas en materia de contrataciones públicas, asociaciones público-privadas y cabildeo, que garanticen interacciones íntegras e imparciales entre gobierno y sector privado.</span>
                                     </div>
                                 </div>
@@ -417,39 +414,37 @@ get_header();
                     </div>
 
                     <!-- Panel Eje 4 -->
-                    <div class="pna-eje-content muestra--ninguno p-4 p-md-5 rounded-4" id="content-eje-4" style="background-color: #E1458610; border: 1px solid #E1458650; box-shadow: var(--dropLV1);">
+                    <div class="pna-eje-content pna-eje-content--4 muestra--ninguno" id="content-eje-4">
                         <div class="reticulaGrid__12 align-items-start">
-                            
+
                             <!-- Columna Izquierda: Viñeta, Título y Descripción del Eje -->
-                            <div class="columna__12 columna__5--lg border-end-lg pe-lg-4">
-                                <div class="d-inline-block px-3 py-1 text-white fw-bold mb-3 rounded-end shadow-sm" style="background-color: #E14586; font-size: 13px;">
-                                    Eje 4
-                                </div>
-                                <h3 class="sh0b mb--16" style="color: #E14586;">Involucrar a la sociedad y el sector privado</h3>
+                            <div class="columna__12 columna__5--lg pna-eje-content__left">
+                                <div class="pna-eje-content__pill">Eje 4</div>
+                                <h3 class="sh0b mb--16 pna-eje-content__heading">Involucrar a la sociedad y el sector privado</h3>
                                 <p class="b1r mb--0 texto--justify">
                                     Busca incentivar el involucramiento de diversos sectores de la sociedad en el control de la corrupción mediante el fortalecimiento e institucionalización de mecanismos de participación, vigilancia y autorregulación social, bajo un enfoque incluyente y con perspectiva de género.
                                 </p>
                             </div>
 
                             <!-- Columna Derecha: Objetivos específicos asociados -->
-                            <div class="columna__12 columna__7--lg ps-lg-4">
-                                <div class="pb-2 mb-3 border-bottom">
-                                    <h4 class="b1sb mb--0" style="color: #E14586;">Objetivos específicos asociados</h4>
+                            <div class="columna__12 columna__7--lg pna-eje-content__right">
+                                <div class="pna-eje-content__subheader">
+                                    <h4 class="b1sb mb--0 pna-eje-content__subheading">Objetivos específicos asociados</h4>
                                 </div>
-                                <div class="d-flex flex-column">
+                                <div class="muestra--flex flex-direction-column">
                                     <!-- Objetivo 8 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #E14586; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">8</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">8</span>
                                         <span class="b1r texto--justify">Impulsar el desarrollo de mecanismos efectivos de participación que favorezcan el involucramiento social en el control de la corrupción, así como en la vigilancia y rendición de cuentas de las decisiones de gobierno.</span>
                                     </div>
                                     <!-- Objetivo 9 -->
-                                    <div class="d-flex align-items-start gap-3 py-2 border-bottom">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #E14586; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">9</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">9</span>
                                         <span class="b1r texto--justify">Promover la adopción y aplicación de principios, políticas y programas de integridad y anticorrupción en el sector privado.</span>
                                     </div>
                                     <!-- Objetivo 10 -->
-                                    <div class="d-flex align-items-start gap-3 py-2">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: #E14586; width: 32px; height: 32px; min-width: 32px; font-size: 13px;">10</span>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num">10</span>
                                         <span class="b1r texto--justify">Fomentar la socialización y adopción de valores prácticos relevantes en la sociedad para el control de la corrupción.</span>
                                     </div>
                                 </div>
@@ -457,7 +452,6 @@ get_header();
 
                         </div>
                     </div>
-                </div>
                 </div>
             </div>
         </div>
@@ -478,61 +472,61 @@ get_header();
             </div>
 
             <!-- Gráfica Principal Interactiva (Ecuación de 3 Etapas) -->
-            <div class="card border rounded-4 p-4 p-md-5 mb-5 shadow-sm bg-white mx-auto" style="border-color: var(--neutro400) !important;">
-                <div class="fila align-items-stretch justify-content-center text-center">
-                    
+            <div class="pna-panel-card mb--48">
+                <div class="fila pna-equation-row align-items-stretch justify-content-center texto--centro">
+
                     <!-- Etapa 1: Consejo consultivo y análisis técnico -->
-                    <div class="columna__12 columna__4--sm columna__2--lg d-flex flex-grow">
-                        <div class="pna-stage-btn active p-3 rounded-4 transition-all d-flex flex-column align-items-center justify-content-center w-100 h-100" data-stage="1" role="button" tabindex="0" style="cursor: pointer; background: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%); border: 1px solid #E9ECEF; min-height: 135px;">
-                            <div class="d-flex align-items-center justify-content-center gap--8 mb-2">
-                                <span class="badge rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="background-color: #74598F; width: 32px; height: 32px; font-size: 13px;">1</span>
-                                <span class="fs-4" style="color: #74598F; line-height: 1;"><?= sesna_render_snd_svg_icon('snd-group', 'icono--24') ?></span>
+                    <div class="columna__12 columna__4--sm columna__2--lg muestra--flex flex-grow">
+                        <div class="pna-stage-btn pna-stage-btn--1 active" data-stage="1" role="button" tabindex="0" aria-pressed="true">
+                            <div class="muestra--flex align-items-center justify-content-center gap--8 mb--8">
+                                <span class="pna-stage-btn__num">1</span>
+                                <span class="pna-stage-btn__icon" aria-hidden="true"><?= sesna_render_snd_svg_icon('snd-group', 'icono--24') ?></span>
                             </div>
-                            <span class="fw-bold small" style="color: #74598F; line-height: 1.25; font-size: 13px;">Consejo consultivo<br>y análisis técnico</span>
+                            <span class="pna-stage-btn__label">Consejo consultivo<br>y análisis técnico</span>
                         </div>
                     </div>
 
                     <!-- Operador + -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center">
-                        <span class="fw-bold color--neutro600" style="font-size: 22px; line-height: 1;">+</span>
+                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                        <span class="pna-equation-op">+</span>
                     </div>
 
                     <!-- Etapa 2: Consulta Ciudadana en línea -->
-                    <div class="columna__12 columna__4--sm columna__2--lg d-flex flex-grow">
-                        <div class="pna-stage-btn p-3 rounded-4 transition-all d-flex flex-column align-items-center justify-content-center w-100 h-100" data-stage="2" role="button" tabindex="0" style="cursor: pointer; background: #f8f9fa; border: 1px solid #E9ECEF; min-height: 135px;">
-                            <div class="d-flex align-items-center justify-content-center gap--8 mb-2">
-                                <span class="badge rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="background-color: #00887A; width: 32px; height: 32px; font-size: 13px;">2</span>
-                                <span class="fs-4" style="color: #00887A; line-height: 1;"><?= sesna_render_snd_svg_icon('snd-group', 'icono--24') ?></span>
+                    <div class="columna__12 columna__4--sm columna__2--lg muestra--flex flex-grow">
+                        <div class="pna-stage-btn pna-stage-btn--2" data-stage="2" role="button" tabindex="0" aria-pressed="false">
+                            <div class="muestra--flex align-items-center justify-content-center gap--8 mb--8">
+                                <span class="pna-stage-btn__num">2</span>
+                                <span class="pna-stage-btn__icon" aria-hidden="true"><?= sesna_render_snd_svg_icon('snd-group', 'icono--24') ?></span>
                             </div>
-                            <span class="d-block fw-bold small" style="color: #00887A; line-height: 1.25; font-size: 13px;">Consulta<br>Ciudadana en línea</span>
+                            <span class="pna-stage-btn__label">Consulta<br>Ciudadana en línea</span>
                         </div>
                     </div>
 
                     <!-- Operador + -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center">
-                        <span class="fw-bold color--neutro600" style="font-size: 22px; line-height: 1;">+</span>
+                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                        <span class="pna-equation-op">+</span>
                     </div>
 
                     <!-- Etapa 3: Foros de Consulta Regional -->
-                    <div class="columna__12 columna__4--sm columna__2--lg d-flex flex-grow">
-                        <div class="pna-stage-btn p-3 rounded-4 transition-all d-flex flex-column align-items-center justify-content-center w-100 h-100" data-stage="3" role="button" tabindex="0" style="cursor: pointer; background: #f8f9fa; border: 1px solid #E9ECEF; min-height: 135px;">
-                            <div class="d-flex align-items-center justify-content-center gap--8 mb-2">
-                                <span class="badge rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="background-color: #D97706; width: 32px; height: 32px; font-size: 13px;">3</span>
-                                <span class="fs-4" style="color: #D97706; line-height: 1;"><?= sesna_render_snd_svg_icon('snd-location--filled', 'icono--24') ?></span>
+                    <div class="columna__12 columna__4--sm columna__2--lg muestra--flex flex-grow">
+                        <div class="pna-stage-btn pna-stage-btn--3" data-stage="3" role="button" tabindex="0" aria-pressed="false">
+                            <div class="muestra--flex align-items-center justify-content-center gap--8 mb--8">
+                                <span class="pna-stage-btn__num">3</span>
+                                <span class="pna-stage-btn__icon" aria-hidden="true"><?= sesna_render_snd_svg_icon('snd-location--filled', 'icono--24') ?></span>
                             </div>
-                            <span class="d-block fw-bold small" style="color: #D97706; line-height: 1.25; font-size: 13px;">Foros de Consulta<br>Regional</span>
+                            <span class="pna-stage-btn__label">Foros de Consulta<br>Regional</span>
                         </div>
                     </div>
 
                     <!-- Operador = -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--lg columna__1--lg align-items-center justify-content-center">
-                        <span class="fw-bold color--neutro600" style="font-size: 22px; line-height: 1;">=</span>
+                    <div class="columna__auto muestra--ninguno muestra--flex--lg columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                        <span class="pna-equation-op">=</span>
                     </div>
 
                     <!-- Resultado: Logo PNA -->
-                    <div class="columna__12 columna__3--lg mt-3 mt-lg-0 d-flex align-items-center justify-content-center">
-                        <div class="d-flex align-items-center justify-content-center p-2 w-100 h-100">
-                            <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/logo_pna.svg' ); ?>" alt="Política Nacional Anticorrupción" class="img-fluid" style="max-height: 85px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.06));">
+                    <div class="columna__12 columna__3--lg mt--16 mt--0--lg muestra--flex align-items-center justify-content-center">
+                        <div class="muestra--flex align-items-center justify-content-center p--8 ancho--100 alto--100">
+                            <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/logo_pna.svg' ); ?>" alt="Política Nacional Anticorrupción" class="pna-equation-logo">
                         </div>
                     </div>
 
@@ -543,112 +537,114 @@ get_header();
                     Al dar clic en cada etapa se desplegará la información hacia abajo.
                 </div>
 
+                <hr class="divisor my--24" />
+
                 <!-- Contenedor Dinámico de Tarjetas de Etapa (Sólo se muestra una a la vez) -->
-                <div class="pna-stages-container position-relative mt--24 pt--24" style="border-top: 1px solid var(--neutro400);">
+                <div class="pna-stages-container posicion--relativa">
 
                 <!-- TARJETA ETAPA 1: Consejo consultivo y análisis técnico -->
-                <div class="transition-all pt--24" data-stage-card="1">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5 shadow-sm flex-shrink-0" style="background-color: #74598F; width: 44px; height: 44px;">1</span>
-                        <h3 class="sh0b mb--0" style="color: #74598F;">Consejo consultivo y análisis técnico</h3>
+                <div class="pt--8" data-stage-card="1">
+                    <div class="muestra--flex align-items-center gap--16 mb--16">
+                        <span class="pna-stage-header__badge pna-stage-header__badge--1">1</span>
+                        <h3 class="sh0b mb--0 pna-stage-color--1">Consejo consultivo y análisis técnico</h3>
                     </div>
-                    
+
                     <p class="b1r mb--24 texto--justify">
                         Participaron especialistas y representantes de la academia, sociedad civil organizada, sector empresarial, instituciones gubernamentales y organismos internacionales. Se recabaron insumos técnicos, recomendaciones y evidencia que permitió complementar la percepción de la población con respecto a la corrupción. Se sistematizó la información y se construyó una base de datos.
                     </p>
 
-                    <div class="reticulaGrid__12 pt-2" style="row-gap: 16px;">
+                    <div class="reticulaGrid__12 pt--8">
                         <!-- Doc 1 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Proceso de consulta, integración y presentación de la Política Nacional Anticorrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Proceso_de_consulta_PNA.pdf', '2020/03/Proceso_de_consulta_PNA.pdf' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Proceso de consulta, integración y presentación de la Política Nacional Anticorrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Proceso_de_consulta_PNA.pdf', '2020/03/Proceso_de_consulta_PNA.pdf' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('Proceso de Consulta.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Proceso de consulta, integración y presentación de la Política Nacional Anticorrupción</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">PDF</span>
                                 </div>
                             </a>
                         </div>
                         <!-- Doc 2 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Compromisos Internacionales" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Compromisos-Internacionales.xlsx', '2021/06/Base-Compromisos-Internacionales.xlsx' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Compromisos Internacionales" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Compromisos-Internacionales.xlsx', '2021/06/Base-Compromisos-Internacionales.xlsx' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('compromisos internacionales.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Compromisos Internacionales</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
                             </a>
                         </div>
                         <!-- Doc 3 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Numeralia de los costos de la corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Datos-IIJ.xlsx', '2021/06/Base-Datos-IIJ.xlsx' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Numeralia de los costos de la corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Datos-IIJ.xlsx', '2021/06/Base-Datos-IIJ.xlsx' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('numeralia de los costos.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Numeralia de los costos de la corrupción</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
                             </a>
                         </div>
                         <!-- Doc 4 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Acciones para combatir la Corrupción propuestas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Propuestas-RRC_SFP.xlsx', '2021/06/Base-Propuestas-RRC_SFP.xlsx' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Acciones para combatir la Corrupción propuestas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Propuestas-RRC_SFP.xlsx', '2021/06/Base-Propuestas-RRC_SFP.xlsx' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('acciones para combatir la corrupcion.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Acciones para combatir la Corrupción propuestas</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
                             </a>
                         </div>
                         <!-- Doc 5 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Recomendaciones de Organizaciones de la Sociedad Civil" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Recomendaciones-OSC.xlsx', '2021/06/Base-Recomendaciones-OSC.xlsx' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Recomendaciones de Organizaciones de la Sociedad Civil" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Recomendaciones-OSC.xlsx', '2021/06/Base-Recomendaciones-OSC.xlsx' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('recomendaciones de la sociedad civil.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Recomendaciones de Organizaciones de la Sociedad Civil</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
                             </a>
                         </div>
                         <!-- Doc 6 -->
-                        <div class="columna__6 columna__4--md d-flex">
-                            <a href="#" class="decoracion--ninguna position-relative d-flex flex-column align-items-center p-4 rounded-4 hover-shadow transition-all w-100 h-100 border bg-white shadow-sm tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte del taller de inteligencia colectiva" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte_Inteligencia__LNPPcide.pdf', '2020/03/Reporte_Inteligencia__LNPPcide.pdf' ) ); ?>" style="border-color: var(--neutro400) !important; min-height: 220px;">
-                                <div class="d-flex align-items-center justify-content-center mb-3 flex-shrink-0 transition-all" style="width: 56px; height: 56px;">
+                        <div class="columna__12 columna__6--sm columna__4--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card tx-sesion-pdf-link pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte del taller de inteligencia colectiva" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte_Inteligencia__LNPPcide.pdf', '2020/03/Reporte_Inteligencia__LNPPcide.pdf' ) ); ?>">
+                                <div class="pna-stage-doc-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/' . rawurlencode('reporte del taller de inteligencia.svg') ); ?>" alt="" width="56" height="56">
                                 </div>
-                                <div class="mx-auto mb-3 rounded-pill flex-shrink-0" style="width: 28px; height: 2px; background-color: var(--color-burgundi);"></div>
-                                <div class="w-100 text-center">
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Reporte del taller de inteligencia colectiva</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 d-flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">PDF</span>
                                 </div>
@@ -658,46 +654,56 @@ get_header();
                 </div>
 
                 <!-- TARJETA ETAPA 2: Consulta Ciudadana en línea (Oculta inicialmente) -->
-                <div class="transition-all pt--24 muestra--ninguno" data-stage-card="2">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5 shadow-sm flex-shrink-0" style="background-color: #00887A; width: 44px; height: 44px;">2</span>
-                        <h3 class="sh0b mb--0" style="color: #00887A;">Consulta Ciudadana en línea</h3>
+                <div class="pt--8 muestra--ninguno" data-stage-card="2">
+                    <div class="muestra--flex align-items-center gap--16 mb--16">
+                        <span class="pna-stage-header__badge pna-stage-header__badge--2">2</span>
+                        <h3 class="sh0b mb--0 pna-stage-color--2">Consulta Ciudadana en línea</h3>
                     </div>
-                    
+
                     <p class="b1r mb--24 texto--justify">
                         Mediante una encuesta en línea y un análisis de subjetividades con personas expertas, se identificaron las percepciones y preocupaciones de la ciudadanía con respecto a las causas, efectos y potenciales soluciones al problema de la corrupción. Se llevaron a cabo 64 entrevistas a profundidad para el análisis de subjetividades, mientras que en la encuesta en línea participaron más de 19 mil personas mexicanas de diversas edades, entidades federativas y sectores del país, de las cuales 14 mil la contestaron al 100%.
                     </p>
 
                     <div class="reticulaGrid__12 align-items-stretch">
                         <!-- Imagen Consulta Ciudadana en línea -->
-                        <div class="columna__6">
-                            <div class="fondo--neutro200 rounded-4 border h-100 d-flex align-items-center justify-content-center p-4">
-                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/consulta_ciudadana_online.svg' ); ?>"
-                                     alt="Consulta Ciudadana en línea"
-                                     style="max-width: 100%; max-height: 350px; width: auto;">
+                        <div class="columna__12 columna__6--lg">
+                            <div class="pna-consulta-media">
+                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/consulta_ciudadana_online.svg' ); ?>" alt="Consulta Ciudadana en línea">
                             </div>
                         </div>
 
                         <!-- Documentos de consulta -->
-                        <div class="columna__6">
-                            <div class="card border rounded-4 p-4 bg-white h-100 shadow-sm d-flex flex-column" style="border-color: var(--neutro400) !important;">
-                                <h4 class="sh1b mb--16" style="color: #00887A;">Documentos de la consulta</h4>
-                                <div class="d-flex flex-column flex-grow-1 justify-content-between">
-                                    <a href="#" class="d-flex align-items-center gap-3 py-3 px-2 border-bottom decoracion--ninguna transition-all pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Preguntas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PREGUNTAS_CONSULTA_PNA.pdf', '2020/03/PREGUNTAS_CONSULTA_PNA.pdf' ) ); ?>">
-                                        <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0', 'color: #00887A;') ?>
-                                        <div class="sh1b color--neutro800">Preguntas de la Consulta Ciudadana en línea</div>
+                        <div class="columna__12 columna__6--lg">
+                            <div class="pna-consulta-box">
+                                <h4 class="sh1b mb--16 pna-stage-color--2">Documentos de la consulta</h4>
+                                <div class="muestra--flex flex-direction-column flex-grow-1 justify-content-between">
+                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Preguntas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PREGUNTAS_CONSULTA_PNA.pdf', '2020/03/PREGUNTAS_CONSULTA_PNA.pdf' ) ); ?>">
+                                        <span class="muestra--flex align-items-center gap--12">
+                                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
+                                            <span class="sh1b color--neutro800 mb--0">Preguntas de la Consulta Ciudadana en línea</span>
+                                        </span>
+                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">PDF</span>
                                     </a>
-                                    <a href="#" class="d-flex align-items-center gap-3 py-3 px-2 border-bottom decoracion--ninguna transition-all pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Respuestas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Consulta-Linea.xlsx', '2021/06/Base-Consulta-Linea.xlsx' ) ); ?>">
-                                        <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0', 'color: #00887A;') ?>
-                                        <div class="sh1b color--neutro800">Respuestas de la Consulta Ciudadana en línea</div>
+                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Respuestas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Consulta-Linea.xlsx', '2021/06/Base-Consulta-Linea.xlsx' ) ); ?>">
+                                        <span class="muestra--flex align-items-center gap--12">
+                                            <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
+                                            <span class="sh1b color--neutro800 mb--0">Respuestas de la Consulta Ciudadana en línea</span>
+                                        </span>
+                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">XLSX</span>
                                     </a>
-                                    <a href="#" class="d-flex align-items-center gap-3 py-3 px-2 border-bottom decoracion--ninguna transition-all pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte de evidencias cualitativas sobre corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte-cualitativo-IIJ.pdf', '2020/03/Reporte-cualitativo-IIJ.pdf' ) ); ?>">
-                                        <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0', 'color: #00887A;') ?>
-                                        <div class="sh1b color--neutro800">Reporte de evidencias cualitativas sobre corrupción</div>
+                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte de evidencias cualitativas sobre corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte-cualitativo-IIJ.pdf', '2020/03/Reporte-cualitativo-IIJ.pdf' ) ); ?>">
+                                        <span class="muestra--flex align-items-center gap--12">
+                                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
+                                            <span class="sh1b color--neutro800 mb--0">Reporte de evidencias cualitativas sobre corrupción</span>
+                                        </span>
+                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">PDF</span>
                                     </a>
-                                    <a href="#" class="d-flex align-items-center gap-3 py-3 px-2 decoracion--ninguna transition-all pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Anexo de análisis estadístico de subjetividades" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Anexo-Analisis-MQ-IIJ.xlsx', '2021/06/Anexo-Analisis-MQ-IIJ.xlsx' ) ); ?>">
-                                        <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0', 'color: #00887A;') ?>
-                                        <div class="sh1b color--neutro800">Anexo de análisis estadístico de subjetividades</div>
+                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Anexo de análisis estadístico de subjetividades" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Anexo-Analisis-MQ-IIJ.xlsx', '2021/06/Anexo-Analisis-MQ-IIJ.xlsx' ) ); ?>">
+                                        <span class="muestra--flex align-items-center gap--12">
+                                            <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
+                                            <span class="sh1b color--neutro800 mb--0">Anexo de análisis estadístico de subjetividades</span>
+                                        </span>
+                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">XLSX</span>
                                     </a>
                                 </div>
                             </div>
@@ -706,73 +712,73 @@ get_header();
                 </div>
 
                 <!-- TARJETA ETAPA 3: Foros de Consulta Regional (Oculta inicialmente) -->
-                <div class="transition-all pt--24 muestra--ninguno" data-stage-card="3">
+                <div class="pt--8 muestra--ninguno" data-stage-card="3">
 
                     <!-- 1. Encabezado -->
-                    <div class="mb-5">
-                        <div class="d-flex align-items-center gap-3 mb-3">
-                            <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5 shadow-sm flex-shrink-0" style="background-color: #D97706; width: 44px; height: 44px;">3</span>
-                            <h3 class="sh0b mb--0" style="color: #D97706;">Foros de Consulta Regional</h3>
+                    <div class="mb--32">
+                        <div class="muestra--flex align-items-center gap--16 mb--16">
+                            <span class="pna-stage-header__badge pna-stage-header__badge--3">3</span>
+                            <h3 class="sh0b mb--0 pna-stage-color--3">Foros de Consulta Regional</h3>
                         </div>
-                        <p class="b1r mb--24 texto--justify" style="max-width: 900px;">
+                        <p class="b1r mb--24 texto--justify pna-stage-intro">
                             Participaron integrantes de los Comités de Participación Ciudadana, instituciones públicas y organizaciones de la sociedad civil de todas las entidades federativas. Se recabaron insumos y propuestas que brindaron elementos en la definición de las prioridades de política pública. Asistieron alrededor de 950 personas, y se recibió la participación de poco más de 600 en las mesas de trabajo temáticas.
                         </p>
                     </div>
 
                     <!-- 2. Tarjetas resumen -->
-                    <div class="reticulaGrid__12 mb-5">
+                    <div class="reticulaGrid__12 mb--32">
                         <!-- Tarjeta 1 -->
                         <div class="columna__12 columna__6--md columna__3--lg">
-                            <div class="card border rounded-4 p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center pna-stat-card transition-all">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto flex-shrink-0" style="width: 72px; height: 72px; background-color: #FFF7ED;">
+                            <div class="pna-stat-card">
+                                <div class="pna-stat-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/consulta_regional/' . rawurlencode('foros regionales.svg') ); ?>" alt="" width="68" height="68">
                                 </div>
-                                <div class="sh0b color--neutro800 mb--2">8</div>
-                                <div class="b1r">Foros Regionales</div>
+                                <div class="sh0b color--neutro800 mb--4">8</div>
+                                <div class="b1r mb--0">Foros Regionales</div>
                             </div>
                         </div>
                         <!-- Tarjeta 2 -->
                         <div class="columna__12 columna__6--md columna__3--lg">
-                            <div class="card border rounded-4 p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center pna-stat-card transition-all">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto flex-shrink-0" style="width: 72px; height: 72px; background-color: #FFF7ED;">
+                            <div class="pna-stat-card">
+                                <div class="pna-stat-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/consulta_regional/' . rawurlencode('8 entidades federativas.svg') ); ?>" alt="" width="68" height="68">
                                 </div>
-                                <div class="sh0b color--neutro800 mb--2">8</div>
-                                <div class="b1r">Entidades Federativas</div>
+                                <div class="sh0b color--neutro800 mb--4">8</div>
+                                <div class="b1r mb--0">Entidades Federativas</div>
                             </div>
                         </div>
                         <!-- Tarjeta 3 -->
                         <div class="columna__12 columna__6--md columna__3--lg">
-                            <div class="card border rounded-4 p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center pna-stat-card transition-all">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto flex-shrink-0" style="width: 72px; height: 72px; background-color: #FFF7ED;">
+                            <div class="pna-stat-card">
+                                <div class="pna-stat-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/consulta_regional/Periodo.svg' ); ?>" alt="" width="68" height="68">
                                 </div>
-                                <div class="sh0b color--neutro800 mb--2">Octubre - Noviembre 2018</div>
-                                <div class="b1r mt--4">Periodo</div>
+                                <div class="sh0b color--neutro800 mb--4">Octubre - Noviembre 2018</div>
+                                <div class="b1r mb--0">Periodo</div>
                             </div>
                         </div>
                         <!-- Tarjeta 4 -->
                         <div class="columna__12 columna__6--md columna__3--lg">
-                            <div class="card border rounded-4 p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center pna-stat-card transition-all">
-                                <div class="rounded-circle d-flex align-items-center justify-content-center mb-3 mx-auto flex-shrink-0" style="width: 72px; height: 72px; background-color: #FFF7ED;">
+                            <div class="pna-stat-card">
+                                <div class="pna-stat-card__icon">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/consulta_regional/asistentes.svg' ); ?>" alt="" width="68" height="68">
                                 </div>
-                                <div class="sh0b color--neutro800 mb--2">+600</div>
-                                <div class="b1r">Participantes</div>
+                                <div class="sh0b color--neutro800 mb--4">+600</div>
+                                <div class="b1r mb--0">Participantes</div>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3 y 4. Mapa (Izquierda) y Foros realizados (Derecha) -->
-                    <div class="reticulaGrid__12 mb-5 align-items-stretch">
+                    <div class="reticulaGrid__12 mb--24 align-items-stretch">
                         <!-- Columna Izquierda: Mapa SVG -->
-                        <div class="columna__12 columna__6--lg columna__7--xl d-flex">
-                            <div class="p-0 w-100 d-flex flex-column">
-                                <div class="border-bottom pb-3 mb-4 text-center flex-shrink-0">
-                                    <h4 class="sh1b mb--0" style="color: #D97706;">Cobertura Nacional</h4>
+                        <div class="columna__12 columna__6--lg columna__7--xl muestra--flex">
+                            <div class="ancho--100 muestra--flex flex-direction-column">
+                                <div class="pna-foros-col-header">
+                                    <h4 class="sh1b mb--0 pna-stage-color--3">Cobertura Nacional</h4>
                                 </div>
-                                <div class="svg-map-wrapper position-relative text-center d-flex justify-content-center align-items-center mx-auto flex-grow-1 w-100" style="min-height: 380px;">
-                            <svg class="pna-mexico-map mx-auto d-block" viewBox="0 0 793 498" style="height: 380px; max-height: 380px; width: auto; max-width: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));">
+                                <div class="svg-map-wrapper texto--centro">
+                            <svg class="pna-mexico-map" viewBox="0 0 793 498">
                                         <!-- Fondo República Mexicana (32 Estados en Escala de grises pura) -->
                                         <g class="mexico-base" fill="var(--neutro400, #DDDDDD)" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round">
                                             <!-- Aguascalientes -->
@@ -896,21 +902,21 @@ get_header();
                                     </svg>
 
                                     <!-- Tooltip flotante del mapa -->
-                                    <div id="mapTooltip" class="pna-map-tooltip position-absolute bg-dark text-white p-3 rounded shadow muestra--ninguno text-start" style="width: 220px; z-index: 10;">
+                                    <div id="mapTooltip" class="pna-map-tooltip muestra--ninguno">
                                         <span class="pna-tooltip-badge sdsb mb--4" id="tooltipDate">23 Oct 2018</span>
-                                        <h5 class="b1sb color--neutro100 mb--4" id="tooltipCity">Guadalajara, Jalisco</h5>
+                                        <p class="b1sb color--neutro100 mb--0" id="tooltipCity">Guadalajara, Jalisco</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Columna Derecha: Foros realizados -->
-                        <div class="columna__12 columna__6--lg columna__5--xl d-flex">
-                            <div class="p-0 w-100 d-flex flex-column">
-                                <div class="border-bottom pb-3 mb-3 text-center flex-shrink-0">
-                                    <h4 class="sh1b mb--0" style="color: #D97706;">Foros realizados</h4>
+                        <div class="columna__12 columna__6--lg columna__5--xl muestra--flex">
+                            <div class="ancho--100 muestra--flex flex-direction-column">
+                                <div class="pna-foros-col-header">
+                                    <h4 class="sh1b mb--0 pna-stage-color--3">Foros realizados</h4>
                                 </div>
-                                <div class="d-flex flex-column gap-3">
+                                <div class="muestra--flex flex-direction-column gap--16">
                                     <!-- Foro 1 -->
                                     <div class="tx-oc-card pna-foro-card pna-foro-item" data-sede="1">
                                         <div class="pna-foro-card__row">
@@ -919,13 +925,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">23 Oct</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Guadalajara, Jalisco</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Guadalajara, Jalisco" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '16.urpp_.relatoria_guadalajara-09.07.2020.pdf', '2018/10/16.urpp_.relatoria_guadalajara-09.07.2020.pdf' ) ); ?>" aria-label="Consultar relatoría de Guadalajara, Jalisco">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Guadalajara, Jalisco" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '16.urpp_.relatoria_guadalajara-09.07.2020.pdf', '2018/10/16.urpp_.relatoria_guadalajara-09.07.2020.pdf' ) ); ?>" aria-label="Consultar relatoría de Guadalajara, Jalisco">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -937,13 +943,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">25 Oct</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Zacatecas, Zacatecas</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Zacatecas, Zacatecas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '22.urpp_.relatoria_zacatecas.pdf.pdf', '2019/08/22.urpp_.relatoria_zacatecas.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Zacatecas, Zacatecas">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Zacatecas, Zacatecas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '22.urpp_.relatoria_zacatecas.pdf.pdf', '2019/08/22.urpp_.relatoria_zacatecas.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Zacatecas, Zacatecas">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -955,13 +961,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">30 Oct</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Saltillo, Coahuila</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Saltillo, Coahuila" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '21.urpp_.relatoria_saltillo.pdf.pdf', '2019/08/21.urpp_.relatoria_saltillo.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Saltillo, Coahuila">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Saltillo, Coahuila" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '21.urpp_.relatoria_saltillo.pdf.pdf', '2019/08/21.urpp_.relatoria_saltillo.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Saltillo, Coahuila">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -973,13 +979,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">8 Nov</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Oaxaca, Oaxaca</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Oaxaca, Oaxaca" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '19.urpp_.relatoria_oaxaca.pdf.pdf', '2019/08/19.urpp_.relatoria_oaxaca.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Oaxaca, Oaxaca">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Oaxaca, Oaxaca" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '19.urpp_.relatoria_oaxaca.pdf.pdf', '2019/08/19.urpp_.relatoria_oaxaca.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Oaxaca, Oaxaca">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -991,13 +997,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">12 Nov</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Querétaro, Querétaro</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Querétaro, Querétaro" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '20.urpp_.relatoria_queretaro.pdf.pdf', '2019/08/20.urpp_.relatoria_queretaro.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Querétaro, Querétaro">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Querétaro, Querétaro" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '20.urpp_.relatoria_queretaro.pdf.pdf', '2019/08/20.urpp_.relatoria_queretaro.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Querétaro, Querétaro">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -1009,13 +1015,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">20 Nov</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Hermosillo, Sonora</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Hermosillo, Sonora" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '18.urpp_.relatoria_hermosillo.pdf.pdf', '2019/08/18.urpp_.relatoria_hermosillo.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Hermosillo, Sonora">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Hermosillo, Sonora" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '18.urpp_.relatoria_hermosillo.pdf.pdf', '2019/08/18.urpp_.relatoria_hermosillo.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Hermosillo, Sonora">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -1027,13 +1033,13 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">22 Nov</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Cancún, Quintana Roo</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Cancún, Quintana Roo" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '15.urpp_.relatoria_cancun.pdf.pdf', '2019/08/15.urpp_.relatoria_cancun.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Cancún, Quintana Roo">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Cancún, Quintana Roo" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '15.urpp_.relatoria_cancun.pdf.pdf', '2019/08/15.urpp_.relatoria_cancun.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Cancún, Quintana Roo">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
 
@@ -1045,29 +1051,28 @@ get_header();
                                                     <span class="pna-foro-card__daymonth">29 Nov</span>
                                                     <span class="pna-foro-card__year">2018</span>
                                                 </div>
-                                                <span class="pna-foro-card__sep"></span>
+                                                <span class="pna-foro-card__sep" aria-hidden="true"></span>
                                                 <span class="pna-foro-card__city">Ciudad de México, CDMX</span>
                                             </div>
-                                            <a href="#" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Ciudad de México, CDMX" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '17.urpp_.relatoria_cdmx.pdf.pdf', '2019/08/17.urpp_.relatoria_cdmx.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Ciudad de México, CDMX">
+                                            <button type="button" class="boton__fantasma" data-modal-target="#pdfViewerModal" data-pdf-title="Relatoría - Ciudad de México, CDMX" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '17.urpp_.relatoria_cdmx.pdf.pdf', '2019/08/17.urpp_.relatoria_cdmx.pdf.pdf' ) ); ?>" aria-label="Consultar relatoría de Ciudad de México, CDMX">
                                                 <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--16') ?>
                                                 Relatoría
-                                            </a>
+                                            </button>
                                         </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </div><!-- /[data-stage-card="3"] -->
 
-                </div>
-            </div>
-        </div>
+                </div><!-- /.pna-stages-container -->
+            </div><!-- /.pna-panel-card -->
+        </div><!-- /.contenedor -->
     </section>
 
-<!-- Interactividad de la página (Rueda de Ejes, Mapa Interactivo SVG y Sincronización) -->
+</div><!-- /.page-pna-diseno -->
 
 <?php get_template_part( 'template-parts/visor-pdf' ); ?>
-
-</div>
 
 <?php get_footer(); ?>

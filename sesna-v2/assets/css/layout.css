@@ -477,14 +477,14 @@ nav.menu-container a.menu-btn {
    .ruta__a excluida: el breadcrumb oficial (.ruta__a en snd-guinda.css) ya define su
    propio color (neutro800) y no debe pintarse como enlace genérico. */
 
-a:not([class*="btn"]):not([class*="boton"]):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.mexico__a):not(.ruta__a):not(.sesna-card):not(.sesna-card__title a) {
+a:where(:not([class*="btn"]):not([class*="boton"]):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.mexico__a):not(.ruta__a):not(.sesna-card):not(.sesna-card__title a)) {
     color: var(--principal);
     text-decoration: none;
 }
 
-a:not([class*="btn"]):not([class*="boton"]):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.mexico__a):not(.ruta__a):not(.sesna-card):not(.sesna-card__title a):hover {
+a:where(:not([class*="btn"]):not([class*="boton"]):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.mexico__a):not(.ruta__a):not(.sesna-card):not(.sesna-card__title a)):hover {
     color: var(--gama500);
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* Tipografía body — Noto Sans es la fuente base SND (declaración detallada más abajo) */

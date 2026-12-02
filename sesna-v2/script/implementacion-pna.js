@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
         activeEjeId = null;
         document.querySelectorAll('.pna-eje-btn, .pna-wheel-slice').forEach(function (el) {
             el.classList.remove('active', 'pna-eje-inactive');
+            el.setAttribute('aria-pressed', 'false');
         });
         ejeContents.forEach(function (content) {
             content.classList.add('muestra--ninguno');
@@ -45,6 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var isActive = el.getAttribute('data-eje') === ejeId;
             el.classList.remove('active');
             el.classList.toggle('pna-eje-inactive', !isActive);
+            el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
         ejeContents.forEach(function (content) {
             content.classList.add('muestra--ninguno');
@@ -53,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-eje="' + ejeId + '"]').forEach(function (el) {
             el.classList.add('active');
             el.classList.remove('pna-eje-inactive');
+            el.setAttribute('aria-pressed', 'true');
         });
 
         var targetContent = document.getElementById('content-eje-' + ejeId);
@@ -102,12 +105,9 @@ document.addEventListener('DOMContentLoaded', function () {
         ficheroCards.forEach(function (card) {
             var matchAnio = anio === 'Todos' || card.getAttribute('data-anio') === anio;
             var matchEje = eje === 'Todos' || card.getAttribute('data-eje') === eje;
-            if (matchAnio && matchEje) {
-                card.style.display = '';
-                matched++;
-            } else {
-                card.style.display = 'none';
-            }
+            var matchedCard = matchAnio && matchEje;
+            card.classList.toggle('muestra--ninguno', !matchedCard);
+            if (matchedCard) matched++;
         });
 
         if (ficheroCountStatus) {

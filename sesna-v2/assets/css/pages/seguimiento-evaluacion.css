@@ -169,38 +169,11 @@
 /* Botón "Ver documento" homologado con la sección de Riesgos (.boton__secundario) */
 
 .page-pna-seguimiento .sise-doc-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
-    width: 100% !important;
+    width: 100%;
     min-height: 48px;
-    padding: 10px 20px !important;
-    background-color: var(--neutro100, #FFFFFF) !important;
-    border: 1px solid var(--principal, #611232) !important;
-    border-radius: 8px !important;
-    color: var(--principal, #611232) !important;
-    text-decoration: none !important;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    line-height: 1.2 !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
-    box-sizing: border-box !important;
-    cursor: pointer;
+    justify-content: center;
     margin-top: auto;
-}
-
-.page-pna-seguimiento .sise-doc-btn:hover {
-    background-color: var(--pguinda100, #F3E4E9) !important;
-    border-color: var(--principal, #611232) !important;
-    color: var(--principal, #611232) !important;
-    box-shadow: var(--dropLV1) !important;
-}
-
-.page-pna-seguimiento .sise-doc-btn .snd__icono {
-    color: var(--principal, #611232) !important;
-    font-size: 16px;
-    margin: 0;
+    box-sizing: border-box;
 }
 
 @media (max-width: 991px) {
@@ -305,6 +278,14 @@
     box-shadow: 0 4px 12px rgba(105, 28, 50, 0.05);
 }
 
+@media (max-width: 575.98px) {
+    .teoria-transversal-pill {
+        border-radius: 16px;
+        padding: 12px 16px;
+        gap: 12px;
+    }
+}
+
 .teoria-transversal-icon {
     width: 38px;
     height: 32px;
@@ -381,9 +362,9 @@
     flex-grow: 1;
     cursor: pointer;
     position: relative;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease;
     box-shadow: var(--dropLV1);
-    outline: none !important;
+    outline: none;
 }
 
 .teoria-card:hover {
@@ -393,16 +374,20 @@
 }
 
 .teoria-card:focus-visible {
-    outline: 2px solid var(--pguinda600, #9B2247) !important;
-    outline-offset: 2px !important;
+    outline: 2px solid var(--pguinda600, #9B2247);
+    outline-offset: 2px;
 }
 
 .teoria-card.is-active {
     border-color: var(--pguinda600, #9B2247);
-    border-width: 2px;
     background: var(--neutro100, #FFFFFF);
-    box-shadow: var(--dropLV2);
+    box-shadow: 0 0 0 1px var(--pguinda600, #9B2247), var(--dropLV2);
     transform: translateY(-2px);
+}
+
+.teoria-card.is-active:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px var(--pguinda600, #9B2247), var(--dropLV2);
 }
 
 /* Cabecera de la tarjeta: Badge 01-04 */
@@ -578,13 +563,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
     cursor: default;
-}
-
-.teoria-pdn-circle:hover {
-    transform: scale(1.08);
-    box-shadow: 0 6px 16px rgba(105, 28, 50, 0.14);
 }
 
 .teoria-pdn-img {
@@ -656,11 +635,6 @@
     padding: 16px 20px;
     margin-bottom: 14px;
     box-shadow: var(--dropLV1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.teoria-item-card:hover {
-    box-shadow: var(--dropLV2);
 }
 
 .teoria-item-title {
@@ -723,7 +697,7 @@
     border: var(--sesna-card-border);
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
-    padding: 24px 20px 20px 20px;
+    padding: var(--sesna-card-padding);
     display: flex;
     flex-direction: column;
     position: relative;
@@ -759,7 +733,6 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.25s ease;
 }
 
 .sise-indicador-icon-img {
@@ -769,10 +742,6 @@
     object-fit: contain;
     display: block;
     pointer-events: none;
-}
-
-.sise-indicador-card:hover .sise-indicador-icon-circle {
-    transform: scale(1.05);
 }
 
 /* Línea de acento institucional y título centrados (homologados con diseno-pna) */
@@ -817,7 +786,7 @@
 
 .sise-indicador-statbox .sh0b,
 .sise-indicador-statbox .sise-statbox-num {
-    font-family: var(--font-noto-sans, 'Montserrat', sans-serif);
+    font-family: var(--font-noto-sans, 'Noto Sans', sans-serif);
     font-size: 1.5rem;
     font-weight: 700;
     line-height: 1;
@@ -828,7 +797,7 @@
 }
 
 .sise-indicador-statbox .b1r {
-    font-family: var(--font-noto-sans, 'Montserrat', sans-serif);
+    font-family: var(--font-noto-sans, 'Noto Sans', sans-serif);
     font-size: 0.9375rem;
     line-height: 1.35;
     margin: 0;
@@ -876,6 +845,11 @@
 }
 
 .page-pna-seguimiento .sise-eval-docs-header__icon {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 50%;
+    background-color: var(--pguinda100, #F3E4E9);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -895,7 +869,7 @@
     border: var(--sesna-card-border);
     border-radius: var(--sesna-card-radius);
     box-shadow: var(--sesna-card-shadow);
-    padding: 20px;
+    padding: var(--sesna-card-padding);
     display: flex;
     align-items: stretch;
     gap: 16px;

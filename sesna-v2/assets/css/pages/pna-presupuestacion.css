@@ -1,0 +1,295 @@
+/*
+ * Página: pna-presupuestacion
+ * Presupuestación — Anexo Transversal 30 (page-presupuestacion.php).
+ *
+ * Homologada al Sistema Nacional de Diseño (SND v1.0.0) preservando
+ * íntegramente la paleta cromática institucional del eje (#72588F y ejes PNA).
+ */
+
+/* ── Paneles y tarjetas contenedoras (estáticas, sin hover flotante) ── */
+
+.page-pna-presupuestacion .pna-pres-panel {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+}
+
+@media (min-width: 768px) {
+    .page-pna-presupuestacion .pna-pres-panel {
+        padding: 32px;
+    }
+}
+
+.page-pna-presupuestacion .pna-pres-subcard {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.page-pna-presupuestacion .pna-pres-col-card {
+    container-type: inline-size;
+    container-name: pna-pres-card;
+}
+
+/* ── Bloque 2: Columnas de Documentos ATA (homologado a card.css) ── */
+
+.page-pna-presupuestacion .pna-pres-col-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sesna-card-gap);
+    margin-bottom: var(--sesna-card-header-gap);
+}
+
+.page-pna-presupuestacion .pna-pres-col-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sesna-card-icon-size);
+    height: var(--sesna-card-icon-size);
+    min-width: var(--sesna-card-icon-size);
+    border-radius: 50%;
+    background-color: var(--sesna-card-icon-bg, var(--pguinda600));
+    color: var(--sesna-card-icon-color, var(--neutro100));
+}
+
+.page-pna-presupuestacion .pna-pres-col-icon .snd__icono {
+    width: var(--sesna-card-icon-glyph);
+    height: var(--sesna-card-icon-glyph);
+    font-size: var(--sesna-card-icon-glyph);
+    line-height: 1;
+    color: inherit;
+}
+
+.page-pna-presupuestacion .pna-pres-col-title {
+    min-width: 0;
+    margin-bottom: 0;
+    color: var(--sesna-card-title-color);
+    overflow-wrap: anywhere;
+}
+
+/* Responsivo por contenedor (mismo criterio que assets/css/card.css) */
+@container pna-pres-card (max-width: 270px) {
+    .page-pna-presupuestacion .pna-pres-col-icon {
+        width: min(var(--sesna-card-icon-size), 56px);
+        height: min(var(--sesna-card-icon-size), 56px);
+        min-width: min(var(--sesna-card-icon-size), 56px);
+    }
+
+    .page-pna-presupuestacion .pna-pres-col-icon .snd__icono {
+        width: min(var(--sesna-card-icon-glyph), 32px);
+        height: min(var(--sesna-card-icon-glyph), 32px);
+        font-size: min(var(--sesna-card-icon-glyph), 32px);
+    }
+}
+
+@container pna-pres-card (max-width: 205px) {
+    .page-pna-presupuestacion .pna-pres-col-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+}
+
+.page-pna-presupuestacion .pna-pres-doc-list {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-bottom: var(--sesna-card-action-gap);
+}
+
+.page-pna-presupuestacion .pna-pres-doc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.page-pna-presupuestacion .pna-pres-doc-link:hover,
+.page-pna-presupuestacion .pna-pres-doc-link:focus-visible {
+    background-color: var(--pguinda100, #F9F0F3);
+    text-decoration: none;
+}
+
+.page-pna-presupuestacion .pna-pres-doc-link:focus-visible {
+    outline: 2px solid var(--pguinda900);
+    outline-offset: 2px;
+}
+
+.page-pna-presupuestacion .pna-pres-doc-disabled {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: 8px;
+}
+
+.page-pna-presupuestacion .pna-pres-col-footer {
+    margin-top: auto;
+    padding-top: var(--sesna-card-action-gap);
+    border-top: 1px solid var(--neutro400);
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.page-pna-presupuestacion .btn-descargar-todo {
+    padding: 6px 12px;
+    min-height: auto;
+    font-size: 13px;
+}
+
+/* ── Bloque 3: Gráficas Chart.js e Instituciones ────────────── */
+
+.page-pna-presupuestacion .pna-chart-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.page-pna-presupuestacion .pna-inst-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    padding: 8px 16px;
+    min-height: 44px;
+}
+
+.page-pna-presupuestacion .pna-inst-box {
+    margin-top: 8px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--neutro200);
+    border: 1px solid var(--neutro400);
+}
+
+.page-pna-presupuestacion .inst-anio-btn {
+    font-size: 13px;
+    border-radius: 6px;
+    min-width: 64px;
+    padding: 6px 12px;
+    background-color: var(--neutro100);
+    color: #72588F;
+    border: 1px solid var(--neutro400);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.page-pna-presupuestacion .inst-anio-btn:hover {
+    background-color: #F2EFF5;
+    border-color: #D6CCDF;
+}
+
+.page-pna-presupuestacion .inst-anio-btn.active {
+    background-color: #72588F;
+    color: var(--neutro100);
+    border-color: #72588F;
+}
+
+.page-pna-presupuestacion .inst-anio-btn:focus-visible {
+    outline: 2px solid #72588F;
+    outline-offset: 2px;
+}
+
+.page-pna-presupuestacion .pna-cap-tooltip {
+    margin-top: 8px;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--gama100);
+    border: 1px solid var(--neutro400);
+}
+
+/* Chips de activar/desactivar por eje en Gráfica 4 */
+
+.page-pna-presupuestacion .eje-toggle-btn {
+    --eje-color: #72588F;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    border-radius: 20px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--eje-color);
+    background-color: var(--neutro100);
+    color: var(--eje-color);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page-pna-presupuestacion .eje-toggle-btn.active {
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+}
+
+.page-pna-presupuestacion .eje-toggle-btn:focus-visible {
+    outline: 2px solid var(--eje-color);
+    outline-offset: 2px;
+}
+
+.page-pna-presupuestacion .eje-toggle-btn__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* ── Bloque 4: Consulta por entidad federativa ──────────────── */
+
+.page-pna-presupuestacion .pna-entidad-icon {
+    width: var(--sesna-card-icon-size);
+    height: var(--sesna-card-icon-size);
+    min-width: var(--sesna-card-icon-size);
+    border-radius: 50%;
+    background-color: var(--gama100);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.page-pna-presupuestacion .pna-entidad-icon .snd__icono {
+    width: var(--sesna-card-icon-glyph);
+    height: var(--sesna-card-icon-glyph);
+    font-size: var(--sesna-card-icon-glyph);
+    line-height: 1;
+}
+
+.page-pna-presupuestacion .pna-entidad-cta-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .page-pna-presupuestacion .pna-entidad-cta-wrap {
+        justify-content: flex-end;
+    }
+}
+
+.page-pna-presupuestacion .pna-entidad-cta {
+    max-width: 280px;
+    width: 100%;
+    min-height: 64px;
+    text-align: center;
+}

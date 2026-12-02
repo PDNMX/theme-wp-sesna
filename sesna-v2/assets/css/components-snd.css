@@ -2226,16 +2226,6 @@ select.tx-comite-filter-control:disabled {
     outline-offset: 2px;
 }
 
-.page-pna .pna-anexo-link:hover {
-    background-color: var(--gama100);
-    padding-left: 16px;
-}
-
-.page-pna-diseno .pna-consulta-doc-link:hover {
-    background-color: rgba(0, 136, 122, 0.08);
-    padding-left: 16px;
-}
-
 @media (max-width: 480px) {
     .page-pna-diseno .pna-foro-card__yearcity {
         white-space: normal;
@@ -2794,17 +2784,6 @@ select.tx-comite-filter-control:disabled {
     overflow: hidden;
 }
 
-/* ── page-presupuestacion ─────────────────────── */
-
-.page-pna-presupuestacion .pna-doc-item:hover {
-    background-color: #F9F0F3;
-    color: #611232 !important;
-}
-
-.page-pna-presupuestacion .pna-doc-item:focus {
-    outline: none;
-}
-
 /* ── page-planeacion-institucional ────────────── */
 
 .page-pna-planeacion {
@@ -2829,17 +2808,6 @@ select.tx-comite-filter-control:disabled {
 }
 
 .page-pna-archivo .pna-doc-item:focus {
-    outline: none;
-}
-
-/* ── page-programa-implemetancion-pna ──────────── */
-
-.page-pna-implementacion .pna-doc-item:hover {
-    background-color: #F9F0F3;
-    color: #611232 !important;
-}
-
-.page-pna-implementacion .pna-doc-item:focus {
     outline: none;
 }
 

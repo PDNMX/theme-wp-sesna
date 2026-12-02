@@ -22,18 +22,18 @@ get_header();
     <!-- ============================================================
          BLOQUE 1: Hero
          ============================================================ -->
-    <section class="pt-4 pb-5">
+    <section class="sesna-page-hero" aria-label="Encabezado de Seguimiento y evaluación">
         <div class="contenedor">
             <!-- Fila: Título/descripción (izquierda) e ícono (derecha) -->
-            <div class="reticulaGrid__12 align-items-center mb--24">
-                <div class="columna__12 columna__7--lg">
+            <div class="reticulaGrid__12 align-items-center">
+                <div class="columna__12 columna__8--md columna__7--lg">
                     <h1 class="h1b patria color--pguinda600 mb--24">Seguimiento y evaluación</h1>
                     <p class="sh1r mb--0 texto--justify">
                         El seguimiento y evaluación de la política anticorrupción es el proceso sistemático mediante el cual se monitorea y analiza la implementación de las acciones, estrategias y objetivos establecidos para prevenir, detectar y sancionar actos de corrupción. Su propósito es medir resultados, identificar avances, áreas de oportunidad y efectos de las intervenciones, generando información útil para la toma de decisiones y la mejora continua de la política pública.
                     </p>
                 </div>
-                <div class="columna__12 columna__5--lg muestra--ninguno muestra--flex--lg align-items-center justify-content-end">
-                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('seguimiento y evaluacion.svg') ); ?>" alt="Seguimiento y evaluación" class="sesna-hero__img" loading="eager">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('seguimiento y evaluacion.svg') ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
             </div>
         </div>
@@ -42,7 +42,7 @@ get_header();
     <!-- ============================================================
          BLOQUE 2: ¿Qué es el SiSE? y Criterios Fundamentales
          ============================================================ -->
-    <section class="pb-5" id="seguimiento">
+    <section class="pt--24 pb--48" id="seguimiento">
         <div class="contenedor">
             
             <!-- Encabezado de Sección: Título y Definición fuera de la Card -->
@@ -73,12 +73,12 @@ get_header();
                             <!-- Criterio 1: Nacional (Abierto por defecto) -->
                             <div class="fin-acc-card sise-accordion-item is-open">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="true" aria-controls="criterio-content-1" id="criterio-btn-1">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/nacional.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Nacional</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron is-open') ?>
                                 </button>
                                 <div id="criterio-content-1" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-1">
@@ -91,12 +91,12 @@ get_header();
                             <!-- Criterio 2: Independiente -->
                             <div class="fin-acc-card sise-accordion-item">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="false" aria-controls="criterio-content-2" id="criterio-btn-2">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/independiente.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Independiente</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron') ?>
                                 </button>
                                 <div id="criterio-content-2" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-2">
@@ -109,12 +109,12 @@ get_header();
                             <!-- Criterio 3: Escalable -->
                             <div class="fin-acc-card sise-accordion-item">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="false" aria-controls="criterio-content-3" id="criterio-btn-3">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/escalable.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Escalable</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron') ?>
                                 </button>
                                 <div id="criterio-content-3" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-3">
@@ -127,12 +127,12 @@ get_header();
                             <!-- Criterio 4: Transversal -->
                             <div class="fin-acc-card sise-accordion-item">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="false" aria-controls="criterio-content-4" id="criterio-btn-4">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/transversal.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Transversal</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron') ?>
                                 </button>
                                 <div id="criterio-content-4" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-4">
@@ -145,12 +145,12 @@ get_header();
                             <!-- Criterio 5: Inclusivo -->
                             <div class="fin-acc-card sise-accordion-item">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="false" aria-controls="criterio-content-5" id="criterio-btn-5">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/inclusivo.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Inclusivo</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron') ?>
                                 </button>
                                 <div id="criterio-content-5" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-5">
@@ -163,12 +163,12 @@ get_header();
                             <!-- Criterio 6: Alineado con la teoría del cambio -->
                             <div class="fin-acc-card sise-accordion-item">
                                 <button type="button" class="fin-acc-header sise-accordion-header" aria-expanded="false" aria-controls="criterio-content-6" id="criterio-btn-6">
-                                    <div class="d-flex align-items-center gap--12">
+                                    <span class="muestra--flex align-items-center gap--12">
                                         <span class="sise-accordion-badge">
                                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/seguimiento_evaluacion_pna/teoria_cambio.png' ); ?>" alt="" aria-hidden="true">
                                         </span>
                                         <span class="b1sb mb--0 sise-accordion-title">Alineado con la teoría del cambio</span>
-                                    </div>
+                                    </span>
                                     <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron sise-accordion-chevron') ?>
                                 </button>
                                 <div id="criterio-content-6" class="fin-acc-collapse sise-accordion-body" role="region" aria-labelledby="criterio-btn-6">
@@ -190,16 +190,14 @@ get_header();
                                      class="sise-doc-cover__img" 
                                      loading="lazy">
                             </div>
-                            <a href="<?php echo esc_url( home_url( '/wp-content/uploads/2024/01/Sistema-de-Seguimiento-y-Evaluacion-SiSE-SNA_CC-SNA.pdf' ) ); ?>" 
-                               class="boton__secundario sise-doc-btn" 
-                               target="_blank" 
-                               rel="noopener"
-                               data-modal-target="#pdfViewerModal" 
-                               data-pdf-title="Sistema de Seguimiento y Evaluación (SiSE)" 
-                               data-pdf-url="<?php echo esc_url( home_url( '/wp-content/uploads/2024/01/Sistema-de-Seguimiento-y-Evaluacion-SiSE-SNA_CC-SNA.pdf' ) ); ?>"
-                               title="Ver documento (Abre visor)">
+                            <button type="button"
+                                    class="boton__secundario sise-doc-btn"
+                                    data-modal-target="#pdfViewerModal"
+                                    data-pdf-title="Sistema de Seguimiento y Evaluación (SiSE)"
+                                    data-pdf-url="<?php echo esc_url( home_url( '/wp-content/uploads/2024/01/Sistema-de-Seguimiento-y-Evaluacion-SiSE-SNA_CC-SNA.pdf' ) ); ?>"
+                                    aria-label="Ver documento: Sistema de Seguimiento y Evaluación (SiSE)">
                                 <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                            </a>
+                            </button>
                         </div>
                     </div>
 
@@ -211,7 +209,7 @@ get_header();
     <!-- ============================================================
          BLOQUE 3: Teoría de Cambio (SND v1.1.0)
          ============================================================ -->
-    <section class="pb-5" id="teoria-cambio">
+    <section class="pb--48" id="teoria-cambio">
         <div class="contenedor">
             
             <!-- Encabezado de Sección: Título y Texto Introductorio fuera de la Card -->
@@ -289,7 +287,7 @@ get_header();
 
                     <!-- Conector 02 -> 03 con Círculo PDN Oficial (Desktop) -->
                     <div class="teoria-flow-connector teoria-flow-connector--pdn" aria-hidden="true">
-                        <div class="teoria-pdn-circle" title="Plataforma Digital Nacional (PDN)">
+                        <div class="teoria-pdn-circle">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/pna/pdn-logo.svg' ); ?>" alt="PDN" class="teoria-pdn-img">
                         </div>
                         <div class="teoria-connector-arrow">
@@ -472,7 +470,7 @@ get_header();
     <!-- ============================================================
          BLOQUE 4: Indicadores asociados al SiSE (SND v1.1.0)
          ============================================================ -->
-    <section class="pb-5" id="indicadores-sise">
+    <section class="pb--48" id="indicadores-sise">
         <div class="contenedor">
             
             <!-- Encabezado de Sección: Título y Texto Introductorio fuera de la Card -->
@@ -595,7 +593,7 @@ get_header();
     <!-- ============================================================
          BLOQUE 5: Evaluación de la Política Nacional Anticorrupción (SND v1.1.0)
          ============================================================ -->
-    <section class="pb-5" id="evaluacion-pna">
+    <section class="pb--48" id="evaluacion-pna">
         <div class="contenedor">
 
             <!-- Encabezado de Sección: Título, Descripción y Callout 2025 (Izquierda) + Espacio para Imagen (Derecha) -->
@@ -652,20 +650,20 @@ get_header();
                         <div class="sise-eval-doc-card">
                             <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
                                 <div class="cp-doc-thumb__logo">
-                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>
                                 <p class="cp-doc-thumb__nombre">SERVICIO DE EVALUACIÓN DE LA POLÍTICA NACIONAL ANTICORRUPCIÓN</p>
                             </div>
                             <div class="sise-eval-doc-card__body">
                                 <h4 class="sh1b sise-eval-doc-card__title">Informe de la Evaluación de la PNA</h4>
-                                <a href="#"
-                                   class="boton__secundario sise-eval-doc-btn"
-                                   data-modal-target="#pdfViewerModal"
-                                   data-pdf-title="Informe de la Evaluación de la PNA"
-                                   data-pdf-url="#"
-                                   title="Ver documento (Abre visor)">
+                                <button type="button"
+                                        class="boton__secundario sise-eval-doc-btn"
+                                        data-modal-target="#pdfViewerModal"
+                                        data-pdf-title="Informe de la Evaluación de la PNA"
+                                        data-pdf-url="#"
+                                        aria-label="Ver documento: Informe de la Evaluación de la PNA">
                                     <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -675,20 +673,20 @@ get_header();
                         <div class="sise-eval-doc-card">
                             <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
                                 <div class="cp-doc-thumb__logo">
-                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>
                                 <p class="cp-doc-thumb__nombre">EVALUACIÓN DE LA POLÍTICA NACIONAL ANTICORRUPCIÓN — RESUMEN EJECUTIVO</p>
                             </div>
                             <div class="sise-eval-doc-card__body">
                                 <h4 class="sh1b sise-eval-doc-card__title">Resumen Ejecutivo</h4>
-                                <a href="#"
-                                   class="boton__secundario sise-eval-doc-btn"
-                                   data-modal-target="#pdfViewerModal"
-                                   data-pdf-title="Evaluación de la PNA — Resumen Ejecutivo"
-                                   data-pdf-url="#"
-                                   title="Ver documento (Abre visor)">
+                                <button type="button"
+                                        class="boton__secundario sise-eval-doc-btn"
+                                        data-modal-target="#pdfViewerModal"
+                                        data-pdf-title="Evaluación de la PNA — Resumen Ejecutivo"
+                                        data-pdf-url="#"
+                                        aria-label="Ver documento: Evaluación de la PNA — Resumen Ejecutivo">
                                     <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -698,20 +696,20 @@ get_header();
                         <div class="sise-eval-doc-card">
                             <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
                                 <div class="cp-doc-thumb__logo">
-                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" style="max-width: 38px; max-height: 22px; object-fit: contain; filter: brightness(0) invert(1);">
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>
                                 <p class="cp-doc-thumb__nombre">EVALUACIÓN DE LA POLÍTICA NACIONAL ANTICORRUPCIÓN — HALLAZGOS Y RECOMENDACIONES</p>
                             </div>
                             <div class="sise-eval-doc-card__body">
                                 <h4 class="sh1b sise-eval-doc-card__title">Presentación de resultados</h4>
-                                <a href="#"
-                                   class="boton__secundario sise-eval-doc-btn"
-                                   data-modal-target="#pdfViewerModal"
-                                   data-pdf-title="Evaluación de la PNA — Presentación de resultados"
-                                   data-pdf-url="#"
-                                   title="Ver documento (Abre visor)">
+                                <button type="button"
+                                        class="boton__secundario sise-eval-doc-btn"
+                                        data-modal-target="#pdfViewerModal"
+                                        data-pdf-title="Evaluación de la PNA — Presentación de resultados"
+                                        data-pdf-url="#"
+                                        aria-label="Ver documento: Evaluación de la PNA — Presentación de resultados">
                                     <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Ver documento
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -726,7 +724,7 @@ get_header();
     <!-- ============================================================
          BLOQUE 6: Otras herramientas de consulta (SND v1.1.0)
          ============================================================ -->
-    <section class="pb-5" id="otras-herramientas">
+    <section class="pb--48" id="otras-herramientas">
         <div class="contenedor">
 
             <!-- Encabezado de Sección: Título y Descripción fuera de la Card -->
@@ -743,7 +741,7 @@ get_header();
             <div class="reticulaGrid__12">
 
                 <!-- ── Tarjeta 01: Catálogo de Información (CICM) ── -->
-                <div class="columna__12 columna__6--md mb--24 mb--0--md">
+                <div class="columna__12 columna__6--md">
                     <?php get_template_part( 'template-parts/ui/card', null, array(
                         'href'       => 'https://cicm.sesna.gob.mx/',
                         'target'     => '_blank',
@@ -771,150 +769,6 @@ get_header();
         </div>
     </section>
 </div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // ── Acordeón de Criterios SiSE ──
-    const accordion = document.getElementById('siseCriteriaAccordion');
-    if (accordion) {
-        const items = accordion.querySelectorAll('.sise-accordion-item');
-        items.forEach(item => {
-            const header = item.querySelector('.sise-accordion-header');
-            if (!header) return;
-
-            header.addEventListener('click', function() {
-                const isOpen = item.classList.contains('is-open');
-
-                items.forEach(otherItem => {
-                    otherItem.classList.remove('is-open');
-                    const btn = otherItem.querySelector('.sise-accordion-header');
-                    const chevron = otherItem.querySelector('.fin-acc-chevron');
-                    if (btn) btn.setAttribute('aria-expanded', 'false');
-                    if (chevron) chevron.classList.remove('is-open');
-                });
-
-                if (!isOpen) {
-                    item.classList.add('is-open');
-                    header.setAttribute('aria-expanded', 'true');
-                    const chevron = header.querySelector('.fin-acc-chevron');
-                    if (chevron) chevron.classList.add('is-open');
-                }
-            });
-        });
-    }
-
-    // ── Interacción Teoría de Cambio (Tabs / Cards Selectoras) ──
-    const teoriaCards = document.querySelectorAll('.teoria-card');
-    const teoriaPanes = document.querySelectorAll('.teoria-detail-pane');
-    const teoriaContainer = document.getElementById('teoriaDetailContainer');
-
-    function selectTeoriaLevel(level) {
-        teoriaCards.forEach(card => {
-            const cardLevel = card.getAttribute('data-level');
-            const isActive = (cardLevel === String(level));
-            card.classList.toggle('is-active', isActive);
-            card.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            card.setAttribute('tabindex', isActive ? '0' : '-1');
-        });
-
-        teoriaPanes.forEach(pane => {
-            const paneId = pane.getAttribute('id');
-            const isTarget = (paneId === `teoria-pane-${level}`);
-            pane.classList.toggle('is-active', isTarget);
-        });
-
-        // En pantallas pequeñas, enfocar suavemente el contenedor de detalles
-        if (window.innerWidth < 992 && teoriaContainer) {
-            teoriaContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-    }
-
-    teoriaCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const level = this.getAttribute('data-level');
-            selectTeoriaLevel(level);
-        });
-
-        card.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                const level = this.getAttribute('data-level');
-                selectTeoriaLevel(level);
-            }
-        });
-    });
-
-    // ── Homologación de altura absoluta de las cards, títulos, statboxes y botones ──
-    function equalizeSiseElements() {
-        const statboxes = document.querySelectorAll('.sise-indicador-statbox');
-        if (statboxes.length > 0) {
-            statboxes.forEach(el => el.style.minHeight = '');
-            let maxH = 0;
-            statboxes.forEach(el => {
-                const h = el.offsetHeight;
-                if (h > maxH) maxH = h;
-            });
-            if (maxH > 0) {
-                statboxes.forEach(el => {
-                    el.style.minHeight = maxH + 'px';
-                });
-            }
-        }
-
-        const titles = document.querySelectorAll('.sise-indicador-title');
-        if (titles.length > 0) {
-            titles.forEach(el => el.style.minHeight = '');
-            let maxT = 0;
-            titles.forEach(el => {
-                const h = el.offsetHeight;
-                if (h > maxT) maxT = h;
-            });
-            if (maxT > 0) {
-                titles.forEach(el => {
-                    el.style.minHeight = maxT + 'px';
-                });
-            }
-        }
-
-        const btns = document.querySelectorAll('.sise-indicador-card .boton__primario');
-        if (btns.length > 0) {
-            btns.forEach(el => el.style.minHeight = '');
-            let maxB = 0;
-            btns.forEach(el => {
-                const h = el.offsetHeight;
-                if (h > maxB) maxB = h;
-            });
-            if (maxB > 0) {
-                btns.forEach(el => {
-                    el.style.minHeight = maxB + 'px';
-                });
-            }
-        }
-
-        const hTitles = document.querySelectorAll('#otras-herramientas .sesna-card__title');
-        if (hTitles.length > 0) {
-            hTitles.forEach(el => el.style.minHeight = '');
-            let maxHT = 0;
-            hTitles.forEach(el => {
-                const h = el.offsetHeight;
-                if (h > maxHT) maxHT = h;
-            });
-            if (maxHT > 0) {
-                hTitles.forEach(el => {
-                    el.style.minHeight = maxHT + 'px';
-                });
-            }
-        }
-    }
-
-    equalizeSiseElements();
-    window.addEventListener('load', equalizeSiseElements);
-    window.addEventListener('resize', equalizeSiseElements);
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(equalizeSiseElements);
-    }
-});
-</script>
 
 <?php get_template_part( 'template-parts/visor-pdf' ); ?>
 

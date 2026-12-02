@@ -105,15 +105,15 @@ if (empty($fichero_anios)) {
     </section>
 
     <!-- ── BLOQUE 2: PI-PNA ────────────────────────────────────── -->
-    <section class="pb--48">
+    <section class="pt--24 pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--16">Programa de Implementación de la Política Nacional Anticorrupción</h2>
 
-            <div class="pna-doc-card pna-chart-card" style="--delay:0s;">
-                <div class="fila align-items-stretch" style="display:flex; flex-wrap:wrap; gap:1.5rem;">
+            <div class="pna-impl-panel pna-chart-card">
+                <div class="reticulaGrid__12 align-items-stretch">
 
                     <!-- Izquierda: texto + botón -->
-                    <div class="columna__6 d-flex flex-column justify-content-between" style="flex:1 1 42%; min-width:280px; border-right:2px solid var(--neutro400); padding-right:2rem;">
+                    <div class="columna__12 columna__6--lg pna-impl-intro__text">
                         <div>
                             <p class="b1r mb--16 texto--justify">
                                 El Programa de Implementación de la Política Nacional Anticorrupción (PI-PNA) es el instrumento técnico mediante el cual se operacionalizan las prioridades establecidas en la PNA, a través de estrategias líneas de acción.
@@ -126,16 +126,19 @@ if (empty($fichero_anios)) {
                             </p>
                         </div>
 
-                        <a href="#" class="boton__primario mt--24"
-                           data-modal-target="#pdfViewerModal"
-                           data-pdf-url="<?php echo esc_url(sesna_get_media_attachment_url('PI-PNA_actualizacion-indicadores_2024-1.pdf','2024/03/PI-PNA_actualizacion-indicadores_2024-1.pdf')); ?>"
-                           data-pdf-title="PI-PNA – Actualización 2024">
-                            <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16') ?> Consultar PI-PNA (Actualización 2024)
-                        </a>
+                        <div class="mt--24">
+                            <button type="button" class="boton__primario boton--100sm boton--wrap"
+                                    data-modal-target="#pdfViewerModal"
+                                    data-pdf-url="<?php echo esc_url(sesna_get_media_attachment_url('PI-PNA_actualizacion-indicadores_2024-1.pdf','2024/03/PI-PNA_actualizacion-indicadores_2024-1.pdf')); ?>"
+                                    data-pdf-title="PI-PNA – Actualización 2024"
+                                    aria-label="Consultar PI-PNA Actualización 2024 en formato PDF">
+                                <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 flex-shrink-0') ?> Consultar PI-PNA (Actualización 2024)
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Derecha: fecha + portada (ocupa todo el alto) -->
-                    <div class="columna__6 d-flex flex-column" style="flex:0 0 55%; min-width:260px; padding-left:1.5rem;">
+                    <!-- Derecha: fecha + portada -->
+                    <div class="columna__12 columna__6--lg pna-impl-intro__media">
                         <div class="pna-hero__badge mb--16">
                             <span class="pna-hero__badge-icon" aria-hidden="true">
                                 <?= sesna_render_snd_svg_icon('snd-calendar', 'icono--20') ?>
@@ -145,7 +148,7 @@ if (empty($fichero_anios)) {
                                 <p class="b1r color--neutro600 mb--0">por el Comité Coordinador del Sistema Nacional Anticorrupción.</p>
                             </div>
                         </div>
-                        <div class="pna-doc-cover d-flex mx-auto" style="max-width:260px;">
+                        <div class="pna-doc-cover pna-impl-intro__cover">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/portada_pi.svg' ); ?>" alt="Portada Programa de Implementación de la PNA">
                         </div>
                     </div>
@@ -162,12 +165,12 @@ if (empty($fichero_anios)) {
             <h2 class="h2b patria color--pguinda600 mb--16">Estructura del Programa de Implementación</h2>
 
             <!-- Card única: Fases + Donut -->
-            <div class="pna-doc-card pna-chart-card" style="--delay:.05s;">
+            <div class="pna-impl-panel pna-chart-card">
 
                 <!-- 5 Fases – Chevron + portada -->
-                <p class="b1sb mb--12">
-                    Proceso de integración del <strong>Programa de Implementación</strong>
-                </p>
+                <h3 class="sh1b color--neutro800 mb--16">
+                    Proceso de integración del Programa de Implementación
+                </h3>
                 <?php
                 $fases = [
                     'Planeación',
@@ -176,46 +179,25 @@ if (empty($fichero_anios)) {
                     'Segunda ronda de mesas de trabajo',
                     'Integración y aprobación del PI-PNA por parte del CC-SNA',
                 ];
-                $total      = count($fases);
-                $depth      = 18;
-                $color_fase = '#3A90C5';
-                $r          = 6;
                 ?>
-                <div style="display:flex; align-items:center; gap:16px;">
+                <div class="pna-fases-layout">
 
                     <!-- Flechas -->
-                    <div style="flex:1; display:flex; align-items:stretch; gap:0; border-radius:6px; overflow:hidden;">
-                        <?php foreach ($fases as $i => $titulo) :
-                            $first = ($i === 0);
-                            if ($first) {
-                                $clip = "polygon(0 0, calc(100% - {$depth}px) 0, 100% 50%, calc(100% - {$depth}px) 100%, 0 100%)";
-                                $pl = '12px';
-                            } else {
-                                $clip = "polygon(0 0, calc(100% - {$depth}px) 0, 100% 50%, calc(100% - {$depth}px) 100%, 0 100%, {$depth}px 50%)";
-                                $pl = ($depth + 10) . 'px';
-                            }
-                            $pr = ($depth + 6) . 'px';
-                        ?>
-                        <div class="d-flex flex-column align-items-start justify-content-center"
-                             style="flex:1; min-height:68px; padding:4px <?php echo $pr; ?> 4px <?php echo $pl; ?>;
-                                    background:<?php echo $color_fase; ?>;
-                                    clip-path:<?php echo $clip; ?>;
-                                    color:#fff;">
-                            <span class="sdsb" style="display:block; margin-bottom:3px; line-height:1;">Fase <?php echo $i + 1; ?>:</span>
-                            <span class="sdr" style="display:block; line-height:1.35; margin-bottom:0;"><?php echo esc_html($titulo); ?></span>
+                    <div class="pna-fases-track">
+                        <?php foreach ($fases as $i => $titulo) : ?>
+                        <div class="pna-fase-step<?php echo $i === 0 ? ' pna-fase-step--first' : ''; ?>">
+                            <span class="sdsb pna-fase-step__num">Fase <?php echo $i + 1; ?>:</span>
+                            <span class="sdr pna-fase-step__title mb--0"><?php echo esc_html($titulo); ?></span>
                         </div>
                         <?php endforeach; ?>
-                        <!-- Flecha gris de cierre -->
-                        <div style="width:22px; min-height:68px; flex-shrink:0; background:#c8c8c8;
-                                    clip-path:polygon(0 0, calc(100% - <?php echo $depth; ?>px) 0, 100% 50%, calc(100% - <?php echo $depth; ?>px) 100%, 0 100%, <?php echo $depth; ?>px 50%);">
-                        </div>
+                        <!-- Flecha gris de cierre (escritorio) -->
+                        <div class="pna-fase-end" aria-hidden="true"></div>
                     </div>
 
                     <!-- Portada -->
-                    <div style="flex-shrink:0; display:flex; align-items:center; justify-content:center; align-self:center;">
+                    <div class="pna-fases-cover">
                         <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/pna_portada.png' ); ?>"
-                             alt="Portada PI-PNA"
-                             style="width:125px; display:block; object-fit:contain;">
+                             alt="Portada PI-PNA">
                     </div>
 
                 </div>
@@ -223,72 +205,72 @@ if (empty($fichero_anios)) {
                 <hr class="divisor my--24" />
 
                 <!-- Donut 4 ejes (mismo diseño que Diseño PNA: pna-wheel) -->
-                <div class="reticulaGrid__12 align-items-center justify-content-center my-4 position-relative">
+                <div class="reticulaGrid__12 align-items-center justify-content-center my--24 posicion--relativa">
 
                     <!-- Izquierda: Eje 1 y 3 -->
-                    <div class="columna__12 columna__6--md columna__4--lg d-flex flex-column order-2 order-lg-1" style="gap: 32px !important;">
+                    <div class="columna__12 columna__6--md columna__4--lg pna-eje-col pna-eje-col--left">
                         <?php foreach ([1,3] as $n) :
                             $e = $ejes_data[$n];
                         ?>
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn<?php echo $n === 1 ? ' active' : ''; ?> d-flex flex-column justify-content-center" data-eje="<?php echo $n; ?>" role="button" tabindex="0" style="background: <?php echo $e['gradiente']; ?>; min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: <?php echo $e['color']; ?>;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;"><?php echo $n; ?></span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--<?php echo $n; ?><?php echo $n === 1 ? ' active' : ''; ?>" data-eje="<?php echo $n; ?>" role="button" tabindex="0" aria-pressed="<?php echo $n === 1 ? 'true' : 'false'; ?>">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num"><?php echo $n; ?></span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: <?php echo $e['acento']; ?>;"><?php echo esc_html($e['titulo']); ?></p>
-                                        <div style="width: 38px; height: 3px; background-color: <?php echo $e['color']; ?>; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title"><?php echo esc_html($e['titulo']); ?></p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="pna-connector pna-connector--right muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: <?php echo $e['color']; ?>;"></span>
-                                <span class="pna-connector__dot" style="background-color: <?php echo $e['color']; ?>;"></span>
+                            <div class="pna-connector pna-connector--right pna-connector--<?php echo $n; ?> muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
                         <?php endforeach; ?>
                     </div>
 
                     <!-- Centro: Rueda Donut SVG -->
-                    <div class="columna__12 columna__4--lg d-flex flex-column align-items-center justify-content-center order-1 order-lg-2 my-2 my-lg-0">
-                        <div class="pna-wheel-container d-flex flex-column align-items-center justify-content-center w-100">
-                            <div class="pna-wheel position-relative d-flex justify-content-center align-items-center my-2" style="max-width: 380px; width: 100%; aspect-ratio: 1/1;">
-                                <svg class="pna-wheel-svg w-100 h-100" viewBox="0 0 320 320" style="filter: drop-shadow(0 8px 24px rgba(0,0,0,0.08));">
+                    <div class="columna__12 columna__4--lg muestra--flex flex-direction-column align-items-center justify-content-center pna-eje-col--wheel">
+                        <div class="pna-wheel-container muestra--flex flex-direction-column align-items-center justify-content-center ancho--100">
+                            <div class="pna-wheel pna-wheel-wrap">
+                                <svg class="pna-wheel-svg" viewBox="0 0 320 320">
                                     <!-- Eje 1: superior izquierdo -->
-                                    <g class="pna-wheel-slice active" data-eje="1" role="button" tabindex="0" aria-label="Eje 1: <?php echo esc_attr($ejes_data[1]['titulo']); ?>" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <g class="pna-wheel-slice active" data-eje="1" role="button" tabindex="0" aria-pressed="true" aria-label="Eje 1: <?php echo esc_attr($ejes_data[1]['titulo']); ?>">
                                         <path d="M 160 160 L 20 160 A 140 140 0 0 1 160 20 Z" fill="<?php echo $ejes_data[1]['color']; ?>" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="56" y="56" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[1]['icono'] ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[1]['icono'] ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
                                     <!-- Eje 2: superior derecho -->
-                                    <g class="pna-wheel-slice" data-eje="2" role="button" tabindex="0" aria-label="Eje 2: <?php echo esc_attr($ejes_data[2]['titulo']); ?>" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <g class="pna-wheel-slice" data-eje="2" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 2: <?php echo esc_attr($ejes_data[2]['titulo']); ?>">
                                         <path d="M 160 160 L 160 20 A 140 140 0 0 1 300 160 Z" fill="<?php echo $ejes_data[2]['color']; ?>" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="208" y="56" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[2]['icono'] ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[2]['icono'] ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
                                     <!-- Eje 4: inferior derecho -->
-                                    <g class="pna-wheel-slice" data-eje="4" role="button" tabindex="0" aria-label="Eje 4: <?php echo esc_attr($ejes_data[4]['titulo']); ?>" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <g class="pna-wheel-slice" data-eje="4" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 4: <?php echo esc_attr($ejes_data[4]['titulo']); ?>">
                                         <path d="M 160 160 L 300 160 A 140 140 0 0 1 160 300 Z" fill="<?php echo $ejes_data[4]['color']; ?>" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="208" y="208" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[4]['icono'] ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[4]['icono'] ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
                                     <!-- Eje 3: inferior izquierdo -->
-                                    <g class="pna-wheel-slice" data-eje="3" role="button" tabindex="0" aria-label="Eje 3: <?php echo esc_attr($ejes_data[3]['titulo']); ?>" style="cursor: pointer; transition: transform 0.25s ease;">
+                                    <g class="pna-wheel-slice" data-eje="3" role="button" tabindex="0" aria-pressed="false" aria-label="Eje 3: <?php echo esc_attr($ejes_data[3]['titulo']); ?>">
                                         <path d="M 160 160 L 160 300 A 140 140 0 0 1 20 160 Z" fill="<?php echo $ejes_data[3]['color']; ?>" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
                                         <foreignObject x="56" y="208" width="58" height="58" style="pointer-events: none;">
-                                            <div xmlns="http://www.w3.org/1999/xhtml" class="d-flex align-items-center justify-content-center w-100 h-100">
-                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[3]['icono'] ); ?>" width="50" height="50" alt="" style="filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.25));">
+                                            <div xmlns="http://www.w3.org/1999/xhtml" class="pna-wheel-icon-wrap">
+                                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/' . $ejes_data[3]['icono'] ); ?>" width="50" height="50" alt="" class="pna-wheel-icon">
                                             </div>
                                         </foreignObject>
                                     </g>
@@ -297,36 +279,36 @@ if (empty($fichero_anios)) {
                                 </svg>
 
                                 <!-- Centro: Objetivo de la PNA -->
-                                <div class="pna-wheel-center position-absolute bg-white rounded-circle d-flex flex-column align-items-center justify-content-center text-center p-3 shadow" style="width: 182px; height: 182px; z-index: 10;">
-                                    <span class="mb-1"><img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/problema.svg' ); ?>" width="38" height="38" alt="" style="display: block;"></span>
-                                    <strong class="d-block mb-1 color--pguinda600" style="font-size: 13px; line-height: 1.1;">Problema:</strong>
-                                    <span class="color--neutro800" style="font-size: 11px; line-height: 1.25;">"Incapacidad para controlar la corrupción, esto es, prevenirla, detectarla y sancionarla eficazmente".</span>
+                                <div class="pna-wheel-center">
+                                    <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ejes_objetivos/problema.svg' ); ?>" width="38" height="38" alt="" class="pna-wheel-center__img">
+                                    <strong class="pna-wheel-center__label color--pguinda600">Problema:</strong>
+                                    <span class="pna-wheel-center__text color--neutro800">"Incapacidad para controlar la corrupción, esto es, prevenirla, detectarla y sancionarla eficazmente".</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Derecha: Eje 2 y 4 -->
-                    <div class="columna__12 columna__6--md columna__4--lg d-flex flex-column order-3 order-lg-3" style="gap: 32px !important;">
+                    <div class="columna__12 columna__6--md columna__4--lg pna-eje-col pna-eje-col--right">
                         <?php foreach ([2,4] as $n) :
                             $e = $ejes_data[$n];
                         ?>
-                        <div class="position-relative w-100">
-                            <div class="card rounded-4 p-4 shadow-sm sna-integrantes-card pna-eje-btn d-flex flex-column justify-content-center" data-eje="<?php echo $n; ?>" role="button" tabindex="0" style="background: <?php echo $e['gradiente']; ?>; min-height: 128px; cursor: pointer;">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="sna-integrantes-icon-circle rounded-circle d-flex flex-column align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="background-color: <?php echo $e['color']; ?>;">
-                                        <span class="font-montserrat fw-normal" style="font-size: 11px; line-height: 1; opacity: 0.95;">Eje</span>
-                                        <span class="fw-bold" style="font-size: 22px; line-height: 1.1;"><?php echo $n; ?></span>
+                        <div class="posicion--relativa ancho--100">
+                            <div class="pna-eje-btn pna-eje-btn--<?php echo $n; ?>" data-eje="<?php echo $n; ?>" role="button" tabindex="0" aria-pressed="false">
+                                <div class="muestra--flex align-items-center gap--16">
+                                    <div class="pna-eje-btn__badge" aria-hidden="true">
+                                        <span class="pna-eje-btn__badge-label">Eje</span>
+                                        <span class="pna-eje-btn__badge-num"><?php echo $n; ?></span>
                                     </div>
                                     <div class="flex-grow-1">
-                                        <p class="fw-bold mb-2 lh-sm" style="font-size: 15px; color: <?php echo $e['acento']; ?>;"><?php echo esc_html($e['titulo']); ?></p>
-                                        <div style="width: 38px; height: 3px; background-color: <?php echo $e['color']; ?>; border-radius: 2px;"></div>
+                                        <p class="pna-eje-btn__title"><?php echo esc_html($e['titulo']); ?></p>
+                                        <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="pna-connector pna-connector--left muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
-                                <span class="pna-connector__line" style="background-color: <?php echo $e['color']; ?>;"></span>
-                                <span class="pna-connector__dot" style="background-color: <?php echo $e['color']; ?>;"></span>
+                            <div class="pna-connector pna-connector--left pna-connector--<?php echo $n; ?> muestra--ninguno muestra--flex--lg align-items-center" aria-hidden="true">
+                                <span class="pna-connector__line"></span>
+                                <span class="pna-connector__dot"></span>
                             </div>
                         </div>
                         <?php endforeach; ?>
@@ -339,45 +321,42 @@ if (empty($fichero_anios)) {
                     Selecciona un eje para conocer sus objetivos específicos, número de estrategias y líneas de acción.
                 </div>
 
-                <!-- Divider entre la rueda/nota y el detalle del eje seleccionado -->
-                <div class="pt--24" style="border-top: 1px solid var(--neutro400);">
+                <hr class="divisor my--24" />
 
                 <!-- Paneles de eje -->
-                <div class="pna-objectives-panel d-flex flex-column" id="objectivesPanelImplementacion" style="width: 100%;">
+                <div class="pna-objectives-panel muestra--flex flex-direction-column ancho--100" id="objectivesPanelImplementacion">
                     <?php foreach ($ejes_data as $n => $e) : ?>
-                    <div class="pna-eje-content<?php echo $n === 1 ? ' active' : ' muestra--ninguno'; ?> p-4 p-md-5 rounded-4" id="content-eje-<?php echo $n; ?>" style="background-color: <?php echo $e['color']; ?>10; border: 1px solid <?php echo $e['color']; ?>50; box-shadow: var(--dropLV1);">
+                    <div class="pna-eje-content pna-eje-content--<?php echo $n; ?><?php echo $n === 1 ? ' active' : ' muestra--ninguno'; ?>" id="content-eje-<?php echo $n; ?>">
                         <div class="reticulaGrid__12 align-items-start">
 
                             <!-- Columna Izquierda: Viñeta, Título, Descripción y cifras -->
-                            <div class="columna__12 columna__5--lg border-end-lg pe-lg-4">
-                                <div class="d-inline-block px-3 py-1 text-white fw-bold mb-3 rounded-end shadow-sm" style="background-color: <?php echo $e['color']; ?>; font-size: 13px;">
-                                    Eje <?php echo $n; ?>
-                                </div>
-                                <h3 class="sh0b mb--16" style="color: <?php echo $e['color']; ?>;"><?php echo esc_html($e['titulo']); ?></h3>
+                            <div class="columna__12 columna__5--lg pna-eje-content__left">
+                                <div class="pna-eje-content__pill">Eje <?php echo $n; ?></div>
+                                <h3 class="sh0b mb--16 pna-eje-content__heading"><?php echo esc_html($e['titulo']); ?></h3>
                                 <p class="b1r mb--16 texto--justify">
                                     <?php echo esc_html($e['desc']); ?>
                                 </p>
-                                <div class="d-flex gap-3">
-                                    <div class="text-center px-4 py-2 rounded-3" style="background-color:<?php echo $e['color']; ?>;color:#fff;">
-                                        <div class="fw-bold" style="font-size:22px;"><?php echo $e['estrategias']; ?></div>
-                                        <div class="sdr mb--0" style="font-size:11px;color:#fff;">Estrategias</div>
+                                <div class="pna-eje-metrics">
+                                    <div class="pna-eje-metric">
+                                        <div class="pna-eje-metric__num"><?php echo $e['estrategias']; ?></div>
+                                        <div class="sdr pna-eje-metric__label mb--0">Estrategias</div>
                                     </div>
-                                    <div class="text-center px-4 py-2 rounded-3" style="background-color:<?php echo isset($e['acento_lineas']) ? $e['acento_lineas'] : $e['acento']; ?>;color:#fff;">
-                                        <div class="fw-bold" style="font-size:22px;"><?php echo $e['lineas']; ?></div>
-                                        <div class="sdr mb--0" style="font-size:11px;color:#fff;">Líneas de<br>Acción</div>
+                                    <div class="pna-eje-metric pna-eje-metric--secondary">
+                                        <div class="pna-eje-metric__num"><?php echo $e['lineas']; ?></div>
+                                        <div class="sdr pna-eje-metric__label mb--0">Líneas de<br>Acción</div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Columna Derecha: Objetivos específicos asociados -->
-                            <div class="columna__12 columna__7--lg ps-lg-4">
-                                <div class="pb-2 mb-3 border-bottom">
-                                    <h4 class="b1sb mb--0" style="color: <?php echo $e['color']; ?>;">Objetivos específicos asociados</h4>
+                            <div class="columna__12 columna__7--lg pna-eje-content__right">
+                                <div class="pna-eje-content__subheader">
+                                    <h4 class="b1sb mb--0 pna-eje-content__subheading">Objetivos específicos asociados</h4>
                                 </div>
-                                <div class="d-flex flex-column">
-                                    <?php foreach ($e['objetivos'] as $i => $obj) : ?>
-                                    <div class="d-flex align-items-start gap-3 py-2<?php echo $i < count($e['objetivos']) - 1 ? ' border-bottom' : ''; ?>">
-                                        <span class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold flex-shrink-0" style="background-color: <?php echo $e['color']; ?>; width: 32px; height: 32px; min-width: 32px; font-size: 13px;"><?php echo $obj['num']; ?></span>
+                                <div class="muestra--flex flex-direction-column">
+                                    <?php foreach ($e['objetivos'] as $obj) : ?>
+                                    <div class="pna-eje-obj-row">
+                                        <span class="pna-eje-obj-num"><?php echo $obj['num']; ?></span>
                                         <span class="b1r texto--justify"><?php echo esc_html($obj['texto']); ?></span>
                                     </div>
                                     <?php endforeach; ?>
@@ -387,7 +366,6 @@ if (empty($fichero_anios)) {
                         </div>
                     </div>
                     <?php endforeach; ?>
-                </div>
                 </div>
             </div>
         </div>
@@ -415,19 +393,19 @@ if (empty($fichero_anios)) {
             ?>
             <div class="reticulaGrid__12">
                 <?php foreach ($docs_cols as $col) : ?>
-                <div class="columna__12 columna__4--md pna-chart-card" style="--delay:.05s;">
-                    <div class="pna-doc-card-compact h-100 d-flex flex-column">
+                <div class="columna__12 columna__6--md columna__4--lg pna-chart-card">
+                    <div class="pna-doc-card-compact pna-impl-doc-card">
                         <!-- Header -->
-                        <div class="d-flex align-items-center gap--12 mb--16">
+                        <div class="pna-impl-doc-header">
                             <img src="<?php echo esc_url( get_template_directory_uri() . '/img/implementacion_pna/' . $col['icono'] ); ?>"
                                  alt=""
-                                 width="52"
-                                 height="52"
-                                 class="flex-shrink-0">
-                            <h3 class="sh1b mb--0"><?php echo esc_html($col['titulo']); ?></h3>
+                                 width="75"
+                                 height="75"
+                                 class="pna-impl-doc-icon">
+                            <h3 class="pna-impl-doc-title sh1b mb--0"><?php echo esc_html($col['titulo']); ?></h3>
                         </div>
                         <!-- Documentos -->
-                        <div class="d-flex flex-column flex-grow-1">
+                        <div class="muestra--flex flex-direction-column gap--4 flex-grow-1">
                             <?php foreach ($col['docs'] as $doc) :
                                 $url = sesna_get_media_attachment_url($doc['file'], $doc['path']);
                             ?>
@@ -436,20 +414,26 @@ if (empty($fichero_anios)) {
                                    data-modal-target="#pdfViewerModal"
                                    data-pdf-url="<?php echo esc_url($url); ?>"
                                    data-pdf-title="<?php echo esc_attr($doc['label']); ?>"
-                                   class="d-flex align-items-center justify-content-between gap-3 px-2 py-2 rounded-3 decoracion--ninguna pna-doc-item">
-                                    <span class="flex-grow-1">
-                                        <span class="b1r color--neutro800 d-block mb--4"><?php echo esc_html($doc['label']); ?></span>
+                                   class="pna-impl-doc-link pna-doc-item">
+                                    <span class="pna-impl-doc-link__text">
+                                        <span class="b1sb color--neutro800 dblock mb--4"><?php echo esc_html($doc['label']); ?></span>
                                         <span class="sdr color--neutro600 mb--0"><?php echo esc_html($doc['nota']); ?></span>
                                     </span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 flex-shrink-0 color--pguinda600') ?>
+                                    <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
+                                        <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
+                                        <span class="sh1b color--pguinda600 mb--0">PDF</span>
+                                    </span>
                                 </a>
                                 <?php else : ?>
-                                <span class="d-flex align-items-center justify-content-between gap-3 px-2 py-2 rounded-3">
-                                    <span class="flex-grow-1">
-                                        <span class="b1r color--neutro500 d-block mb--4"><?php echo esc_html($doc['label']); ?></span>
+                                <span class="pna-impl-doc-disabled">
+                                    <span class="pna-impl-doc-link__text">
+                                        <span class="b1sb color--neutro500 dblock mb--4"><?php echo esc_html($doc['label']); ?></span>
                                         <span class="sdr color--neutro500 mb--0"><?php echo esc_html($doc['nota']); ?></span>
                                     </span>
-                                    <?= sesna_render_snd_svg_icon('snd-screen', 'icono--16 flex-shrink-0 color--neutro500') ?>
+                                    <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
+                                        <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--neutro500') ?>
+                                        <span class="sh1b color--neutro500 mb--0">PDF</span>
+                                    </span>
                                 </span>
                                 <?php endif; ?>
                             <?php endforeach; ?>
@@ -489,7 +473,7 @@ if (empty($fichero_anios)) {
             });
             ?>
 
-            <div class="tx-comite-panel pna-chart-card" style="--delay:0s;">
+            <div class="tx-comite-panel pna-chart-card">
 
                 <!-- Encabezado y contador -->
                 <div class="tx-comite-panel__header mb--24">

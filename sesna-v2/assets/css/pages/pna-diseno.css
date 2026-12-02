@@ -2,25 +2,94 @@
  * Página: pna-diseno
  * Diseño de la PNA (page-diseno-pna.php).
  *
- * Generado por la segmentación de main.css (Etapa 3.2 del plan SND v1.0.0).
- * El orden relativo original de las reglas se conserva dentro de cada archivo.
+ * Homologada al Sistema Nacional de Diseño (SND v1.0.0) preservando
+ * íntegramente la paleta cromática de ejes y etapas de la PNA.
  */
 
+/* ── Bloque 1: Portada y acordeón de Anexos ─────────────────── */
+
 .page-pna-diseno .pna-cover-col {
-    margin-top: 48px;
+    margin-top: 24px;
     justify-content: center;
+    order: 2;
+}
+
+.page-pna-diseno .pna-docs-col {
+    order: 1;
 }
 
 @media (min-width: 1024px) {
     .page-pna-diseno .pna-cover-col {
         margin-top: 0;
         justify-content: flex-start;
+        order: 1;
+    }
+
+    .page-pna-diseno .pna-docs-col {
+        order: 2;
+    }
+}
+
+.page-pna-diseno .pna-doc-cover {
+    position: relative;
+    max-width: 265px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: var(--neutro100, #ffffff);
+}
+
+.page-pna-diseno .pna-doc-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scale(1);
+    transform-origin: center center;
+}
+
+.page-pna-diseno .pna-doc-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sesna-card-gap);
+}
+
+.page-pna-diseno .pna-doc-row__main {
+    display: flex;
+    align-items: center;
+    gap: var(--sesna-card-gap);
+    min-width: 0;
+}
+
+.page-pna-diseno .pna-doc-row__text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.page-pna-diseno .pna-doc-row__btn {
+    width: 100%;
+    justify-content: center;
+}
+
+@media (min-width: 640px) {
+    .page-pna-diseno .pna-doc-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .page-pna-diseno .pna-doc-row__btn {
+        width: auto;
+        flex-shrink: 0;
     }
 }
 
 .page-pna-diseno .pna-accordion-card summary {
     list-style: none;
     cursor: pointer;
+    gap: var(--sesna-card-gap);
 }
 
 .page-pna-diseno .pna-accordion-card summary::-webkit-details-marker {
@@ -35,16 +104,576 @@
     padding-top: 8px;
 }
 
+/* ── Bloque 2: Ejes y Objetivos (Rueda + Tarjetas de Eje) ───── */
+
+.page-pna-diseno .pna-panel-card {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+}
+
+@media (min-width: 768px) {
+    .page-pna-diseno .pna-panel-card {
+        padding: 32px;
+    }
+}
+
+.page-pna-diseno .pna-eje-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.page-pna-diseno .pna-eje-col--left  { order: 2; }
+.page-pna-diseno .pna-eje-col--wheel { order: 1; }
+.page-pna-diseno .pna-eje-col--right { order: 3; }
+
+@media (min-width: 1024px) {
+    .page-pna-diseno .pna-eje-col--left  { order: 1; }
+    .page-pna-diseno .pna-eje-col--wheel { order: 2; }
+    .page-pna-diseno .pna-eje-col--right { order: 3; }
+}
+
+.page-pna-diseno .pna-eje-btn {
+    --eje-color: #6AC72C;
+    --eje-title-color: #225C0E;
+    --eje-bg: linear-gradient(135deg, #F3FAF0 0%, #E8F5E3 100%);
+    background: var(--eje-bg);
+    border: 1px solid transparent;
+    border-radius: var(--sesna-card-radius);
+    min-height: 128px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-pna-diseno .pna-eje-btn--1 {
+    --eje-color: #6AC72C;
+    --eje-title-color: #225C0E;
+    --eje-bg: linear-gradient(135deg, #F3FAF0 0%, #E8F5E3 100%);
+}
+
+.page-pna-diseno .pna-eje-btn--2 {
+    --eje-color: #1D70B8;
+    --eje-title-color: #0C365C;
+    --eje-bg: linear-gradient(135deg, #F0F6FC 0%, #E1EFFC 100%);
+}
+
+.page-pna-diseno .pna-eje-btn--3 {
+    --eje-color: #74598F;
+    --eje-title-color: #3A2649;
+    --eje-bg: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%);
+}
+
+.page-pna-diseno .pna-eje-btn--4 {
+    --eje-color: #E14586;
+    --eje-title-color: #701D2D;
+    --eje-bg: linear-gradient(135deg, #FCF0F4 0%, #F9DEE7 100%);
+}
+
+.page-pna-diseno .pna-eje-btn:focus-visible {
+    outline: 2px solid var(--eje-color);
+    outline-offset: 2px;
+}
+
+.page-pna-diseno .pna-eje-btn__badge {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 50%;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--dropLV1);
+}
+
+.page-pna-diseno .pna-eje-btn__badge-label {
+    font-size: 11px;
+    line-height: 1;
+    opacity: 0.95;
+}
+
+.page-pna-diseno .pna-eje-btn__badge-num {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.page-pna-diseno .pna-eje-btn__title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--eje-title-color);
+    margin-bottom: 8px;
+}
+
+.page-pna-diseno .pna-eje-btn__bar {
+    width: 38px;
+    height: 3px;
+    background-color: var(--eje-color);
+    border-radius: 2px;
+}
+
+.page-pna-diseno .pna-connector--1 .pna-connector__line,
+.page-pna-diseno .pna-connector--1 .pna-connector__dot { background-color: #6AC72C; }
+.page-pna-diseno .pna-connector--2 .pna-connector__line,
+.page-pna-diseno .pna-connector--2 .pna-connector__dot { background-color: #1D70B8; }
+.page-pna-diseno .pna-connector--3 .pna-connector__line,
+.page-pna-diseno .pna-connector--3 .pna-connector__dot { background-color: #74598F; }
+.page-pna-diseno .pna-connector--4 .pna-connector__line,
+.page-pna-diseno .pna-connector--4 .pna-connector__dot { background-color: #E14586; }
+
+/* Rueda central */
+
+.page-pna-diseno .pna-wheel-wrap {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.page-pna-diseno .pna-wheel-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.08));
+}
+
+.page-pna-diseno .pna-wheel-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.page-pna-diseno .pna-wheel-icon {
+    filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+}
+
+.page-pna-diseno .pna-wheel-center {
+    position: absolute;
+    width: min(182px, 54%);
+    height: min(182px, 54%);
+    z-index: 10;
+    background-color: var(--neutro100);
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: var(--dropLV2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (max-width: 420px) {
+    .page-pna-diseno .pna-wheel-center__img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .page-pna-diseno .pna-wheel-center__label {
+        font-size: 12px;
+    }
+
+    .page-pna-diseno .pna-wheel-center__text {
+        font-size: 10px;
+    }
+}
+
+.page-pna-diseno .pna-wheel-center__img {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.page-pna-diseno .pna-wheel-center__label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.page-pna-diseno .pna-wheel-center__text {
+    font-size: 11px;
+    line-height: 1.25;
+}
+
+/* Paneles de detalle de cada Eje */
+
+.page-pna-diseno .pna-eje-content {
+    --eje-color: #6AC72C;
+    --eje-panel-bg: #6AC72C10;
+    --eje-panel-border: #6AC72C50;
+    background-color: var(--eje-panel-bg);
+    border: 1px solid var(--eje-panel-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--dropLV1);
+    padding: var(--sesna-card-padding);
+}
+
+@media (min-width: 768px) {
+    .page-pna-diseno .pna-eje-content {
+        padding: 32px;
+    }
+}
+
+.page-pna-diseno .pna-eje-content--1 { --eje-color: #6AC72C; --eje-panel-bg: #6AC72C10; --eje-panel-border: #6AC72C50; }
+.page-pna-diseno .pna-eje-content--2 { --eje-color: #1D70B8; --eje-panel-bg: #1D70B810; --eje-panel-border: #1D70B850; }
+.page-pna-diseno .pna-eje-content--3 { --eje-color: #74598F; --eje-panel-bg: #74598F10; --eje-panel-border: #74598F50; }
+.page-pna-diseno .pna-eje-content--4 { --eje-color: #E14586; --eje-panel-bg: #E1458610; --eje-panel-border: #E1458650; }
+
+.page-pna-diseno .pna-eje-content__pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--dropLV1);
+    margin-bottom: 16px;
+}
+
+.page-pna-diseno .pna-eje-content__heading,
+.page-pna-diseno .pna-eje-content__subheading {
+    color: var(--eje-color);
+}
+
+.page-pna-diseno .pna-eje-content__subheader {
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--neutro400);
+}
+
+.page-pna-diseno .pna-eje-obj-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--neutro400);
+}
+
+.page-pna-diseno .pna-eje-obj-row:last-child {
+    border-bottom: none;
+}
+
+.page-pna-diseno .pna-eje-obj-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background-color: var(--eje-color);
+    color: var(--neutro100);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+    .page-pna-diseno .pna-eje-content__left {
+        border-right: 1px solid var(--neutro400);
+        padding-right: 24px;
+    }
+
+    .page-pna-diseno .pna-eje-content__right {
+        padding-left: 24px;
+    }
+}
+
+/* ── Bloque 3: Ecuación de 3 Etapas ─────────────────────────── */
+
+.page-pna-diseno .pna-equation-row {
+    row-gap: 16px;
+}
+
+.page-pna-diseno .pna-stage-btn {
+    --stage-color: #74598F;
+    --stage-active-bg: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%);
+    cursor: pointer;
+    background: #f8f9fa;
+    border: 1px solid #E9ECEF;
+    border-radius: var(--sesna-card-radius);
+    padding: var(--sesna-card-padding);
+    min-height: 135px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.page-pna-diseno .pna-stage-btn--1 {
+    --stage-color: #74598F;
+    --stage-active-bg: linear-gradient(135deg, #F7F2FA 0%, #EEE4F5 100%);
+}
+
+.page-pna-diseno .pna-stage-btn--2 {
+    --stage-color: #00887A;
+    --stage-active-bg: linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%);
+}
+
+.page-pna-diseno .pna-stage-btn--3 {
+    --stage-color: #D97706;
+    --stage-active-bg: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+}
+
+.page-pna-diseno .pna-stage-btn.active {
+    background: var(--stage-active-bg);
+    box-shadow: var(--dropLV1);
+}
+
+.page-pna-diseno .pna-stage-btn:hover,
+.page-pna-diseno .pna-stage-btn:focus-visible {
+    transform: translateY(var(--sesna-card-lift, -5px));
+    box-shadow: var(--sesna-card-shadow-hover);
+}
+
+.page-pna-diseno .pna-stage-btn:focus-visible {
+    outline: 2px solid var(--stage-color);
+    outline-offset: 2px;
+}
+
+.page-pna-diseno .pna-stage-btn__num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--stage-color);
+    color: var(--neutro100);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--dropLV1);
+}
+
+.page-pna-diseno .pna-stage-btn__icon {
+    color: var(--stage-color);
+    line-height: 1;
+}
+
+.page-pna-diseno .pna-stage-btn__label {
+    color: var(--stage-color);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.page-pna-diseno .pna-equation-op {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--neutro600);
+}
+
+.page-pna-diseno .pna-equation-logo {
+    max-height: 85px;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.06));
+}
+
+/* Encabezado de etapa desplegada */
+
+.page-pna-diseno .pna-stage-header__badge {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    color: var(--neutro100);
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--dropLV1);
+    flex-shrink: 0;
+}
+
+.page-pna-diseno .pna-stage-header__badge--1 { background-color: #74598F; }
+.page-pna-diseno .pna-stage-header__badge--2 { background-color: #00887A; }
+.page-pna-diseno .pna-stage-header__badge--3 { background-color: #D97706; }
+
+.page-pna-diseno .pna-stage-color--1 { color: #74598F; }
+.page-pna-diseno .pna-stage-color--2 { color: #00887A; }
+.page-pna-diseno .pna-stage-color--3 { color: #D97706; }
+
+/* Etapa 1: Tarjetas de documentos clicables */
+
+.page-pna-diseno .pna-stage-doc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    padding: var(--sesna-card-padding, 24px);
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.page-pna-diseno .pna-stage-doc-card:hover,
+.page-pna-diseno .pna-stage-doc-card:focus-visible {
+    transform: translateY(var(--sesna-card-lift, -5px));
+    box-shadow: var(--sesna-card-shadow-hover);
+    border-color: #6AC72C;
+    text-decoration: none;
+}
+
+.page-pna-diseno .pna-stage-doc-card:focus-visible {
+    outline: 2px solid #6AC72C;
+    outline-offset: 2px;
+}
+
+.page-pna-diseno .pna-stage-doc-card__icon {
+    width: var(--sesna-card-icon-size);
+    height: var(--sesna-card-icon-size);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.page-pna-diseno .pna-stage-doc-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.page-pna-diseno .pna-stage-doc-card__rule {
+    width: 28px;
+    height: 2px;
+    background-color: var(--color-burgundi);
+    border-radius: 999px;
+    margin: 0 auto 16px;
+    flex-shrink: 0;
+}
+
+/* Etapa 2: Ilustración y lista de documentos de consulta */
+
+.page-pna-diseno .pna-consulta-media {
+    background-color: var(--neutro200);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    padding: var(--sesna-card-padding);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-pna-diseno .pna-consulta-media img {
+    max-width: 100%;
+    max-height: 350px;
+    width: auto;
+}
+
+.page-pna-diseno .pna-consulta-box {
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
 .page-pna-diseno .pna-consulta-doc-link {
-    transition: background-color 0.15s ease, padding-left 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 10px;
+    border-radius: 8px;
+    border-bottom: 1px solid var(--neutro400);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.page-pna-diseno .pna-consulta-doc-link:last-child {
+    border-bottom: none;
+}
+
+.page-pna-diseno .pna-consulta-doc-link:hover,
+.page-pna-diseno .pna-consulta-doc-link:focus-visible {
+    background-color: rgba(0, 136, 122, 0.08);
+    text-decoration: none;
+}
+
+.page-pna-diseno .pna-consulta-doc-link:focus-visible {
+    outline: 2px solid #00887A;
+    outline-offset: 2px;
 }
 
 /* Etapa 3 (Foros de Consulta Regional): tarjetas resumen (informativas, sin evento onclick) y lista de foros */
 
+.page-pna-diseno .pna-stage-intro {
+    max-width: 900px;
+}
+
 .page-pna-diseno .pna-stat-card {
-    background-color: var(--neutro100);
-    border-color: var(--neutro400) !important;
-    box-shadow: var(--dropLV1);
+    background-color: var(--sesna-card-bg);
+    border: var(--sesna-card-border);
+    border-radius: var(--sesna-card-radius);
+    box-shadow: var(--sesna-card-shadow);
+    padding: var(--sesna-card-padding);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page-pna-diseno .pna-stat-card__icon {
+    width: var(--sesna-card-icon-size);
+    height: var(--sesna-card-icon-size);
+    border-radius: 50%;
+    background-color: #FFF7ED;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    flex-shrink: 0;
+}
+
+.page-pna-diseno .pna-stat-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.page-pna-diseno .pna-foros-col-header {
+    border-bottom: 1px solid var(--neutro400);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    flex-shrink: 0;
 }
 
 /* Lista "Foros realizados": card SND (fondo/borde/sombra) + Botón Fantasma oficial, en naranja */
@@ -123,8 +752,8 @@
 }
 
 .page-pna-diseno .pna-foro-card .boton__fantasma svg {
-    width: 15px !important;
-    height: 15px !important;
+    width: 15px;
+    height: 15px;
 }
 
 .page-pna-diseno .pna-foro-card .boton__fantasma:hover,
@@ -145,18 +774,39 @@
     }
 }
 
-.page-pna-diseno .hover-shadow {
-    transition: all 0.2s ease;
-}
+/* Mapa interactivo de México */
 
-.page-pna-diseno .hover-shadow:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
-    border-color: #6AC72C !important;
+.page-pna-diseno .svg-map-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-inline: auto;
+    flex-grow: 1;
+    width: 100%;
+    min-height: 220px;
 }
 
 .page-pna-diseno .pna-mexico-map {
-    max-height: 400px;
+    height: auto;
+    max-height: 260px;
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    margin-inline: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+}
+
+@media (min-width: 640px) {
+    .page-pna-diseno .svg-map-wrapper {
+        min-height: 380px;
+    }
+
+    .page-pna-diseno .pna-mexico-map {
+        height: 380px;
+        max-height: 380px;
+        width: auto;
+    }
 }
 
 .page-pna-diseno .estado-mapa {
@@ -165,7 +815,7 @@
 }
 
 .page-pna-diseno .estado-mapa:hover {
-    fill: #A3E072 !important;
+    fill: #A3E072;
 }
 
 .page-pna-diseno .sede-pin {
@@ -173,7 +823,8 @@
     transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.page-pna-diseno .sede-pin:hover circle:nth-child(2) {
+.page-pna-diseno .sede-pin:hover circle:nth-child(2),
+.page-pna-diseno .sede-pin:focus-visible circle:nth-child(2) {
     fill: #691C32;
     r: 12;
 }
@@ -193,10 +844,18 @@
 }
 
 .page-pna-diseno .pna-map-tooltip {
+    position: absolute;
+    width: 220px;
+    z-index: 10;
+    background-color: var(--neutro800, #161A1D);
+    color: var(--neutro100, #ffffff);
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: left;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .page-pna-diseno .pna-tooltip-badge {

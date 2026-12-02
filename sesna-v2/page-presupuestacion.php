@@ -20,12 +20,12 @@ get_header();
     ) ); ?>
 
     <!-- BLOQUE 1: Hero -->
-    <section class="pt-4 pb-5">
+    <section class="sesna-page-hero" aria-label="Encabezado de Presupuestación">
         <div class="contenedor">
             <div class="reticulaGrid__12 align-items-center">
 
                 <!-- Columna Izquierda -->
-                <div class="columna__12 columna__7--lg">
+                <div class="columna__12 columna__8--md columna__7--lg">
                     <h1 class="h1b patria color--pguinda600 mb--24">Presupuestación</h1>
                     <p class="sh1r mb--16 texto--justify">
                         Conoce más sobre el Anexo Transversal 30 del Presupuesto de Egresos de la Federación, el cual agrupa los recursos públicos destinados a la prevención, detección, investigación y sanción de hechos de corrupción.
@@ -36,7 +36,7 @@ get_header();
                 </div>
 
                 <!-- Columna Derecha: Ícono representativo -->
-                <div class="columna__12 columna__5--lg muestra--ninguno muestra--flex--lg align-items-center justify-content-end">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/presupuestacion.svg' ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
 
@@ -90,27 +90,27 @@ get_header();
         ),
     );
     ?>
-    <section class="pb-5">
+    <section class="pt--24 pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--16">Documentos del Anexo Transversal Anticorrupción</h2>
             <p class="sh1r color--neutro600 mb--24">Consulta y descarga los documentos metodológicos, informes y bases de datos disponibles.</p>
 
-            <div class="card border rounded-4 p-4 p-md-5 shadow-sm bg-white" style="border-color: var(--neutro400) !important;">
+            <div class="pna-pres-panel">
 
                 <!-- 4 columnas de documentos -->
                 <div class="reticulaGrid__12">
                     <?php foreach ( $ata_columnas as $i => $col ) : ?>
                     <div class="columna__12 columna__6--md columna__3--lg">
-                        <div class="card border rounded-4 h-100 d-flex flex-column p-4 bg-white" style="border-color: var(--neutro400) !important;">
+                        <div class="pna-pres-subcard pna-pres-col-card">
                             <!-- Encabezado de columna -->
-                            <div class="d-flex align-items-center gap--8 mb--16">
-                                <div class="pna-guinda-icon-box flex-shrink-0 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                                    <?= sesna_render_snd_svg_icon($col['icono'], 'icono--20 color--neutro100') ?>
-                                </div>
-                                <h3 class="b1sb mb--0"><?php echo esc_html( $col['titulo'] ); ?></h3>
+                            <div class="pna-pres-col-header">
+                                <span class="pna-pres-col-icon" aria-hidden="true">
+                                    <?= sesna_render_snd_svg_icon($col['icono'], 'icono--32 color--neutro100') ?>
+                                </span>
+                                <h3 class="pna-pres-col-title sh1b mb--0"><?php echo esc_html( $col['titulo'] ); ?></h3>
                             </div>
                             <!-- Lista de documentos -->
-                            <div class="d-flex flex-column flex-grow-1">
+                            <div class="pna-pres-doc-list">
                                 <?php foreach ( $col['docs'] as $doc ) :
                                     $ext = ! empty( $doc['file'] ) ? strtoupper( pathinfo( $doc['file'], PATHINFO_EXTENSION ) ) : '';
                                     $icono_tipo = ( $ext === 'PDF' ) ? 'snd-document--pdf' : 'snd-document';
@@ -120,16 +120,16 @@ get_header();
                                        data-modal-target="#pdfViewerModal"
                                        data-pdf-url="<?php echo esc_url( $doc_url ); ?>"
                                        data-pdf-title="<?php echo esc_attr( $col['titulo'] . ' — ' . $doc['label'] ); ?>"
-                                       class="d-flex align-items-center justify-content-between gap-3 px-2 py-2 rounded-3 decoracion--ninguna pna-doc-item pna-anexo-link">
-                                        <span class="b1r color--neutro800"><?php echo esc_html( $doc['label'] ); ?></span>
-                                        <span class="d-flex align-items-center gap--4 flex-shrink-0">
+                                       class="pna-pres-doc-link pna-doc-item pna-anexo-link">
+                                        <span class="b1r color--neutro800 mb--0"><?php echo esc_html( $doc['label'] ); ?></span>
+                                        <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
                                             <?= sesna_render_snd_svg_icon($icono_tipo, 'icono--16 color--pguinda600') ?>
-                                            <span class="sdr color--pguinda600 mb--0"><?php echo esc_html( $ext ); ?></span>
+                                            <span class="sdsb color--pguinda600 mb--0"><?php echo esc_html( $ext ); ?></span>
                                         </span>
                                     </a>
                                     <?php else : ?>
-                                    <span class="d-flex align-items-center justify-content-between gap-3 px-2 py-2 rounded-3">
-                                        <span class="b1r color--neutro500"><?php echo esc_html( $doc['label'] ); ?> <small>(próximamente)</small></span>
+                                    <span class="pna-pres-doc-disabled">
+                                        <span class="b1r color--neutro500 mb--0"><?php echo esc_html( $doc['label'] ); ?> <span class="xsdr">(próximamente)</span></span>
                                         <?= sesna_render_snd_svg_icon('snd-download', 'icono--16 flex-shrink-0 color--neutro500') ?>
                                     </span>
                                     <?php endif; ?>
@@ -145,25 +145,25 @@ get_header();
                                 }
                             }
                             ?>
-                            <div class="mt--16 pt--16 w-100 d-flex justify-content-end" style="border-top: 1px solid var(--neutro400);">
+                            <div class="pna-pres-col-footer">
                                 <button type="button"
-                                        class="btn-descargar-todo boton__fantasma d-flex align-items-center gap-2"
+                                        class="btn-descargar-todo boton__fantasma"
                                         data-files="<?php echo esc_attr( json_encode( $urls ) ); ?>"
                                         data-zip-name="<?php echo esc_attr( sanitize_title( $col['titulo'] ) ); ?>"
-                                        style="padding: 6px 12px; min-height: auto; font-size: 13px;">
+                                        aria-label="<?php echo esc_attr( 'Descargar todos los documentos de ' . $col['titulo'] . ' en archivo ZIP' ); ?>">
                                     <?= sesna_render_snd_svg_icon('snd-download', 'icono--16') ?> Descargar todo
                                 </button>
                             </div>
                         </div>
                     </div>
                     <?php endforeach; ?>
-                </div><!-- /.row -->
-            </div><!-- /.card -->
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- BLOQUE 3: Panorama nacional del Anexo Transversal -->
-    <section class="pb-5">
+    <section class="pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--16">Panorama del Anexo Transversal 30</h2>
             <div class="reticulaGrid__12 align-items-center mb--24">
@@ -172,38 +172,42 @@ get_header();
                 </div>
                 <div class="columna__12 columna__4--md texto--derecha--md">
                     <a href="<?php echo esc_url( sprintf( 'https://docs.google.com/spreadsheets/d/%s/export?format=xlsx', SESNA_ATA_SHEET_ID ) ); ?>"
-                       class="boton__primario d-flex align-items-center gap-2" style="display: inline-flex;" download="Datos-procesados-Anexo-Transversal-2021-2026.xlsx">
+                       class="boton__primario boton--100sm"
+                       download="Datos-procesados-Anexo-Transversal-2021-2026.xlsx">
                         <?= sesna_render_snd_svg_icon('snd-download', 'icono--16') ?> Descargar base de datos
                     </a>
                 </div>
             </div>
 
-            <div class="card border rounded-4 p-4 p-md-5 shadow-sm bg-white" style="border-color: var(--neutro400) !important;">
+            <div class="pna-pres-panel">
 
             <!-- Fila 1: Evolución presupuestal + Instituciones -->
             <div class="reticulaGrid__12 mb--24">
 
                 <!-- Gráfica 1: Evolución presupuestal -->
                 <div class="columna__12 columna__6--lg">
-                    <div class="card border rounded-4 p-4 h-100 bg-white" style="border-color: var(--neutro400) !important;">
+                    <div class="pna-pres-subcard pna-chart-card">
                         <h3 class="sh1b color--neutro800 mb--4">Evolución presupuestal del Anexo Transversal en materia anticorrupción (2021–2026)</h3>
                         <p class="b1r mb--16">(millones de pesos)</p>
-                        <canvas id="chartMontos" height="220"></canvas>
-                        <p class="b1r mt--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
-                        <div class="d-flex align-items-center gap-2 mt--4 p-2 rounded-3 fondo--azul100">
-                            <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 color--azul500 flex-shrink-0') ?>
-                            <span class="sdr color--azul500">Pasa el cursor sobre cada barra para ver el monto exacto.</span>
+                        <div class="pna-chart-wrap">
+                            <canvas id="chartMontos" height="220"></canvas>
+                        </div>
+                        <p class="b1r mt--8 mb--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
+                        <div id="ata-hint-montos" class="mensajeInformativo mensajeInformativo--informativo mt--8" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="ata-hint-montos">
+                            Pasa el cursor sobre cada barra para ver el monto exacto.
                         </div>
                     </div>
                 </div>
 
                 <!-- Gráfica 2: Instituciones participantes -->
                 <div class="columna__12 columna__6--lg">
-                    <div class="card border rounded-4 p-4 h-100 bg-white" style="border-color: var(--neutro400) !important;">
+                    <div class="pna-pres-subcard pna-chart-card">
                         <h3 class="sh1b color--neutro800 mb--4">Instituciones participantes del Anexo Transversal en materia anticorrupción (2021–2026)</h3>
                         <p class="b1r mb--16">(número de instituciones)</p>
-                        <canvas id="chartInstituciones" height="160"></canvas>
-                        <p class="b1r mt--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
+                        <div class="pna-chart-wrap">
+                            <canvas id="chartInstituciones" height="160"></canvas>
+                        </div>
+                        <p class="b1r mt--8 mb--0">Fuente: Anexo Transversal en materia anticorrupción.</p>
 
                         <!-- Toggle de instituciones por año -->
                         <?php
@@ -214,19 +218,22 @@ get_header();
                         $primer_anio = $anios_inst[0];
                         ?>
                         <div class="mt--16">
-                            <button class="boton__secundario d-flex align-items-center gap-2 w-100 justify-content-between"
+                            <button type="button"
+                                    class="boton__secundario pna-inst-toggle"
                                     id="btnVerInstituciones"
-                                    style="font-size: 13px; padding: 8px 16px; min-height: auto;">
-                                <span><?= sesna_render_snd_svg_icon('snd-building', 'icono--16') ?> Ver instituciones participantes por año</span>
-                                <span id="iconVerInstituciones" class="d-inline-flex align-items-center"><?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron') ?></span>
+                                    aria-expanded="false"
+                                    aria-controls="listaInstituciones">
+                                <span class="muestra--flex-linea align-items-center gap--8"><?= sesna_render_snd_svg_icon('snd-building', 'icono--16') ?> Ver instituciones participantes por año</span>
+                                <span id="iconVerInstituciones" class="muestra--flex-linea align-items-center"><?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 fin-acc-chevron') ?></span>
                             </button>
-                            <div id="listaInstituciones" class="muestra--ninguno mt--8 p-3 rounded-3" style="background-color: var(--neutro200); border: 1px solid var(--neutro400);">
+                            <div id="listaInstituciones" class="pna-inst-box muestra--ninguno">
                                 <!-- Selector de año -->
-                                <div class="d-flex flex-wrap gap-2 mb--16">
+                                <div class="muestra--flex flex-wrap-wrap gap--8 mb--16" role="group" aria-label="Filtrar instituciones por año">
                                     <?php foreach ( $anios_inst as $anio ) : ?>
-                                    <button class="inst-anio-btn b1sb <?php echo $anio === $primer_anio ? 'active' : ''; ?>"
+                                    <button type="button"
+                                            class="inst-anio-btn b1sb <?php echo $anio === $primer_anio ? 'active' : ''; ?>"
                                             data-anio="<?php echo esc_attr($anio); ?>"
-                                            style="font-size: 13px; border-radius: 6px; min-width: 64px; padding: 5px 12px; <?php echo $anio === $primer_anio ? 'background-color:#72588F;color:#fff;border:1px solid #72588F;' : 'background-color:var(--neutro100);color:#72588F;border:1px solid var(--neutro400);'; ?>">
+                                            aria-pressed="<?php echo $anio === $primer_anio ? 'true' : 'false'; ?>">
                                         <?php echo esc_html($anio); ?>
                                     </button>
                                     <?php endforeach; ?>
@@ -234,13 +241,13 @@ get_header();
                                 <!-- Lista del año seleccionado -->
                                 <?php foreach ( $ata_instituciones_por_anio as $anio => $lista ) : ?>
                                 <div class="inst-panel <?php echo $anio === $primer_anio ? '' : 'muestra--ninguno'; ?>" data-anio="<?php echo esc_attr($anio); ?>">
-                                    <p class="sdr color--pguinda600 mb--8">
-                                        <strong><?php echo intval($ata_totales[$anio]); ?> instituciones participantes</strong>
+                                    <p class="sdsb color--pguinda600 mb--8">
+                                        <?php echo intval($ata_totales[$anio]); ?> instituciones participantes
                                     </p>
                                     <div class="reticulaGrid__12 gap--4">
                                         <?php foreach ( $lista as $inst ) : ?>
-                                        <div class="columna__6">
-                                            <span class="d-flex align-items-center gap-1 sdr color--neutro700">
+                                        <div class="columna__12 columna__6--sm">
+                                            <span class="muestra--flex align-items-center gap--4 sdr color--neutro700">
                                                 <?= sesna_render_snd_svg_icon('snd-dot-mark', 'icono--16 color--pguinda600 flex-shrink-0') ?><?php echo esc_html( $inst ); ?>
                                             </span>
                                         </div>
@@ -260,36 +267,38 @@ get_header();
 
                 <!-- Gráfica 3: Alineación por Capítulo -->
                 <div class="columna__12 columna__6--lg">
-                    <div class="card border rounded-4 p-4 h-100 bg-white" style="border-color: var(--neutro400) !important;">
+                    <div class="pna-pres-subcard pna-chart-card">
                         <h3 class="sh1b color--neutro800 mb--4">Alineación porcentual por Capítulo de Clasificación del Gasto (2021–2026)</h3>
                         <p class="b1r mb--16">(%)</p>
-                        <canvas id="chartCapitulos" height="220"></canvas>
-                        <p class="b1r mt--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
-                        <div class="d-flex align-items-center gap-2 mt--8 p-2 rounded-3 fondo--azul100">
-                            <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 color--azul500 flex-shrink-0') ?>
-                            <span class="sdr color--azul500">Pasa el cursor sobre cada segmento para ver la descripción.</span>
+                        <div class="pna-chart-wrap">
+                            <canvas id="chartCapitulos" height="220"></canvas>
+                        </div>
+                        <p class="b1r mt--8 mb--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
+                        <div id="ata-hint-capitulos" class="mensajeInformativo mensajeInformativo--informativo mt--8" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="ata-hint-capitulos">
+                            Pasa el cursor sobre cada segmento para ver la descripción.
                         </div>
                         <!-- Tooltip de descripción -->
-                        <div id="capTooltip" class="mt--8 p-3 rounded-3 muestra--ninguno" style="background-color: var(--gama100); border: 1px solid var(--neutro400);">
-                            <strong id="capTooltipTitulo" class="d-block mb--4 b1sb color--pguinda600"></strong>
-                            <span id="capTooltipDesc" class="b1r "></span>
+                        <div id="capTooltip" class="pna-cap-tooltip muestra--ninguno" role="status">
+                            <strong id="capTooltipTitulo" class="dblock mb--4 b1sb color--pguinda600"></strong>
+                            <span id="capTooltipDesc" class="b1r"></span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Gráfica 4: Monto por Eje-Objetivo -->
                 <div class="columna__12 columna__6--lg">
-                    <div class="card border rounded-4 p-4 h-100 bg-white" style="border-color: var(--neutro400) !important;">
+                    <div class="pna-pres-subcard pna-chart-card">
                         <h3 class="sh1b color--neutro800 mb--4">Monto de presupuesto asignado por Eje (2021–2025)</h3>
                         <p class="b1r mb--16">(millones de pesos)</p>
-                        <div id="ejesToggles" class="d-flex flex-wrap justify-content-center gap-2 mb--16"></div>
-                        <canvas id="chartEjes" height="220"></canvas>
-                        <p class="b1r mt--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
-                        <div class="d-flex align-items-center gap-2 mt--8 p-2 rounded-3 fondo--azul100">
-                            <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 color--azul500 flex-shrink-0') ?>
-                            <span class="sdr color--azul500">Pasa el cursor para ver el detalle. Activa o desactiva cada eje para comparar sus tendencias.</span>
+                        <div id="ejesToggles" class="muestra--flex flex-wrap-wrap justify-content-center gap--8 mb--16" role="group" aria-label="Activar o desactivar ejes en la gráfica"></div>
+                        <div class="pna-chart-wrap">
+                            <canvas id="chartEjes" height="220"></canvas>
                         </div>
-                        <p class="b1r mt--8" style="font-style: italic;">
+                        <p class="b1r mt--8 mb--8">Fuente: Anexo Transversal en materia anticorrupción.</p>
+                        <div id="ata-hint-ejes" class="mensajeInformativo mensajeInformativo--informativo mt--8" tabindex="0" role="note" aria-roledescription="alerta" aria-labelledby="ata-hint-ejes">
+                            Pasa el cursor para ver el detalle. Activa o desactiva cada eje para comparar sus tendencias.
+                        </div>
+                        <p class="b1it color--neutro600 mt--12 mb--0">
                             La información correspondiente al ejercicio 2026 no se incluye en esta visualización debido a un cambio en la metodología de alineación presupuestaria.
                         </p>
                     </div>
@@ -297,7 +306,7 @@ get_header();
 
             </div><!-- /fila 2 -->
 
-            </div><!-- /.card -->
+            </div><!-- /.pna-pres-panel -->
         </div>
     </section>
 
@@ -341,16 +350,16 @@ wp_localize_script( 'sesna-presupuestacion', 'sesnaPresupuestacion', array(
 ?>
 
     <!-- BLOQUE 4: Consulta por entidad federativa -->
-    <section class="pb-5">
+    <section class="pb--48">
         <div class="contenedor">
             <h2 class="h2b patria color--pguinda600 mb--16">Consulta por entidad federativa</h2>
 
-            <div class="card border rounded-4 p-4 p-md-5 shadow-sm bg-white" style="border-color: var(--neutro400) !important;">
+            <div class="pna-pres-panel">
 
                 <div class="reticulaGrid__12 align-items-center">
                     <!-- Col 1: Ícono representativo -->
-                    <div class="columna__12 columna__2--md d-flex justify-content-center">
-                        <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 96px; height: 96px; background-color: var(--gama100);">
+                    <div class="columna__12 columna__2--md muestra--flex justify-content-center">
+                        <div class="pna-entidad-icon" aria-hidden="true">
                             <?= sesna_render_snd_svg_icon('snd-map', 'icono--32 color--pguinda600') ?>
                         </div>
                     </div>
@@ -358,7 +367,7 @@ wp_localize_script( 'sesna-presupuestacion', 'sesnaPresupuestacion', array(
                     <!-- Col 2: Descripción -->
                     <div class="columna__12 columna__7--md">
                         <p class="b1r color--neutro700 mb--8 texto--justify">
-                            La información del Anexo Transversal 30 en materia anticorrupción por entidad federativa puede consultarse en la <strong>Dimensión de Presupuesto del Sistema de Seguimiento de la Política Nacional Anticorrupción.</strong>
+                            La información del Anexo Transversal 30 en materia anticorrupción por entidad federativa puede consultarse en la <strong class="b1sb">Dimensión de Presupuesto del Sistema de Seguimiento de la Política Nacional Anticorrupción.</strong>
                         </p>
                         <p class="b1r color--neutro600 mb--0 texto--justify">
                             Selecciona la entidad de tu interés para conocer la información disponible.
@@ -366,12 +375,14 @@ wp_localize_script( 'sesna-presupuestacion', 'sesnaPresupuestacion', array(
                     </div>
 
                     <!-- Col 3: Botón -->
-                    <div class="columna__12 columna__3--md d-flex justify-content-center justify-content-md-end">
-                        <a href="https://www.sna.org.mx/sistemas-estatales-anticorrupcion/" target="_blank" title="El enlace abre en ventana nueva" rel="noopener"
-                           class="boton__primario muestra--flex flex-row align-items-center justify-content-center gap--8 texto--centro"
-                           style="max-width: 280px; width: 100%; min-height: 72px;">
-                            <?= sesna_render_snd_svg_icon('snd-launch', 'icono--24 flex-shrink-0') ?>
-                            <span class="b1sb mb--0">Consultar información por entidad federativa</span>
+                    <div class="columna__12 columna__3--md pna-entidad-cta-wrap">
+                        <a href="https://www.sna.org.mx/sistemas-estatales-anticorrupcion/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Consultar información por entidad federativa en el Sistema de Seguimiento de la Política Nacional Anticorrupción (abre en nueva ventana)"
+                           class="boton__primario boton--wrap pna-entidad-cta">
+                            <?= sesna_render_snd_svg_icon('snd-launch', 'icono--20 flex-shrink-0') ?>
+                            Consultar información por entidad federativa
                         </a>
                     </div>
                 </div>

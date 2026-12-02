@@ -132,24 +132,48 @@
     flex-shrink: 0;
 }
 
-/* Grilla de los 10 Indicadores Nacionales (OE 1 a OE 10 — Retícula SND v1.1.0) */
+/* Grilla de los 10 Indicadores Nacionales (OE 1 a OE 10 — Retícula SND v1.0.0) */
 
 .page-indicadores-nacionales .in-oe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
     width: 100%;
 }
 
-/* Card individual de Indicador Nacional (Superficie base SND v1.1.0 + Paleta OE) */
+@media (min-width: 640px) {
+    .page-indicadores-nacionales .in-oe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .page-indicadores-nacionales .in-oe-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (min-width: 1536px) {
+    .page-indicadores-nacionales .in-oe-grid {
+        gap: 16px;
+    }
+}
+
+/* Card individual de Indicador Nacional — formato horizontal compacto (círculo # + título + chevron) */
 
 .page-indicadores-nacionales .in-oe-card {
-    background-color: var(--neutro100, #FFFFFF);
-    border: 1px solid var(--neutro400, #DDDDDD);
-    border-radius: 16px;
-    box-shadow: var(--dropLV1);
-    padding: 18px 14px;
+    background-color: var(--sesna-card-bg, var(--neutro100, #FFFFFF));
+    border: var(--sesna-card-border, 1px solid var(--neutro400, #DDDDDD));
+    border-radius: var(--sesna-card-radius, 16px);
+    box-shadow: var(--sesna-card-shadow, var(--dropLV1));
+    padding: 16px 14px;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 224px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-height: 78px;
     height: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -157,9 +181,17 @@
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
 }
 
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+    .page-indicadores-nacionales .in-oe-card {
+        padding: 14px 10px;
+        gap: 8px;
+    }
+}
+
 @media (min-width: 1536px) {
     .page-indicadores-nacionales .in-oe-card {
-        padding: 20px;
+        padding: 16px 14px;
+        gap: 12px;
     }
 }
 
@@ -173,7 +205,7 @@
 }
 
 .page-indicadores-nacionales .in-oe-card.is-active {
-    border-width: 2px;
+    box-shadow: 0 0 0 1px var(--oe-color, var(--pguinda600)), var(--dropLV2);
 }
 
 .page-indicadores-nacionales .in-oe-card:focus-visible {
@@ -181,82 +213,88 @@
     outline-offset: 2px;
 }
 
-.page-indicadores-nacionales .in-oe-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 4px;
-}
-
 .page-indicadores-nacionales .in-oe-card__num {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
     border-radius: 50%;
     background-color: var(--oe-color, var(--pguinda600));
     color: var(--neutro100, #FFFFFF);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1;
-    margin-bottom: 0;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-.page-indicadores-nacionales .in-oe-card__icon-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 8px 0 16px 0;
-}
-
-.page-indicadores-nacionales .in-oe-card__icon-circle {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background-color: var(--oe-bg, var(--pguinda100));
-    color: var(--oe-color, var(--pguinda600));
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.25s ease;
 }
 
-.page-indicadores-nacionales .in-oe-card:hover .in-oe-card__icon-circle {
-    transform: scale(1.06);
-}
-
-.page-indicadores-nacionales .in-oe-card__icon-circle .snd__icono,
-.page-indicadores-nacionales .in-oe-card__icon-circle .snd__icono path {
-    color: var(--oe-color, var(--pguinda600)) !important;
-    fill: currentColor !important;
-}
-
-.page-indicadores-nacionales .in-oe-card__footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: auto;
-    width: 100%;
-    min-height: 44px;
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+    .page-indicadores-nacionales .in-oe-card__num {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 0.875rem;
+    }
 }
 
 .page-indicadores-nacionales .in-oe-card__title {
-    width: 100%;
-    text-align: center;
-    line-height: 1.3;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    text-align: left;
+    line-height: 1.25;
     overflow-wrap: normal;
     word-break: normal;
-    color: var(--oe-color);
+    hyphens: none;
+    color: var(--oe-color, var(--pguinda600));
     font-weight: 700;
-    transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.page-indicadores-nacionales .in-oe-card:hover .in-oe-card__title {
-    color: var(--oe-color);
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+    .page-indicadores-nacionales .in-oe-card__title {
+        font-size: 0.84375rem;
+    }
+}
+
+.page-indicadores-nacionales .in-oe-card__chevron {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    background-color: var(--oe-bg, var(--pguinda100));
+    color: var(--oe-color, var(--pguinda600));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 1280px) and (max-width: 1535.98px) {
+    .page-indicadores-nacionales .in-oe-card__chevron {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+    }
+}
+
+.page-indicadores-nacionales .in-oe-card__chevron .snd__icono {
+    width: 14px;
+    height: 14px;
+    color: inherit;
+    display: block;
+}
+
+.page-indicadores-nacionales .in-oe-card:hover .in-oe-card__chevron,
+.page-indicadores-nacionales .in-oe-card:focus-visible .in-oe-card__chevron,
+.page-indicadores-nacionales .in-oe-card.is-active .in-oe-card__chevron {
+    background-color: var(--oe-color, var(--pguinda600));
+    color: var(--neutro100, #FFFFFF);
+}
+
+.page-indicadores-nacionales .in-oe-card:hover .in-oe-card__chevron {
+    transform: translateX(2px);
 }
 
 /* Tarjetas de Consulta y Descarga (Sección inferior) */
@@ -364,8 +402,8 @@
     }
 
     .page-indicadores-nacionales .in-oe-card {
-        min-height: 196px;
-        padding: 16px;
+        min-height: 76px;
+        padding: 14px 12px;
     }
 
     .page-indicadores-nacionales .in-download-card {

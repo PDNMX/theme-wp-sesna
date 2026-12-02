@@ -69,11 +69,11 @@
 /* ── Ciclo PNA — diagrama circular ─────────────────────────── */
 
 .page-pna .pna-ciclo-section {
-    background-color: var(--neutro100, #FFFFFF);
-    border: 1px solid var(--neutro400, #DDDDDD);
-    border-radius: 16px;
+    background-color: var(--sesna-card-bg, #FFFFFF);
+    border: var(--sesna-card-border, 1px solid #DDDDDD);
+    border-radius: var(--sesna-card-radius, 16px);
     padding: 40px 32px;
-    box-shadow: var(--dropLV1);
+    box-shadow: var(--sesna-card-shadow);
 }
 
 .page-pna .pna-ciclo-diagram {
@@ -133,6 +133,11 @@
     text-decoration: none;
 }
 
+.page-pna .pna-ciclo-step:focus-visible {
+    outline: 2px solid var(--step-color);
+    outline-offset: 2px;
+}
+
 .page-pna .pna-ciclo-step:hover .pna-ciclo-step__watermark,
 .page-pna .pna-ciclo-step:focus-visible .pna-ciclo-step__watermark,
 .page-pna .pna-ciclo-step:focus-within .pna-ciclo-step__watermark,
@@ -160,16 +165,23 @@
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--1:hover) .pna-ciclo-step--1 .pna-ciclo-step__watermark,
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--1:focus-visible) .pna-ciclo-step--1 .pna-ciclo-step__watermark,
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--2:hover) .pna-ciclo-step--2 .pna-ciclo-step__watermark,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--2:focus-visible) .pna-ciclo-step--2 .pna-ciclo-step__watermark,
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--3:hover) .pna-ciclo-step--3 .pna-ciclo-step__watermark,
-.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:hover) .pna-ciclo-step--4 .pna-ciclo-step__watermark {
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--3:focus-visible) .pna-ciclo-step--3 .pna-ciclo-step__watermark,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:hover) .pna-ciclo-step--4 .pna-ciclo-step__watermark,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:focus-visible) .pna-ciclo-step--4 .pna-ciclo-step__watermark {
     opacity: 0.14;
     transform: rotate(-4deg) scale(1.06);
 }
 
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--1:hover) .pna-ciclo-step--1::after,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--1:focus-visible) .pna-ciclo-step--1::after,
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--2:hover) .pna-ciclo-step--2::after,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--2:focus-visible) .pna-ciclo-step--2::after,
 .page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--3:hover) .pna-ciclo-step--3::after,
-.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:hover) .pna-ciclo-step--4::after {
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--3:focus-visible) .pna-ciclo-step--3::after,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:hover) .pna-ciclo-step--4::after,
+.page-pna .pna-ciclo-diagram:has(.pna-ciclo-overlay--4:focus-visible) .pna-ciclo-step--4::after {
     transform: translateY(-50%) scale(1.25);
 }
 
@@ -189,9 +201,17 @@
 }
 
 .page-pna .pna-ciclo-step__header,
-.page-pna .pna-ciclo-step__desc {
+.page-pna .pna-ciclo-step__desc,
+.page-pna .pna-ciclo-step__action {
     position: relative;
     z-index: 1;
+}
+
+.page-pna .pna-ciclo-step__action {
+    margin-top: auto;
+    padding-top: 12px;
+    text-align: right;
+    color: var(--step-color);
 }
 
 /* Flechita conectora hacia el diagrama circular, color a juego con cada etapa */
@@ -332,6 +352,11 @@
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.page-pna .pna-ciclo-overlay:focus-visible {
+    outline: 2px solid var(--sesna-card-focus, var(--pguinda900));
+    outline-offset: 2px;
+}
+
 .page-pna .pna-ciclo-overlay img {
     width: 78%;
     height: 78%;
@@ -396,8 +421,7 @@
 
 @media (max-width: 1249px) {
     .page-pna .pna-ciclo-section {
-        padding: 36px 20px;
-        border-radius: 20px;
+        padding: 32px 20px;
     }
 
     .page-pna .pna-ciclo-diagram {
@@ -415,15 +439,15 @@
         grid-row: auto;
     }
 
-    .page-pna .pna-ciclo-step--1 { order: 1; }
+    .page-pna .pna-ciclo-center  { order: 1; }
 
-    .page-pna .pna-ciclo-step--4 { order: 2; }
+    .page-pna .pna-ciclo-step--1 { order: 2; }
 
-    .page-pna .pna-ciclo-center  { order: 3; }
+    .page-pna .pna-ciclo-step--2 { order: 3; }
 
-    .page-pna .pna-ciclo-step--2 { order: 4; }
+    .page-pna .pna-ciclo-step--3 { order: 4; }
 
-    .page-pna .pna-ciclo-step--3 { order: 5; }
+    .page-pna .pna-ciclo-step--4 { order: 5; }
 
     .page-pna .pna-ciclo-center {
         max-width: 420px;
@@ -442,6 +466,11 @@
 }
 
 @media (max-width: 767px) {
+    .page-pna .pna-doc-card,
+    .page-pna .pna-stats-card {
+        padding: 20px;
+    }
+
     .page-pna .pna-stats-row {
         flex-direction: column;
     }
