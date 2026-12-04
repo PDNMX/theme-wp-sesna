@@ -14,15 +14,7 @@ $slider_query = new WP_Query( $slider_args );
 if ( $slider_query->have_posts() ) :
     $total_slides = $slider_query->post_count;
 ?>
-<section class="sesna-carousel-section pt--48 pb--48" aria-roledescription="carousel" aria-labelledby="sesna-carousel-heading">
-    <div class="contenedor">
-        <div class="fila justify-content-center mb--48">
-            <div class="columna__12 columna__8--md texto--centro">
-                <h2 class="h2b patria color--pguinda600 mb--8" id="sesna-carousel-heading">Destacados</h2>
-                <p class="sh1r color--neutro600 mb--0">Conoce las campañas, eventos e iniciativas prioritarias.</p>
-            </div>
-        </div>
-    </div>
+<section class="sesna-carousel-section pt--48 pb--48" aria-roledescription="carousel" aria-label="Destacados">
 
     <div id="homeCarousel" class="sesna-carousel-wrapper posicion--relativa desborde--oculto" tabindex="0">
 

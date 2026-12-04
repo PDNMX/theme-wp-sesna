@@ -19,6 +19,38 @@
     display: block;
 }
 
+.sesna-banner {
+    position: relative;
+}
+
+/* Botón "Conoce a la SESNA".
+   Móvil: debajo de la imagen (no la tapa ni altera su relación de aspecto).
+   Desde 768 px: superpuesto, centrado y anclado abajo, debajo del logo. */
+.sesna-banner__cta {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    line-height: normal;
+    background-color: #fff;
+}
+
+@media (min-width: 768px) {
+    .sesna-banner__cta {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        padding: 0 16px;
+        background-color: transparent;
+    }
+}
+
+@media (min-width: 1400px) {
+    .sesna-banner__cta {
+        bottom: 32px;
+    }
+}
+
 /* BannerSESNA.jpg: 2880×624px (ratio ~4.6:1) — dimensión GOB.mx v3
    La imagen se escala al ancho completo manteniendo su proporción nativa.
    En pantallas muy grandes se limita a la altura del archivo original. */

@@ -21,4 +21,9 @@
                class="sesna-banner__img"
                width="2880" height="624">
      </picture>
+     <div class="sesna-banner__cta">
+          <a href="<?php echo esc_url( home_url( '/que-hacemos/' ) ); ?>" class="boton__primario boton--grande boton--redondeado boton--100sm">
+               Conoce a la SESNA
+          </a>
+     </div>
 </section>
