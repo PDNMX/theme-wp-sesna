@@ -113,12 +113,6 @@ get_header();
                     <!-- Banner Inferior (Footer del card) -->
                     <div class="tx-unidad-card__footer">
                         <div class="tx-unidad-card__footer-content">
-                            <div class="tx-unidad-icon-circle tx-unidad-icon-circle--white" aria-hidden="true">
-                                <?= sesna_render_snd_svg_icon('snd-security', 'icono--24 color--pguinda600') ?>
-                            </div>
-                            <p class="b1sb color--neutro800 mb--0">
-                                Nuestro compromiso es promover la transparencia, la rendición de cuentas <br class="muestra--ninguno muestra--bloque--md">y la participación ciudadana.
-                            </p>
                         </div>
 
                         <!-- Figuras decorativas guindas de la derecha -->
