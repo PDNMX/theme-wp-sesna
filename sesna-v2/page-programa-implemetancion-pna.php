@@ -97,7 +97,7 @@ if (empty($fichero_anios)) {
                         En esta sección se presenta el Programa de Implementación de la Política Nacional Anticorrupción (PI-PNA), instrumento que traduce las prioridades de la PNA en estrategias, líneas de acción e indicadores para orientar su ejecución y seguimiento.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/implementacion.svg' ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
             </div>
@@ -219,7 +219,7 @@ if (empty($fichero_anios)) {
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num"><?php echo $n; ?></span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title"><?php echo esc_html($e['titulo']); ?></p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -300,7 +300,7 @@ if (empty($fichero_anios)) {
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num"><?php echo $n; ?></span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title"><?php echo esc_html($e['titulo']); ?></p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -405,7 +405,7 @@ if (empty($fichero_anios)) {
                             <h3 class="pna-impl-doc-title sh1b mb--0"><?php echo esc_html($col['titulo']); ?></h3>
                         </div>
                         <!-- Documentos -->
-                        <div class="muestra--flex flex-direction-column gap--4 flex-grow-1">
+                        <div class="muestra--flex flex-direction-column gap--4 flex-grow">
                             <?php foreach ($col['docs'] as $doc) :
                                 $url = sesna_get_media_attachment_url($doc['file'], $doc['path']);
                             ?>
@@ -419,7 +419,7 @@ if (empty($fichero_anios)) {
                                         <span class="b1sb color--neutro800 dblock mb--4"><?php echo esc_html($doc['label']); ?></span>
                                         <span class="sdr color--neutro600 mb--0"><?php echo esc_html($doc['nota']); ?></span>
                                     </span>
-                                    <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
+                                    <span class="muestra--flex align-items-center gap--4 flex-none">
                                         <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
                                         <span class="sh1b color--pguinda600 mb--0">PDF</span>
                                     </span>
@@ -430,7 +430,7 @@ if (empty($fichero_anios)) {
                                         <span class="b1sb color--neutro500 dblock mb--4"><?php echo esc_html($doc['label']); ?></span>
                                         <span class="sdr color--neutro500 mb--0"><?php echo esc_html($doc['nota']); ?></span>
                                     </span>
-                                    <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
+                                    <span class="muestra--flex align-items-center gap--4 flex-none">
                                         <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--neutro500') ?>
                                         <span class="sh1b color--neutro500 mb--0">PDF</span>
                                     </span>

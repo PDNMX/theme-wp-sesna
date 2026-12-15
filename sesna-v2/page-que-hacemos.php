@@ -21,7 +21,7 @@ get_header();
                         Somos el órgano técnico de apoyo del Sistema Nacional Anticorrupción encargado de generar insumos técnicos especializados, desarrollar herramientas estratégicas, coordinar esfuerzos institucionales y contribuir al fortalecimiento de las políticas públicas para prevenir y combatir la corrupción en México.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end posicion--relativa">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end posicion--relativa">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/heroes_section/logo-sesna.svg' ); ?>"
                          alt="Secretaría Ejecutiva del Sistema Nacional Anticorrupción"
                          class="sesna-hero__img qh-hero__logo"

@@ -118,7 +118,7 @@
                     // quepan 2 lado a lado (spread) en pantallas de escritorio;
                     // si no caben (pantallas angostas/móvil), usa 1 sola página.
                     var singleW = Math.round(stageH / contentRatio);
-                    var isMobileViewport = window.innerWidth < 768;
+                    var isMobileViewport = window.innerWidth < 640;
                     var spreads = !isMobileViewport && (singleW * 2 <= stageW);
                     var contentPage;
 

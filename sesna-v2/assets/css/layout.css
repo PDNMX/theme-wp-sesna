@@ -286,7 +286,7 @@ html.sesna-highlight a:visited {
 
 #accessibility ul.accesibility #progressAccess {
     display: flex !important;
-    gap: 5px !important;
+    gap: 4px !important;
     align-items: flex-end !important;
     width: auto !important;
     height: auto !important;
@@ -698,40 +698,38 @@ snd-header {
     pointer-events: none;
 }
 
-/* Retícula del subheader: 1440px máximo, padding responsivo */
+/* Retícula del subheader alineada 1:1 con .contenedor de snd-guinda.css
+   (16px base → 24px en md 640px → 56px en lg 1024px → 1416px sin padding en xl 1536px) */
 
-.subheader__contenedor,
-.sesna-subheader__inner {
-    width: 100% !important;
-    max-width: 1440px !important;
-    height: 100% !important;
-    margin-inline: auto !important;
-    padding-inline: 56px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    position: relative !important;
-    box-sizing: border-box !important;
+.sesna-subheader .sesna-subheader__inner {
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-sizing: border-box;
 }
 
-@media (min-width: 1024px) and (max-width: 1279.98px) {
-    .subheader__contenedor,
-    .sesna-subheader__inner {
-        padding-inline: 32px !important;
+@media (min-width: 640px) {
+    .sesna-subheader .sesna-subheader__inner {
+        padding-inline: 24px;
     }
 }
 
-@media (min-width: 768px) and (max-width: 1023.98px) {
-    .subheader__contenedor,
-    .sesna-subheader__inner {
-        padding-inline: 20px !important;
+@media (min-width: 1024px) {
+    .sesna-subheader .sesna-subheader__inner {
+        padding-inline: 56px;
     }
 }
 
-@media (max-width: 767.9px) {
-    .subheader__contenedor,
-    .sesna-subheader__inner {
-        padding-inline: 16px !important;
+@media (min-width: 1536px) {
+    .sesna-subheader .sesna-subheader__inner {
+        max-width: 1416px;
+        padding-inline: 0;
     }
 }
 
@@ -1008,6 +1006,10 @@ snd-header {
    ============================================================ */
 
 @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .sesna-subheader .sesna-nav__list {
+        column-gap: clamp(8px, 0.9vw, 12px);
+    }
+
     .sesna-subheader .sesna-nav__list > .navHeader__li > .navHeader__a,
     .sesna-subheader .sesna-nav__list > .navHeader__li > details.navHeader__details > summary.navHeader__a,
     .sesna-subheader .sesna-nav__list > .navHeader__li > .navHeader__a:visited,
@@ -1030,6 +1032,10 @@ snd-header {
        y el submenú desplegable (position:absolute) quedaba invisible en tableta. */
     .sesna-subheader nav.sesna-nav {
         overflow: visible !important;
+    }
+
+    .sesna-subheader .sesna-nav__list {
+        column-gap: clamp(4px, 0.8vw, 8px);
     }
 
     .sesna-subheader .sesna-nav__list > .navHeader__li > .navHeader__a,
@@ -1178,14 +1184,12 @@ snd-header {
 
     /* Subheader móvil: contenedor en barra horizontal con menú a la izquierda y accesibilidad a la derecha */
 
-    .sesna-subheader .subheader__contenedor,
     .sesna-subheader .sesna-subheader__inner {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding-inline: 16px !important;
-        height: 100% !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
     }
 
     .sesna-subheader #sesna-nav-details {

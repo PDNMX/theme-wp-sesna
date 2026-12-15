@@ -22,13 +22,13 @@ get_header();
     <!-- ── Hero ──────────────────────────────────────────────── -->
     <section class="sesna-page-hero">
         <div class="contenedor">
-            <div class="reticulaGrid__12 align-items-start g-4">
+            <div class="reticulaGrid__12 align-items-start gap--24">
 
                 <!-- Izquierda: texto -->
                 <div class="columna__12 columna__8--md columna__6--lg position-relative z-1">
-                    <span class="vp-hero__badge mb-2 fw-bold">Herramienta Especializada</span>
+                    <span class="vp-hero__badge mb--8 fw-bold">Herramienta Especializada</span>
                     <h1 class="h1b patria color--pguinda900">Generador de muestras aleatorio</h1>
-                    <p class="vp-hero__subtitle mb-3">Verificación patrimonial</p>
+                    <p class="vp-hero__subtitle mb--16">Verificación patrimonial</p>
                     <div class="hero-separator"></div>
                     <p class="sh1r">Herramienta para apoyar ejercicios de verificación patrimonial mediante la generación automatizada de muestras, con base en criterios técnicos y parámetros normativos.</p>
                 </div>
@@ -48,11 +48,11 @@ get_header();
     </section>
 
     <!-- ── Funcionalidades principales ───────────────────────── -->
-    <section class="vp-funcionalidades py-4">
+    <section class="vp-funcionalidades py--24">
         <div class="contenedor">
             <div class="vp-func-box">
 
-            <h2 class="text-center h2b patria vp-func-box__title mb-4">
+            <h2 class="text-center h2b patria vp-func-box__title mb--24">
                 Funcionalidades principales
             </h2>
 
@@ -95,7 +95,7 @@ get_header();
             </div>
 
             <!-- CTA -->
-            <div class="text-center mt-5 pt-2">
+            <div class="text-center mt--48 pt--8">
                 <a href="#" class="boton__primario boton--grande" target="_blank" title="El enlace abre en ventana nueva" rel="noopener">
                     <?= sesna_render_snd_svg_icon('snd-screen', 'icono--20') ?>
                     Acceder a la herramienta
@@ -108,16 +108,16 @@ get_header();
     </section>
 
     <!-- ── Recursos metodológicos ─────────────────────────────── -->
-    <section class="cp-recursos py-4 pb-5">
+    <section class="cp-recursos py--24 pb--48">
         <div class="contenedor">
 
-            <div class="cp-recursos__header mb-4">
-                <div class="d-flex align-items-center gap-3">
+            <div class="cp-recursos__header mb--24">
+                <div class="reticulaFlex align-items-center gap--16">
                     <div class="cp-recursos__icono-box">
                         <?= sesna_render_snd_svg_icon('snd-folder', 'icono--24') ?>
                     </div>
                     <div>
-                        <h2 class="cp-recursos__titulo h2b patria mb-0">Recursos metodológicos</h2>
+                        <h2 class="cp-recursos__titulo h2b patria mb--0">Recursos metodológicos</h2>
                         <div class="cp-recursos__linea"></div>
                     </div>
                 </div>
@@ -202,7 +202,7 @@ get_header();
     </section>
 
     <!-- ── Nota informativa ──────────────────────────────────── -->
-    <div class="cp-nota pb-5">
+    <div class="cp-nota pb--48">
         <div class="contenedor">
             <div class="cp-nota__inner fondo--azul100">
                 <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 cp-nota__icono color--azul500') ?>

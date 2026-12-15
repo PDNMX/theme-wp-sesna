@@ -69,7 +69,7 @@ $af_cards = array(
                         Consulta información institucional relacionada con la planeación, estados financieros, adquisiciones, contrataciones y gestión documental de la SESNA.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end posicion--relativa">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end posicion--relativa">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/heroes_section/' . rawurlencode( 'logo_admin_finanzas.png' ) ); ?>"
                          alt="Administración y Finanzas"
                          class="sesna-hero__img"

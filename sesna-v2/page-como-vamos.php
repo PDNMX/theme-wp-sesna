@@ -6,7 +6,7 @@ get_header();
       COMITE COORDINADOR
       -->
 
-      <div class="contenedor--fluido comovamoscontainer" id="comite_coordinador">
+      <div class="comovamoscontainer" id="comite_coordinador">
         <div class="contenedor">
           <div class="reticulaGrid__12">
             <div class="columna__12 texto--centro">
@@ -17,46 +17,46 @@ get_header();
 
 
           <div class="reticulaGrid__12">
-           <div class="columna__6 columna__3--xl mb-4">
+           <div class="columna__6 columna__3--xl mb--24">
               <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_sesiones') ?></h3>
-                    <h4 class="my-0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
                   </div>
                 </div>
               </div>
             </div>
 
 
-            <div class="columna__6 columna__3--xl mb-4">
+            <div class="columna__6 columna__3--xl mb--24">
               <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"> <?= get_option('options_comite_acuerdos') ?></h3>
-                    <h4 class="my-0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="columna__6 columna__3--xl mb-4">
+            <div class="columna__6 columna__3--xl mb--24">
               <div class="card-deck text-center">
-                <div style="cursor: pointer;" class="card mb-4 shadow-sm" data-modal-target="#modal-recomendaciones">
+                <div style="cursor: pointer;" class="card mb--24 shadow-sm" data-modal-target="#modal-recomendaciones">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_recomendaciones') ?></h3>
-                    <h4 class="my-0 font-weight-bold">RECOMENDACIONES</h4>
+                    <h4 class="m--0 font-weight-bold">RECOMENDACIONES</h4>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="columna__6 columna__3--xl mb-4">
+            <div class="columna__6 columna__3--xl mb--24">
               <div class="card-deck text-center">
-                <div style="cursor: pointer;" class="card mb-4 shadow-sm" data-modal-target="#modal-exhortos">
+                <div style="cursor: pointer;" class="card mb--24 shadow-sm" data-modal-target="#modal-exhortos">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_exhortos') ?></h3>
-                    <h4 class="my-0 font-weight-bold">EXHORTOS</h4>
+                    <h4 class="m--0 font-weight-bold">EXHORTOS</h4>
                   </div>
                 </div>
               </div>
@@ -70,9 +70,9 @@ get_header();
         <div class="reticulaGrid__12 fechas" >
           <div class="columna__12 columna__6--sm columna__4--lg"></div>
           <div class="columna__12 columna__6--sm columna__3--lg"><p>FILTRAR POR FECHA:</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio" width="150"  /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio" class="ancho--100" /></div>
           <div class="columna__12 columna__6--sm columna__1--lg"><p>AL</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal" width="150" /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal" class="ancho--100" /></div>
         </div>
 
         <div class="reticulaGrid__12 titulosFilas">
@@ -98,7 +98,7 @@ get_header();
           COMISION EJECUTIVA
 
       -->
-    <div class="contenedor--fluido comovamoscontainer" id="comision_ejecutiva">
+    <div class="comovamoscontainer" id="comision_ejecutiva">
         <div class="contenedor">
             <div class="reticulaGrid__12">
             <div class="columna__12 texto--centro">
@@ -111,10 +111,10 @@ get_header();
             <div class="reticulaGrid__12">
             <div class="columna__6">
                 <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comision_sesiones') ?></h3>
-                    <h4 class="my-0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
                     </div>
                 </div>
                 </div>
@@ -123,25 +123,14 @@ get_header();
 
             <div class="columna__6">
                 <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"> <?= get_option('options_comision_acuerdos') ?></h3>
-                    <h4 class="my-0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
                     </div>
                 </div>
                 </div>
             </div>
-
-            <!-- <div class="col-xl-4 col-lg-4 col-md-12 ">
-                <div class="card-deck text-center">
-                  <div class="card mb-4 shadow-sm">
-                    <div class="card-body">
-                      <h3 class="card-title pricing-card-title"><?= get_option('options_comision_exhortos') ?></h3>
-                      <h4 class="my-0 font-weight-bold">EXHORTOS</h4>
-                    </div>
-                  </div>
-              </div>
-            </div> -->
             </div>
         </div>
     </div>
@@ -152,9 +141,9 @@ get_header();
         <div class="reticulaGrid__12 fechas" >
           <div class="columna__12 columna__6--sm columna__4--lg"></div>
           <div class="columna__12 columna__6--sm columna__3--lg"><p>FILTRAR POR FECHA:</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio2" width="150"  /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio2" class="ancho--100" /></div>
           <div class="columna__12 columna__6--sm columna__1--lg"><p>AL</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal2" width="150" /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal2" class="ancho--100" /></div>
         </div>
 
         <div class="reticulaGrid__12 titulosFilas">
@@ -177,7 +166,7 @@ get_header();
       Órgano de Gobierno
       -->
 
-      <div class="contenedor--fluido comovamoscontainer" id="organo_gobierno">
+      <div class="comovamoscontainer" id="organo_gobierno">
         <div class="contenedor">
             <div class="reticulaGrid__12">
             <div class="columna__12 texto--centro">
@@ -190,10 +179,10 @@ get_header();
             <div class="reticulaGrid__12">
             <div class="columna__6">
                 <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_organo_gobierno_sesiones') ?></h3>
-                    <h4 class="my-0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
                     </div>
                 </div>
                 </div>
@@ -202,10 +191,10 @@ get_header();
 
             <div class="columna__6">
                 <div class="card-deck text-center">
-                <div class="card mb-4 shadow-sm">
+                <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_organo_gobierno_acuerdos') ?></h3>
-                    <h4 class="my-0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
                     </div>
                 </div>
                 </div>
@@ -221,9 +210,9 @@ get_header();
         <div class="reticulaGrid__12 fechas" >
           <div class="columna__12 columna__6--sm columna__4--lg"></div>
           <div class="columna__12 columna__6--sm columna__3--lg"><p>FILTRAR POR FECHA:</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio3" width="150"  /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerInicio3" class="ancho--100" /></div>
           <div class="columna__12 columna__6--sm columna__1--lg"><p>AL</p></div>
-          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal3" width="150" /></div>
+          <div class="columna__12 columna__6--sm columna__2--lg"><input id="datepickerFinal3" class="ancho--100" /></div>
         </div>
 
         <div class="reticulaGrid__12 titulosFilas">
@@ -246,13 +235,13 @@ get_header();
 <div class="modal snd-modal" id="modal-recomendaciones" tabindex="-1" role="dialog" aria-labelledby="modalRecomendacionesTitle" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content" style="background-color: #fff">
-         <div class="modal-header d-flex align-items-center justify-content-between p-3 border-bottom">
-            <h5 id="modalRecomendacionesTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m-0">RECOMENDACIONES</h5>
-            <button type="button" class="boton__fantasma p-2 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
+         <div class="modal-header muestra--flex align-items-center justify-content-space-between p--16 border-bottom">
+            <h5 id="modalRecomendacionesTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m--0">RECOMENDACIONES</h5>
+            <button type="button" class="boton__fantasma p--8 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
                <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
             </button>
          </div>
-         <div class="modal-body p-4" style="text-align: left;">
+         <div class="modal-body p--24" style="text-align: left;">
 			 <h6><a rel="noopener" target="_blank" title="El enlace abre en ventana nueva" href="/wp-content/uploads/2021/06/1.-recomen-jueces-y-magistrados.pdf" class="linkRecomendacionesExhortos">1.- Recomendación No Vinculante a las legislaturas de los estados, relacionada con la selección de jueces y magistrados (Informe Anual 2017)</a></h6>
 			 <br>
 			 <h6><a rel="noopener" target="_blank" title="El enlace abre en ventana nueva" href="/wp-content/uploads/2021/08/2Recomen_Sist_locales_fiscalizacion.pdf" class="linkRecomendacionesExhortos">2.- Recomendación No Vinculante a los Congresos de las entidades federativas, para que se realicen las reformas legales conducentes para funcionamiento de los Sistemas Locales Anticorrupción (Informe Anual 2020)</a></h6>
@@ -269,13 +258,13 @@ get_header();
 <div class="modal snd-modal" id="modal-exhortos" tabindex="-1" role="dialog" aria-labelledby="modalExhortosTitle" aria-hidden="true">
    <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content" style="background-color: #fff">
-         <div class="modal-header d-flex align-items-center justify-content-between p-3 border-bottom">
-            <h5 id="modalExhortosTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m-0">EXHORTOS</h5>
-            <button type="button" class="boton__fantasma p-2 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
+         <div class="modal-header muestra--flex align-items-center justify-content-space-between p--16 border-bottom">
+            <h5 id="modalExhortosTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m--0">EXHORTOS</h5>
+            <button type="button" class="boton__fantasma p--8 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
                <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
             </button>
          </div>
-         <div class="modal-body p-4" style="text-align: left;">
+         <div class="modal-body p--24" style="text-align: left;">
             <h6>
 				<a rel="noopener" target="_blank" title="El enlace abre en ventana nueva" href="/wp-content/uploads/2021/06/1.-Exhorto-Caso-Odebrecht.pdf" class="linkRecomendacionesExhortos">1.- Exhorto del caso Odebretch</a>
 			 </h6>

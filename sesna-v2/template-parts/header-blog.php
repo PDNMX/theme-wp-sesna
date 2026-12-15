@@ -30,8 +30,8 @@
 ?>
 
 <div class="blogHeaderContainer">
-    <div class="d-flex justify-content-center align-items-center">
-        <div class="p-2">
+    <div class="muestra--flex justify-content-center align-items-center">
+        <div class="p--8">
         <h1 class="sentence h1b patria">SESNA <b>INFORMA</b></h1>
         <p><b>Documentos, estudios,</b><br>datos y noticias</p>
         </div>
@@ -44,7 +44,7 @@
         <p class="tituloEtiquetas">Visualiza las notas más recientes o selecciona la categoría de tu preferencia:</p>
 
 
-        <div class="d-flex flex-wrap justify-content-center align-content-center etiquetasContainer">
+        <div class="muestra--flex flex-wrap-wrap justify-content-center align-content-center etiquetasContainer">
 
 
             <?php 
@@ -64,9 +64,9 @@
 
             <?php for( $i = 0; $i < 8 ;$i++ ): $cat = $cats[$i]; ?>
                 <?php if( in_array($cat->slug, $categoria_array) ):?>
-                    <div class="p-2 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= implode(',', array_diff($categoria_array, array($cat->slug)) ) ?>" data-cat="<?= $cat->slug ?>"><span class="active"><?= $cat->name . ' ('.$cat->count.')'?></span></a></div>
+                    <div class="p--8 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= implode(',', array_diff($categoria_array, array($cat->slug)) ) ?>" data-cat="<?= $cat->slug ?>"><span class="active"><?= $cat->name . ' ('.$cat->count.')'?></span></a></div>
                 <?php else: ?>
-                    <div class="p-2 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= $categoria.$cat->slug ?>" data-cat="<?= $cat->slug ?>"><span class=""><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
+                    <div class="p--8 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= $categoria.$cat->slug ?>" data-cat="<?= $cat->slug ?>"><span class=""><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
                 <?php endif; ?>
             <?php endfor; ?>
 
@@ -75,16 +75,16 @@
         </div>
 
         <div class="muestra--ninguno" id="collapseExample">
-            <div class="d-flex flex-wrap justify-content-center align-content-center etiquetasContainer">
+            <div class="muestra--flex flex-wrap-wrap justify-content-center align-content-center etiquetasContainer">
 
                 
 
                 <?php for( $i = 8; $i < sizeof($cats);$i++ ): $cat = $cats[$i]; ?> 
 
                     <?php if( in_array($cat->slug, $categoria_array) ):?>
-                        <div class="p-2 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= implode(',', array_diff($categoria_array, array($cat->slug)) ) ?>" data-cat="<?= $cat->slug ?>"><span class="active"><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
+                        <div class="p--8 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= implode(',', array_diff($categoria_array, array($cat->slug)) ) ?>" data-cat="<?= $cat->slug ?>"><span class="active"><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
                     <?php else: ?>
-                        <div class="p-2 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= $categoria.$cat->slug ?>" data-cat="<?= $cat->slug ?>"><span class=""><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
+                        <div class="p--8 blog-category"><a href="<?php bloginfo('url')?>/informacion?categoria=<?= $categoria.$cat->slug ?>" data-cat="<?= $cat->slug ?>"><span class=""><?= $cat->name . ' ('.$cat->count.')' ?></span></a></div>
                     <?php endif; ?>
 
                     

@@ -136,7 +136,7 @@ $acciones_programas = [
                                         <?php echo esc_html( $prog['desc'] ); ?>
                                     </p>
 
-                                    <div class="mt--auto texto--derecha ancho--100 d-flex justify-content-end">
+                                    <div class="mt--auto texto--derecha ancho--100 muestra--flex justify-content-flex-end">
                                         <span class="sh1b color--pguinda600">
                                             Conoce más
                                         </span>

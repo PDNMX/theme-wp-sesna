@@ -37,21 +37,21 @@ get_header();
           <div class="columna__12 columna__4--md">
             <img src="<?php the_field('imagen', get_field('titular')->ID ) ?>"/>
             <?php if( !empty( get_field('twitter', get_field('titular')->ID ) ) ): ?>
-              <div class="d-flex">
-                <div class="p-2">
+              <div class="muestra--flex">
+                <div class="p--8">
                 <?= sesna_render_snd_svg_icon('snd-logo--x', 'icono--16') ?>
                 </div>
-                <div class="p-2">
+                <div class="p--8">
                   <a rel="noopener" href="http://twitter.com/<?php the_field('twitter', get_field('titular')->ID ) ?>" target="_blank"><?php the_field('twitter', get_field('titular')->ID ) ?></a>
                 </div>
               </div>
             <?php endif; ?>
             <?php if( !empty( get_field('correo', get_field('titular')->ID ) ) ): ?>
-              <div class="d-flex">
-                <div class="p-2">
+              <div class="muestra--flex">
+                <div class="p--8">
                   <?= sesna_render_snd_svg_icon('snd-email', 'icono--16') ?>
                 </div>
-                <div class="p-2">
+                <div class="p--8">
                   <a rel="noopener" href="mailto:<?php the_field('correo', get_field('titular')->ID ) ?>" target="_blank"><?php the_field('correo', get_field('titular')->ID ) ?></a>
                 </div>
               </div>
@@ -95,8 +95,8 @@ get_header();
               <a href="conocenos_direccion_general_asuntos_juridicos.html"><li class="list-group-item">6</li></a>
               <a href="conocenos_unidad_transparencia.html"><li class="list-group-item">7</li></a>
             </ul>
-            <div class="d-flex justify-content-center" style="margin:50px 0 0 0;">
-              <div class="p-2">
+            <div class="muestra--flex justify-content-center" style="margin:50px 0 0 0;">
+              <div class="p--8">
                 <img class="funcionarioThumb" src="<?php the_field('imagen', get_field('titular')->ID ) ?>"/>
               </div>
             </div>
@@ -106,7 +106,7 @@ get_header();
         <div class="contenedor muestra--ninguno muestra--bloque--md">
 
 
-            <div class="d-flex justify-content-center flex-wrap">
+            <div class="muestra--flex justify-content-center flex-wrap-wrap">
 
 
             <?php
@@ -123,7 +123,7 @@ get_header();
                  <?php if( get_the_ID() == $item->object_id ): ?>                
 
 
-                    <div class="p-2 active"> 
+                    <div class="p--8 active"> 
                         <div class="circleContainer">
                             <div class="iconContainer">
                                 <img class="funcionarioThumb" src="<?php the_field('imagen', get_field('titular')->ID ) ?>"/>
@@ -133,11 +133,11 @@ get_header();
 
                 <?php else: ?>
 
-                    <div class="p-2">
+                    <div class="p--8">
                         <a href="<?= $item->url ?>">
                             <div class="circleContainer">
-                                <div class="d-flex align-self-center justify-content-center iconContainer">
-                                <div class="p-2">
+                                <div class="muestra--flex align-self-center justify-content-center iconContainer">
+                                <div class="p--8">
                                     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 21 29" xml:space="preserve">
                                     <path id="Shape_40_copy_7" class="st0" d="M6.2,1.6h8.7v5.1c0,3.2-2.6,5.9-5.8,5.9c0,0,0,0,0,0H6.1L6.2,1.6L6.2,1.6z M19.4,27.4H1.6
                                     v-3.1c-0.1-4.9,3.9-9,8.8-9s9,3.9,9,8.8c0,0.1,0,0.1,0,0.2V27.4z M11,13.8c3.2-0.9,5.4-3.8,5.4-7.2V0H4.6v14.1h3.5
@@ -167,21 +167,21 @@ get_header();
             <h2 class="tituloPerfil"><?php echo get_the_title( get_field('titular')->ID ) ?></h2>
             <h3 class="cargoPerfil"><?php the_field('puesto', get_field('titular')->ID ) ?></h3>
             <?php if( !empty( get_field('twitter', get_field('titular')->ID ) ) ): ?>
-              <div class="d-flex">
-                <div class="p-2">
+              <div class="muestra--flex">
+                <div class="p--8">
                 <?= sesna_render_snd_svg_icon('snd-logo--x', 'icono--16') ?>
                 </div>
-                <div class="p-2">
+                <div class="p--8">
                   <a rel="noopener" href="http://twitter.com/<?php the_field('twitter', get_field('titular')->ID ) ?>" target="_blank"><?php the_field('twitter', get_field('titular')->ID ) ?></a>
                 </div>
               </div>
             <?php endif; ?>
             <?php if( !empty( get_field('correo', get_field('titular')->ID ) ) ): ?>
-              <div class="d-flex">
-                <div class="p-2">
+              <div class="muestra--flex">
+                <div class="p--8">
                   <?= sesna_render_snd_svg_icon('snd-email', 'icono--16') ?>
                 </div>
-                <div class="p-2">
+                <div class="p--8">
                   <a rel="noopener" href="mailto:<?php the_field('correo', get_field('titular')->ID ) ?>" target="_blank"><?php the_field('correo', get_field('titular')->ID ) ?></a>
                 </div>
               </div>
@@ -214,25 +214,25 @@ get_header();
       <img src="<?php bloginfo('stylesheet_directory') ?>/img/conocenos/ellipse_frase_conocenos.png" class="ellipse_izq"/>
       <img src="<?php bloginfo('stylesheet_directory') ?>/img/transparencia/tx2.png" class="tx2"/>
       <div class="contenedor">
-        <div class="d-flex align-items-center justify-content-center">
-          <div class="p-2 flex-fill muestra--ninguno muestra--bloque--sm">
+        <div class="muestra--flex align-items-center justify-content-center">
+          <div class="p--8 flex-grow muestra--ninguno muestra--bloque--sm">
             <p class="comilla">"</p>
           </div>
 
-          <div class="p-2 flex-fill">
+          <div class="p--8 flex-grow">
             <p class="frase">
               <?php the_field('slogan', false, false) ?>
             </p>
           </div>
 
-          <div class="p-2 flex-fill muestra--ninguno muestra--bloque--sm">
+          <div class="p--8 flex-grow muestra--ninguno muestra--bloque--sm">
             <p class="comilla2">"</p>
           </div>
         </div>
 
         <?php if( !empty( get_field('slogan_sub') ) ): ?>
-        <div class="d-flex justify-content-center">
-          <div class="p-2">
+        <div class="muestra--flex justify-content-center">
+          <div class="p--8">
             <p class="autor"><?php the_field('slogan_sub') ?></p>
           </div>
         </div>
@@ -269,8 +269,8 @@ get_header();
                 <div class="reticulaGrid__12">
                   <div class="columna__12 columna__3--lg">
                     <div class="circleContainer">
-                      <div class="d-flex align-self-center justify-content-center iconContainer">
-                        <div class="p-2">
+                      <div class="muestra--flex align-self-center justify-content-center iconContainer">
+                        <div class="p--8">
                             <?php the_sub_field('icono'); ?>
                         </div>
                       </div><!--  ICON CONTAINER  -->
@@ -319,15 +319,15 @@ get_header();
 
               <div class="columna__12 columna__6--md">
                 <div class="perfilContainer">
-                  <div class="contenedor">
+                  <div>
                     <div class="reticulaGrid__12">
                       <div class="columna__12 columna__3--lg">
 
                         <?php if( empty( get_field('imagen', get_sub_field('funcionario')->ID ) ) ): ?>
                         
                         <div class="circleContainer">
-                                <div class="d-flex align-self-center justify-content-center iconContainer iconContainer2">
-                                <div class="p-2">
+                                <div class="muestra--flex align-self-center justify-content-center iconContainer iconContainer2">
+                                <div class="p--8">
                                     <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 21 29" xml:space="preserve">
                                     <path id="Shape_40_copy_7" class="st0" d="M6.2,1.6h8.7v5.1c0,3.2-2.6,5.9-5.8,5.9c0,0,0,0,0,0H6.1L6.2,1.6L6.2,1.6z M19.4,27.4H1.6
                                     v-3.1c-0.1-4.9,3.9-9,8.8-9s9,3.9,9,8.8c0,0.1,0,0.1,0,0.2V27.4z M11,13.8c3.2-0.9,5.4-3.8,5.4-7.2V0H4.6v14.1h3.5
@@ -346,36 +346,36 @@ get_header();
                         <p class="cargoFuncionario"><?php the_field('puesto', get_sub_field('funcionario')->ID ) ?></p>
 
                         <?php if( !empty( get_field('twitter', get_sub_field('funcionario')->ID ) ) ): ?>
-                        <div class="d-flex">
-                          <div class="p-2 grayLink">
+                        <div class="muestra--flex">
+                          <div class="p--8 grayLink">
                             <?= sesna_render_snd_svg_icon('snd-logo--x', 'icono--16') ?>
                           </div>
-                          <div class="p-2 grayLink">
+                          <div class="p--8 grayLink">
                             <a rel="noopener" href="http//twiiter.com/<?php the_field('twitter', get_sub_field('funcionario')->ID ) ?>" target="_blank"><?php the_field('twitter', get_sub_field('funcionario')->ID ) ?></a>
                           </div>
                         </div>
                         <?php endif; ?>
 
                         <?php if( !empty( get_field('correo', get_sub_field('funcionario')->ID ) ) ): ?>
-                        <div class="d-flex">
-                          <div class="p-2 grayLink">
+                        <div class="muestra--flex">
+                          <div class="p--8 grayLink">
                             <?= sesna_render_snd_svg_icon('snd-email', 'icono--16') ?>
                           </div>
-                          <div class="p-2 grayLink">
+                          <div class="p--8 grayLink">
                             <a rel="noopener" href="mailto:<?php the_field('correo', get_sub_field('funcionario')->ID ) ?>" target="_blank"><?php the_field('correo', get_sub_field('funcionario')->ID ) ?></a>
                           </div>
                         </div>
                         <?php endif; ?>
 
                         <?php if( !empty( get_field('declaracion', get_sub_field('funcionario')->ID )  ) ): ?>
-                          <div class="d-flex">
-                            <div class="p-2 redLink">
+                          <div class="muestra--flex">
+                            <div class="p--8 redLink">
                               <?= sesna_render_snd_svg_icon('snd-launch', 'icono--16') ?>
                             </div>
 
                             
 
-                              <div class="p-2 redLink">
+                              <div class="p--8 redLink">
                                 <a rel="noopener" href="<?php the_field('declaracion', get_sub_field('funcionario')->ID ) ?>" target="_blank">Ver declaración</a>
                               </div>
 

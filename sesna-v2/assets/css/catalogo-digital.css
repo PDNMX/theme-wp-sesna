@@ -150,7 +150,7 @@
 }
 
 /* ── Adaptación Responsiva Móvil (< 768px) ─────────────────── */
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     #modal-catalogo .cd-flipbook-dialog {
         max-width: 100% !important;
         width: 100% !important;

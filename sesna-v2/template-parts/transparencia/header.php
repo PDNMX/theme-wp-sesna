@@ -13,7 +13,7 @@
       <p class="dependencia"><?php the_title_transparencia(); ?></p>
       <p class="subtitulo"><?php if ( function_exists('the_field') ) { the_field('subtitulo'); } ?></p>
 
-      <!-- Menú de navegación horizontal Transparencia — SND Sección 3.5: .fila y .columna__auto.flex-grow -->
+      <!-- Menú de navegación horizontal Transparencia — SND v1.0.0: .fila y .flex-grow -->
       <div class="fila justify-content-center">
         
       <?php
@@ -25,11 +25,11 @@
 
         ?>
 
-            <div class="columna__auto flex-grow <?= (get_the_ID() == $item->object_id)?'active':'' ?>" style="padding-left:0px; padding-right: 0px">
+            <div class="flex-grow <?= (get_the_ID() == $item->object_id)?'active':'' ?>">
                 <a href="<?= $item->url ?>" target="<?= $item->target ?>" class="muestra--bloque col-100 h-100 text-decoration-none text-dark">
                 <div class="circleContainer">
                     <div class="reticulaFlex align-self-center justify-content-center iconContainer">
-                        <div class="p-2">
+                        <div class="p--8">
                         
                             <?php if ( function_exists('the_field') ) { the_field('icono', $item); } ?>
                         </div>

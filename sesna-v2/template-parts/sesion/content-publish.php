@@ -76,13 +76,13 @@
         <div class="modal tx-pdf-modal snd-modal" id="modal-video_<?php the_ID(); ?>" tabindex="-1" role="dialog" aria-labelledby="modal-video-label-<?php the_ID(); ?>">
             <div class="modal-dialog" role="document" style="max-width: 900px !important; margin: 5vh auto !important;">
                 <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-                    <div class="modal-header bg-white border-0 py-4 px-4 position-relative d-flex align-items-center justify-content-between">
-                        <h5 class="modal-title h5b patria mb-0" id="modal-video-label-<?php the_ID(); ?>" style="color: var(--color-burgundi);">SESIÓN <?php the_field('tipo_sesion') ?> <?php the_field('numero_sesion') ?></h5>
-                        <button type="button" class="boton__fantasma p-2 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
+                    <div class="modal-header bg-white border-0 py--24 px--24 position-relative muestra--flex align-items-center justify-content-space-between">
+                        <h5 class="modal-title h5b patria mb--0" id="modal-video-label-<?php the_ID(); ?>" style="color: var(--color-burgundi);">SESIÓN <?php the_field('tipo_sesion') ?> <?php the_field('numero_sesion') ?></h5>
+                        <button type="button" class="boton__fantasma p--8 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
                             <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
                         </button>
                     </div>
-                    <div class="modal-body p-0 bg-dark position-relative" style="height: 65vh; min-height: 400px;">
+                    <div class="modal-body p--0 bg-dark position-relative" style="height: 65vh; min-height: 400px;">
                         <div class="modal-video h-100">
                             <div class="embed-responsive embed-responsive-16by9 h-100">
 

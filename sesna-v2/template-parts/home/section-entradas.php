@@ -153,7 +153,7 @@ $sna_meses = [
                                 aria-expanded="<?php echo $sna_extra_expanded ? 'true' : 'false'; ?>"
                                 aria-controls="sna-entradas-tabs">
                             <span id="sna-entradas-toggle-cats-text"><?php echo $sna_extra_expanded ? 'Ver menos categorías' : 'Ver todas las categorías'; ?></span>
-                            <span id="sna-entradas-toggle-cats-icon" class="d-inline-flex align-items-center"><?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20 fin-acc-chevron' . ($sna_extra_expanded ? ' is-open' : '')) ?></span>
+                            <span id="sna-entradas-toggle-cats-icon" class="muestra--flex-linea align-items-center"><?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--20 fin-acc-chevron' . ($sna_extra_expanded ? ' is-open' : '')) ?></span>
                         </button>
                     </div>
                 <?php endif; ?>

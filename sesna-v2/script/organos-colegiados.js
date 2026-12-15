@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         var tabsNav = document.querySelector('.tx-comite-tabs-container, .ocn-tabs-nav');
-        if (tabsNav && window.innerWidth < 992) {
+        if (tabsNav && window.innerWidth < 1024) {
             window.scrollTo({ top: tabsNav.offsetTop - 80, behavior: 'smooth' });
         }
     }

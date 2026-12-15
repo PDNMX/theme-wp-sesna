@@ -114,7 +114,7 @@
     padding: var(--sesna-card-padding);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .page-pna-diseno .pna-panel-card {
         padding: 32px;
     }
@@ -322,7 +322,7 @@
     padding: var(--sesna-card-padding);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .page-pna-diseno .pna-eje-content {
         padding: 32px;
     }

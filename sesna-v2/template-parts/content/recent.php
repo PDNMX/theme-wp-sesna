@@ -1,7 +1,7 @@
 
 <div class="informacionRecienteContainer">
     <div class="contenedor">
-        <div class="d-flex justify-content-center">
+        <div class="muestra--flex justify-content-center">
         <p class="notasRelacionadas">INFORMACIÓN <b>RECIENTE</b></p>
         </div>
 
@@ -36,10 +36,10 @@
                     <img src="<?php the_thumbnail_photo('thumb-medium'); ?>" class="thumbnail">
 
                     </div>
-                    <div class="d-flex tituloBox">
+                    <div class="muestra--flex tituloBox">
 
-                        <div class="p-2"><img src="<?php bloginfo('stylesheet_directory') ?>/img/blog/entrada_<?= get_post_format() ?>.png" alt="lineas"></div>
-                        <div class="p-2"><p class="titulo"><?php the_title(); ?></p></div>
+                        <div class="p--8"><img src="<?php bloginfo('stylesheet_directory') ?>/img/blog/entrada_<?= get_post_format() ?>.png" alt="lineas"></div>
+                        <div class="p--8"><p class="titulo"><?php the_title(); ?></p></div>
                     </div>
                     </a>
                 </div>

@@ -28,7 +28,7 @@ get_header();
                         Promovemos el respeto a los Derechos Humanos, la igualdad de género y la no discriminación, contribuyendo a fortalecer la cultura de integridad y prevenir la violencia en la Secretaría Ejecutiva del Sistema Nacional Anticorrupción.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__6--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end posicion--relativa">
+                <div class="columna__12 columna__4--md columna__6--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end posicion--relativa">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/heroes_section/' . rawurlencode('Derechos humanos Encabezado.png') ); ?>"
                          alt="Derechos Humanos y Perspectiva de Género"
                          class="sesna-hero__img"
@@ -234,7 +234,7 @@ get_header();
                             <?php endif; ?>
                         </div>
                         <h3 class="dh-campania-card__title sh1b"><?php echo esc_html($dh_c_titulo); ?></h3>
-                        <p class="dh-campania-card__desc b1r flex-grow-1 mb--16 texto--justify"><?php echo esc_html($dh_c_resumen); ?></p>
+                        <p class="dh-campania-card__desc b1r flex-grow mb--16 texto--justify"><?php echo esc_html($dh_c_resumen); ?></p>
                         <div class="dh-campania-card__cta mt--auto texto--derecha--md">
                             <span class="sh1b muestra--flex-linea align-items-center color--pguinda600">Leer más</span>
                         </div>

@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
             pane.classList.toggle('is-active', isTarget);
         });
 
-        if (window.innerWidth < 992 && teoriaContainer) {
+        if (window.innerWidth < 1024 && teoriaContainer) {
             teoriaContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     }

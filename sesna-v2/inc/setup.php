@@ -111,5 +111,10 @@ add_filter('body_class', function($classes) {
     if (isset($map[$template])) {
         $classes = array_merge($classes, $map[$template]);
     }
+    // Evitar colisión de body.search-results (WordPress) con .search-results de snd-guinda.css (dropdown de buscador)
+    $search_idx = array_search('search-results', $classes, true);
+    if ($search_idx !== false) {
+        $classes[$search_idx] = 'sesna-search-results';
+    }
     return $classes;
 });

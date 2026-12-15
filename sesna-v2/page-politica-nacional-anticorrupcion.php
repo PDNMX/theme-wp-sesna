@@ -56,7 +56,7 @@ get_header();
 
                         <hr class="divisor my--16" />
 
-                        <p class="b1r texto--justify flex-grow-1">
+                        <p class="b1r texto--justify flex-grow">
                             Documento estratégico de largo plazo que establece la agenda del Estado mexicano en la materia. Contiene el diagnóstico y las prioridades mínimas que orientan la actuación del SNA en materia de prevención, detección, investigación y sanción de faltas administrativas y hechos de corrupción, así como la fiscalización y el control de recursos públicos.
                         </p>
 

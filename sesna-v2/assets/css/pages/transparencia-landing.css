@@ -38,7 +38,7 @@
     z-index: 5;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     .page-transparencia .tx-banner {
         display: flex;
         flex-direction: column;
@@ -89,7 +89,7 @@
     box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .page-transparencia .sesna-card:has(.tx-card-manual-overlay) .sesna-card__action {
         transition: opacity 0.18s ease, visibility 0.18s ease;
     }
@@ -107,7 +107,7 @@
     color: var(--color-blanco) !important;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     .page-transparencia .tx-card-manual-overlay {
         position: relative;
         transform: none;

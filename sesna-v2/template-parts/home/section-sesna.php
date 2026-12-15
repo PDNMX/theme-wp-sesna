@@ -17,7 +17,7 @@
                     </a>
                 </div>
             </div>
-            <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+            <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end">
                 <a href="<?php echo esc_url( home_url( '/que-hacemos/' ) ); ?>" class="sna-logo-link sesna-intro__logo-link" aria-label="Conoce qué hacemos en la Secretaría Ejecutiva del Sistema Nacional Anticorrupción">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/heroes_section/logo-sesna.svg' ); ?>"
                          alt="Secretaría Ejecutiva del Sistema Nacional Anticorrupción (SESNA)"

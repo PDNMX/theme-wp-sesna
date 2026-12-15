@@ -21,7 +21,7 @@
 .cp-subsec-filtros {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 24px;
 }
 
@@ -29,7 +29,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px 20px;
+    gap: 16px 24px;
     padding: 18px 24px;
     border: 1px solid var(--pguinda600);
     border-radius: 8px;

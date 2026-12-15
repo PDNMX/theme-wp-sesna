@@ -6,9 +6,9 @@
             <img src="<?php the_thumbnail_photo('thumb-medium'); ?>" class="thumbnail">
         </a>
         </div>
-        <div class="d-flex">
-            <div class="p-2"><img src="<?php bloginfo('stylesheet_directory') ?>/img/blog/entrada_<?= get_post_format() ?>.png" alt="lineas"></div>
-            <div class="p-2"><p class="fecha"><?= get_the_date('d / m / Y'); ?></p></div>
+        <div class="muestra--flex">
+            <div class="p--8"><img src="<?php bloginfo('stylesheet_directory') ?>/img/blog/entrada_<?= get_post_format() ?>.png" alt="lineas"></div>
+            <div class="p--8"><p class="fecha"><?= get_the_date('d / m / Y'); ?></p></div>
         </div>
         </div>
         <div class="columna__12 columna__<?= is_page('solicitudes-de-informacion')?8:7 ?>--lg">

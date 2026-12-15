@@ -32,7 +32,7 @@ get_header();
                         El seguimiento y evaluación de la política anticorrupción es el proceso sistemático mediante el cual se monitorea y analiza la implementación de las acciones, estrategias y objetivos establecidos para prevenir, detectar y sancionar actos de corrupción. Su propósito es medir resultados, identificar avances, áreas de oportunidad y efectos de las intervenciones, generando información útil para la toma de decisiones y la mejora continua de la política pública.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('seguimiento y evaluacion.svg') ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
             </div>
@@ -548,7 +548,7 @@ get_header();
                                 Métrica de Género
                             </h3>
                             <div class="sise-indicador-statbox">
-                                <div class="flex-shrink-0 muestra--flex align-items-center">
+                                <div class="flex-none muestra--flex align-items-center">
                                     <?= sesna_render_snd_svg_icon('snd-user', 'icono--24 color--neutro800') ?>
                                 </div>
                                 <span class="b1r mb--0">Estima el impacto diferenciado de la corrupción</span>
@@ -573,7 +573,7 @@ get_header();
                                 Indicadores Estatales
                             </h3>
                             <div class="sise-indicador-statbox">
-                                <div class="flex-shrink-0 muestra--flex align-items-center">
+                                <div class="flex-none muestra--flex align-items-center">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 color--neutro800') ?>
                                 </div>
                                 <span class="b1r mb--0">PEAs y/o PI-PEAs</span>
@@ -648,7 +648,7 @@ get_header();
                     <!-- Documento 1: Informe de la Evaluación de la PNA -->
                     <div class="columna__12 columna__6--md columna__4--lg">
                         <div class="sise-eval-doc-card">
-                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
+                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-none">
                                 <div class="cp-doc-thumb__logo">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>
@@ -671,7 +671,7 @@ get_header();
                     <!-- Documento 2: Resumen Ejecutivo -->
                     <div class="columna__12 columna__6--md columna__4--lg">
                         <div class="sise-eval-doc-card">
-                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
+                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-none">
                                 <div class="cp-doc-thumb__logo">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>
@@ -694,7 +694,7 @@ get_header();
                     <!-- Documento 3: Presentación de resultados -->
                     <div class="columna__12 columna__6--md columna__4--lg">
                         <div class="sise-eval-doc-card">
-                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-shrink-0">
+                            <div class="cp-doc-thumb cp-doc-thumb--burgundi flex-none">
                                 <div class="cp-doc-thumb__logo">
                                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/home_v2/icon_logo_sesna.png' ); ?>" alt="SESNA" class="cp-doc-thumb__logo-img">
                                 </div>

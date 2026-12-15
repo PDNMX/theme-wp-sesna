@@ -30,8 +30,8 @@
             dlLink.setAttribute('href', url);
             
             // Show iframe and actions, hide empty state
-            emptyState.classList.add('d-none');
-            emptyState.classList.remove('d-flex');
+            emptyState.classList.add('muestra--ninguno');
+            emptyState.classList.remove('muestra--flex');
             
             frame.style.display = 'block';
             actions.style.display = 'flex';

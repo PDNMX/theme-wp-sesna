@@ -32,13 +32,13 @@ get_header();
                         Define el rumbo estratégico de la política a partir de prioridades, objetivos y participación de diversos actores.
                     </p>
                 </div>
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/' . rawurlencode('diseño.svg') ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
             </div>
 
             <!-- Fila 2: Portada (izquierda) y Tarjetas compactas (derecha, ocupan más espacio) -->
-            <div class="reticulaGrid__12 align-items-start justify-content-between">
+            <div class="reticulaGrid__12 align-items-start justify-content-space-between">
 
                 <!-- Columna Izquierda: Portada del Documento -->
                 <div class="columna__12 columna__4--lg muestra--flex align-items-start pna-cover-col">
@@ -98,19 +98,19 @@ get_header();
                                 <?= sesna_render_snd_svg_icon('snd-chevron--down', 'icono--16 color--pguinda600 flex-shrink-0') ?>
                             </summary>
                             <div class="pna-accordion-card__body">
-                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Estadísticos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '2-Anexo-1-Estadísticos-23012020.pdf', '2020/01/2-Anexo-1-Estadísticos-23012020.pdf' ) ); ?>">
+                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-space-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Estadísticos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '2-Anexo-1-Estadísticos-23012020.pdf', '2020/01/2-Anexo-1-Estadísticos-23012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Estadísticos</span>
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
-                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Proceso de consulta, integración y presentación de la PNA" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf', '2020/01/3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf' ) ); ?>">
+                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-space-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Proceso de consulta, integración y presentación de la PNA" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf', '2020/01/3-Anexo-2-Proceso-de-integración-de-la-PNA-23012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Proceso de consulta, integración y presentación de la PNA</span>
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
-                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones sugeridas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf', '2020/01/4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf' ) ); ?>">
+                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-space-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones sugeridas" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf', '2020/01/4-Anexo-3-Acciones-sugeridas-vf-29012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Acciones sugeridas</span>
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
-                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones de poderes ejecutivos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf', '2020/01/5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf' ) ); ?>">
+                                <a href="#" class="pna-anexo-link pna-doc-item decoracion--ninguna muestra--flex align-items-center justify-content-space-between" data-modal-target="#pdfViewerModal" data-pdf-title="Anexos-Acciones de poderes ejecutivos" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( '5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf', '2020/01/5-Anexo-4-Acciones-ejecutivos-vf-29012020.pdf' ) ); ?>">
                                     <span class="b1sb color--pguinda600">Anexos-Acciones de poderes ejecutivos</span>
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600 ml--8') ?>
                                 </a>
@@ -151,7 +151,7 @@ get_header();
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num">1</span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title">Combatir la corrupción y la impunidad</p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -172,7 +172,7 @@ get_header();
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num">3</span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title">Promover la mejora de la gestión pública y de los puntos de contacto gobierno-sociedad</p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -256,7 +256,7 @@ get_header();
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num">2</span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title">Combatir la arbitrariedad y el abuso de poder</p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -277,7 +277,7 @@ get_header();
                                         <span class="pna-eje-btn__badge-label">Eje</span>
                                         <span class="pna-eje-btn__badge-num">4</span>
                                     </div>
-                                    <div class="flex-grow-1">
+                                    <div class="flex-grow">
                                         <p class="pna-eje-btn__title">Involucrar a la sociedad y el sector privado</p>
                                         <div class="pna-eje-btn__bar" aria-hidden="true"></div>
                                     </div>
@@ -487,7 +487,7 @@ get_header();
                     </div>
 
                     <!-- Operador + -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                    <div class="flex-none muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
                         <span class="pna-equation-op">+</span>
                     </div>
 
@@ -503,7 +503,7 @@ get_header();
                     </div>
 
                     <!-- Operador + -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                    <div class="flex-none muestra--ninguno muestra--flex--sm columna__1--lg align-items-center justify-content-center" aria-hidden="true">
                         <span class="pna-equation-op">+</span>
                     </div>
 
@@ -519,7 +519,7 @@ get_header();
                     </div>
 
                     <!-- Operador = -->
-                    <div class="columna__auto muestra--ninguno muestra--flex--lg columna__1--lg align-items-center justify-content-center" aria-hidden="true">
+                    <div class="flex-none muestra--ninguno muestra--flex--lg columna__1--lg align-items-center justify-content-center" aria-hidden="true">
                         <span class="pna-equation-op">=</span>
                     </div>
 
@@ -564,7 +564,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Proceso de consulta, integración y presentación de la Política Nacional Anticorrupción</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">PDF</span>
                                 </div>
@@ -580,7 +580,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Compromisos Internacionales</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
@@ -596,7 +596,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Numeralia de los costos de la corrupción</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
@@ -612,7 +612,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Acciones para combatir la Corrupción propuestas</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
@@ -628,7 +628,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Recomendaciones de Organizaciones de la Sociedad Civil</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">XLSX</span>
                                 </div>
@@ -644,7 +644,7 @@ get_header();
                                 <div class="ancho--100 texto--centro">
                                     <span class="sh1b color--neutro800 texto--centro">Reporte del taller de inteligencia colectiva</span>
                                 </div>
-                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-end align-items-center gap--8">
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
                                     <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20 color--pguinda600') ?>
                                     <span class="sh1b color--pguinda600 mb--0">PDF</span>
                                 </div>
@@ -676,34 +676,34 @@ get_header();
                         <div class="columna__12 columna__6--lg">
                             <div class="pna-consulta-box">
                                 <h4 class="sh1b mb--16 pna-stage-color--2">Documentos de la consulta</h4>
-                                <div class="muestra--flex flex-direction-column flex-grow-1 justify-content-between">
+                                <div class="muestra--flex flex-direction-column flex-grow justify-content-space-between">
                                     <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Preguntas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PREGUNTAS_CONSULTA_PNA.pdf', '2020/03/PREGUNTAS_CONSULTA_PNA.pdf' ) ); ?>">
                                         <span class="muestra--flex align-items-center gap--12">
                                             <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
                                             <span class="sh1b color--neutro800 mb--0">Preguntas de la Consulta Ciudadana en línea</span>
                                         </span>
-                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">PDF</span>
+                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">PDF</span>
                                     </a>
                                     <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Respuestas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Consulta-Linea.xlsx', '2021/06/Base-Consulta-Linea.xlsx' ) ); ?>">
                                         <span class="muestra--flex align-items-center gap--12">
                                             <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
                                             <span class="sh1b color--neutro800 mb--0">Respuestas de la Consulta Ciudadana en línea</span>
                                         </span>
-                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">XLSX</span>
+                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">XLSX</span>
                                     </a>
                                     <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte de evidencias cualitativas sobre corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte-cualitativo-IIJ.pdf', '2020/03/Reporte-cualitativo-IIJ.pdf' ) ); ?>">
                                         <span class="muestra--flex align-items-center gap--12">
                                             <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
                                             <span class="sh1b color--neutro800 mb--0">Reporte de evidencias cualitativas sobre corrupción</span>
                                         </span>
-                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">PDF</span>
+                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">PDF</span>
                                     </a>
                                     <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Anexo de análisis estadístico de subjetividades" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Anexo-Analisis-MQ-IIJ.xlsx', '2021/06/Anexo-Analisis-MQ-IIJ.xlsx' ) ); ?>">
                                         <span class="muestra--flex align-items-center gap--12">
                                             <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
                                             <span class="sh1b color--neutro800 mb--0">Anexo de análisis estadístico de subjetividades</span>
                                         </span>
-                                        <span class="sdsb pna-stage-color--2 flex-shrink-0 mb--0">XLSX</span>
+                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">XLSX</span>
                                     </a>
                                 </div>
                             </div>

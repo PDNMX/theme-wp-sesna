@@ -34,7 +34,7 @@
     background-color: #fff;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .sesna-banner__cta {
         position: absolute;
         left: 0;
@@ -45,7 +45,7 @@
     }
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1536px) {
     .sesna-banner__cta {
         bottom: 32px;
     }
@@ -264,7 +264,7 @@
     display: block;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     .sesna-carousel-btn {
         display: none;
     }
@@ -275,7 +275,7 @@
     }
 
     .sesna-carousel-indicators {
-        gap: 6px;
+        gap: 8px;
         padding: 4px 10px;
     }
 
@@ -337,7 +337,7 @@
     left: 0;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     padding: 6px 12px;
     background: rgba(33, 37, 41, 0.92);
     color: #ffffff;
@@ -389,7 +389,7 @@
     height: auto;
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 1023.98px) {
     .sesna-intro__logo-link,
     .sesna-intro__logo {
         max-width: 300px;
@@ -432,7 +432,7 @@
 }
 
 /* Tableta (2 columnas): la tercera card queda sola; se centra en lugar de pegarse a la izquierda */
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
     .sna-integrantes-section .reticulaGrid__12 > :last-child:nth-child(odd) {
         grid-column: 4 / span 6;
     }

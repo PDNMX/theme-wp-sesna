@@ -36,7 +36,7 @@ get_header();
                 </div>
 
                 <!-- Columna Derecha: Ícono representativo -->
-                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-end">
+                <div class="columna__12 columna__4--md columna__5--lg muestra--ninguno muestra--flex--md align-items-center justify-content-flex-end">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/img/ciclo_pna/presupuestacion.svg' ); ?>" alt="" class="sesna-hero__img" loading="eager">
                 </div>
 
@@ -122,7 +122,7 @@ get_header();
                                        data-pdf-title="<?php echo esc_attr( $col['titulo'] . ' — ' . $doc['label'] ); ?>"
                                        class="pna-pres-doc-link pna-doc-item pna-anexo-link">
                                         <span class="b1r color--neutro800 mb--0"><?php echo esc_html( $doc['label'] ); ?></span>
-                                        <span class="muestra--flex align-items-center gap--4 flex-shrink-0">
+                                        <span class="muestra--flex align-items-center gap--4 flex-none">
                                             <?= sesna_render_snd_svg_icon($icono_tipo, 'icono--16 color--pguinda600') ?>
                                             <span class="sdsb color--pguinda600 mb--0"><?php echo esc_html( $ext ); ?></span>
                                         </span>

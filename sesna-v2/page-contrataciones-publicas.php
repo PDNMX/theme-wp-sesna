@@ -22,7 +22,7 @@ get_header();
     <!-- ── Hero ──────────────────────────────────────────────── -->
     <section class="sesna-page-hero">
         <div class="contenedor">
-            <div class="reticulaGrid__12 align-items-center g-5">
+            <div class="reticulaGrid__12 align-items-center gap--32">
 
                 <!-- Card ilustración -->
                 <div class="columna__12 columna__5--md columna__4--lg">
@@ -51,17 +51,17 @@ get_header();
     </section>
 
     <!-- ── Recursos disponibles ──────────────────────────────── -->
-    <section class="cp-recursos py-4 pb-5">
+    <section class="cp-recursos py--24 pb--48">
         <div class="contenedor">
 
             <!-- Encabezado de sección -->
-            <div class="cp-recursos__header mb-4">
-                <div class="d-flex align-items-center gap-3">
+            <div class="cp-recursos__header mb--24">
+                <div class="reticulaFlex align-items-center gap--16">
                     <div class="cp-recursos__icono-box">
                         <?= sesna_render_snd_svg_icon('snd-folder') ?>
                     </div>
                     <div>
-                        <h2 class="cp-recursos__titulo mb-0">Recursos disponibles</h2>
+                        <h2 class="cp-recursos__titulo mb--0">Recursos disponibles</h2>
                         <div class="cp-recursos__linea"></div>
                     </div>
                 </div>
@@ -152,7 +152,7 @@ get_header();
     </section>
 
     <!-- ── Nota informativa ──────────────────────────────────── -->
-    <div class="cp-nota pb-5">
+    <div class="cp-nota pb--48">
         <div class="contenedor">
             <div class="cp-nota__inner fondo--azul100">
                 <?= sesna_render_snd_svg_icon('snd-information', 'icono--20 cp-nota__icono color--azul500') ?>

@@ -19,7 +19,7 @@ get_header();
 
         <div class="contenedor">
             <div class="fila justify-content-center align-items-center">
-                <div class="columna__auto text-center">
+                <div class="flex-none texto--centro">
                     <a href="https://www.sesna.gob.mx/wp-content/uploads/2021/10/Denuncias-Incumplimiento-Obligaciones-Transparencia.xlsx" class="boton__secundario boton--grande">
                         Descargar PDF <?= sesna_render_snd_svg_icon('snd-download', 'icono--24 ms-2') ?>
                     </a>

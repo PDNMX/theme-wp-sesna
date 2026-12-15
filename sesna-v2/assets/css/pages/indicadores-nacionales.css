@@ -74,7 +74,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 16px;
     min-width: 0;
 }
 
@@ -308,7 +308,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 16px;
     height: 100%;
     min-height: 92px;
     box-sizing: border-box;
@@ -448,7 +448,7 @@
     justify-content: space-between;
     height: 100%;
     box-sizing: border-box;
-    gap: 20px;
+    gap: 24px;
 }
 
 .page-indicador-detalle .in-doc-download-card__head {
@@ -593,7 +593,7 @@
     align-items: center !important;
     width: 100% !important;
     margin-left: 0 !important;
-    gap: 14px !important;
+    gap: 16px !important;
 }
 
 .page-indicadores-nacionales .in-select-wrap--entidad,
@@ -650,7 +650,7 @@
 .page-indicador-detalle .in-kpi {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     height: 100%;
     padding: 20px 24px;
     background-color: #ffffff;
@@ -952,7 +952,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.15fr);
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
 }
 
 .page-indicador-detalle .in-formula-row--2vars {
@@ -1311,7 +1311,7 @@
 
 /* Responsivo: Móvil y Tablet pequeña (< 768px) */
 
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     .page-indicadores-nacionales .in-res-header-bar,
     .page-indicador-detalle .in-res-header-bar {
         flex-direction: column !important;
@@ -1379,7 +1379,7 @@
 @media (max-width: 639.98px) {
     .page-indicador-detalle .in-bar-row {
         grid-template-columns: 1fr auto;
-        gap: 6px 12px;
+        gap: 8px 12px;
     }
 
     .page-indicador-detalle .in-bar-row__track {

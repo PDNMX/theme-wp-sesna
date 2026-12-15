@@ -127,7 +127,7 @@
     padding: 32px 36px;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 639.98px) {
     .page-derechos-humanos .dh-acciones-card__body {
         padding: 20px 24px;
     }
@@ -165,7 +165,7 @@
     position: relative;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .dh-modal-body {
         padding: 40px;
     }
@@ -280,7 +280,7 @@
     border: 1px solid rgba(157, 36, 73, 0.1);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
     .dh-modal-banner {
         align-items: center;
     }

@@ -14,7 +14,7 @@ get_header();
     <!--    LISTA DE ENTRADAS Y SIDEBAR  -->
     <div class="contenedor" id="content">
         <div class="reticulaGrid__12">
-          <div class="columna__12 columna__9--lg order-lg-1 order-sm-2 order-2">
+          <div class="columna__12 columna__9--lg order--ultimo order--primero--lg">
             <!--  MAIN  -->
             
             <div class="blogEntriesList" data-search="<?= get_search_query() ?>">
@@ -36,8 +36,8 @@ get_header();
 
 
 
-          </div><!--  col-lg-9 col-sm-12 order-lg-1 order-sm-2   -->
-          <div class="columna__12 columna__3--lg order-lg-2 order-sm-1 order-1">
+          </div><!--  columna__12 columna__9--lg  -->
+          <div class="columna__12 columna__3--lg order--primero order--ultimo--lg">
             <?php dynamic_sidebar( 'sidebar-1' ); ?>
           </div>
         </div>
