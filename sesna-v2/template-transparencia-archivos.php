@@ -44,11 +44,11 @@ get_header();
 
           <?php foreach( $archivos as $archivo ): $post = $archivo; setup_postdata($post);?>
             <div class="reticulaGrid__12">
-              <div class="columna__12 columna__9--md" id="year">
+              <div class="columna__12 columna__8--md columna__9--lg" id="year">
                 <p class="nombreActa"><?php the_title(); ?></p>
               </div>
-              <div class="columna__12 columna__3--md">
-                <a href="javascript:void(0)" data-modal-target="#pdfViewerModal" data-pdf-url="<?php the_file('archivo'); ?>" data-pdf-title="<?php echo esc_attr(get_the_title()); ?>" class="boton__secundario muestra--flex-linea align-items-center gap--8">Consultar <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20', 'color: var(--color-burgundi);') ?></a>
+              <div class="columna__12 columna__4--md columna__3--lg">
+                <a href="javascript:void(0)" data-modal-target="#pdfViewerModal" data-pdf-url="<?php the_file('archivo'); ?>" data-pdf-title="<?php echo esc_attr(get_the_title()); ?>" class="boton__secundario boton--100sm boton--wrap">Consultar <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--20', 'color: var(--color-burgundi);') ?></a>
               </div>
             </div>
 

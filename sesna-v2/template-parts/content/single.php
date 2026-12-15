@@ -28,7 +28,7 @@ $prensa_title  = $posts_page_id ? get_the_title($posts_page_id) : 'Noticias y ac
                     <div class="sesna-single-date-row">
                         <?php if ( $categories ) : $cat = $categories[0]; ?>
                             <a href="<?= esc_url( get_category_link( $cat->term_id ) ) ?>"
-                               class="boton__primario boton--redondeado">
+                               class="boton__primario">
                                 <?= sesna_render_snd_svg_icon('snd-tag', 'icono--16 mr--4') ?>
                                 <?= esc_html( $cat->name ) ?>
                             </a>
@@ -99,7 +99,7 @@ $prensa_title  = $posts_page_id ? get_the_title($posts_page_id) : 'Noticias y ac
                         <div class="sesna-single-cats">
                             <?php foreach ( $categories as $cat ) : ?>
                                 <a href="<?= esc_url( get_category_link( $cat->term_id ) ) ?>"
-                                   class="boton__secundario boton--redondeado">
+                                   class="boton__secundario">
                                     <?= esc_html( $cat->name ) ?>
                                 </a>
                             <?php endforeach; ?>

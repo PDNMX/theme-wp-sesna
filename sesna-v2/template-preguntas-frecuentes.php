@@ -50,11 +50,11 @@ get_header();
           <?php foreach( $archivos as $archivo ): $post = $archivo; setup_postdata($post);?>
 
             <div class="reticulaGrid__12">
-              <div class="columna__12 columna__9--md" id="year">
+              <div class="columna__12 columna__8--md columna__9--lg" id="year">
                 <p class="nombreActa"><?php the_title(); ?></p>
               </div>
-              <div class="columna__12 columna__3--md">
-                <a href="<?php the_file('archivo'); ?>" class="boton__secundario" aria-label="Descargar PDF de <?php echo esc_attr(get_the_title()); ?>">Descargar PDF <?= sesna_render_snd_svg_icon('snd-download', 'icono--16 ms-2') ?></a>
+              <div class="columna__12 columna__4--md columna__3--lg">
+                <a href="<?php the_file('archivo'); ?>" class="boton__secundario boton--100sm boton--wrap" aria-label="Descargar PDF de <?php echo esc_attr(get_the_title()); ?>">Descargar PDF <?= sesna_render_snd_svg_icon('snd-download', 'icono--16 ms-2') ?></a>
               </div>
             </div>
 

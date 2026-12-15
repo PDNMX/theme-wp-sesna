@@ -31,45 +31,41 @@
     line-height: 1.2;
 }
 
-/* Primario — fondo guinda SND (reemplaza .btn-primary y .btn-burgundi) */
+/* Primario legacy Bootstrap — sin sobrescribir .boton__primario (controlado por snd-guinda.css) */
 
 .btn-primary,
-.btn-burgundi,
-.boton__primario {
+.btn-burgundi {
     background-color: var(--principal, #611232) !important;
     border-color: var(--principal, #611232) !important;
     color: #fff !important;
 }
 
 .btn-primary:hover,
-.btn-burgundi:hover,
-.boton__primario:hover {
-    background-color: var(--pguinda800, #781838) !important;
-    border-color: var(--pguinda800, #781838) !important;
+.btn-burgundi:hover {
+    background-color: var(--gama600, #9B2247) !important;
+    border-color: var(--gama600, #9B2247) !important;
     color: #fff !important;
 }
 
 .btn-primary:active,
-.btn-burgundi:active,
-.boton__primario:active {
-    background-color: var(--pguinda950, #4A0C26) !important;
-    border-color: var(--pguinda950, #4A0C26) !important;
+.btn-burgundi:active {
+    background-color: var(--gama100, #F3E4E9) !important;
+    border-color: var(--gama100, #F3E4E9) !important;
+    color: var(--neutro800, #161A1D) !important;
 }
 
-/* Secundario — borde guinda, fondo blanco */
+/* Secundario legacy Bootstrap — sin sobrescribir .boton__secundario (controlado por snd-guinda.css) */
 
 .btn-secondary,
-.btn-outline-primary,
-.boton__secundario {
+.btn-outline-primary {
     background-color: #fff !important;
     border-color: var(--principal, #611232) !important;
     color: var(--principal, #611232) !important;
 }
 
 .btn-secondary:hover,
-.btn-outline-primary:hover,
-.boton__secundario:hover {
-    background-color: var(--pguinda100, #F3E4E9) !important;
+.btn-outline-primary:hover {
+    background-color: var(--gama100, #F3E4E9) !important;
     color: var(--principal, #611232) !important;
 }
 
@@ -132,10 +128,9 @@
 
 .btn-lg { font-size: 18px; padding: 12px 24px; }
 
-/* Disabled */
+/* Disabled legacy Bootstrap (los .boton__* usan el disabled oficial de snd-guinda.css) */
 
-.btn:disabled,
-[class*="boton__"]:disabled {
+.btn:disabled {
     opacity: 0.55;
     cursor: not-allowed;
 }
@@ -681,8 +676,8 @@ nav.navbar .container {
 }
 
 .sna-entradas-filter-clear {
-    min-height: 40px;
-    padding: 4px 12px;
+    min-height: 48px;
+    padding: 8px 16px;
 }
 
 .tx-select-wrap.sna-entradas-topic-select-wrap {
@@ -1045,12 +1040,14 @@ nav.navbar .container {
 
     .cp-doc-acciones {
         width: 100%;
-        flex-direction: row;
+        min-width: 0;
+        flex-direction: column;
     }
 
     .cp-doc-acciones .boton__primario,
     .cp-doc-acciones .boton__secundario {
-        flex: 1;
+        width: 100%;
+        box-sizing: border-box;
     }
 }
 
@@ -2176,15 +2173,16 @@ select.tx-comite-filter-control:disabled {
     }
 }
 
-/* Botón Personalizado de Descarga */
+/* Botón Personalizado de Descarga — homologado SND Tema Guinda (8px) */
 
 .tx-pdf-download-btn {
-    border: 1px solid var(--color-burgundi) !important;
-    color: var(--color-burgundi) !important;
-    background-color: transparent !important;
-    border-radius: 50px !important;
+    border: 1px solid var(--principal, #611232) !important;
+    color: var(--principal, #611232) !important;
+    background-color: var(--neutro100, #ffffff) !important;
+    border-radius: 8px !important;
+    min-height: 48px !important;
     font-weight: 600 !important;
-    transition: all 0.3s ease !important;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out !important;
     text-decoration: none !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2192,47 +2190,51 @@ select.tx-comite-filter-control:disabled {
 }
 
 .tx-pdf-download-btn:hover {
-    background-color: var(--color-burgundi) !important;
-    color: #fff !important;
+    background-color: var(--gama100, #F3E4E9) !important;
+    border-color: var(--principal, #611232) !important;
+    color: var(--principal, #611232) !important;
 }
 
 .tx-pdf-download-btn:focus, .tx-pdf-download-btn:active {
+    background-color: var(--gama200, #E6C5D0) !important;
     box-shadow: none !important;
     outline: none !important;
 }
 
 .tx-pdf-download-btn:focus-visible {
-    outline: 2px solid var(--color-burgundi) !important;
-    outline-offset: 2px !important;
+    outline: 3px solid var(--principal, #611232) !important;
+    outline-offset: -1px !important;
 }
 
-/* Botón Personalizado de Copiar Enlace — paleta Presidencia verde (500 → 900) */
+/* Botón Personalizado de Copiar Enlace — homologado SND Tema Guinda (8px) */
 
 .tx-pdf-copy-btn {
-    border: 1px solid #335955 !important;
-    color: #335955 !important;
-    background-color: transparent !important;
-    border-radius: 50px !important;
+    border: 1px solid var(--principal, #611232) !important;
+    color: var(--principal, #611232) !important;
+    background-color: var(--neutro100, #ffffff) !important;
+    border-radius: 8px !important;
+    min-height: 48px !important;
     font-weight: 600 !important;
-    transition: all 0.3s ease !important;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
 }
 
 .tx-pdf-copy-btn:hover {
-    background-color: #002F2A !important;
-    border-color: #002F2A !important;
-    color: #fff !important;
+    background-color: var(--gama100, #F3E4E9) !important;
+    border-color: var(--principal, #611232) !important;
+    color: var(--principal, #611232) !important;
 }
 
 .tx-pdf-copy-btn:focus, .tx-pdf-copy-btn:active {
+    background-color: var(--gama200, #E6C5D0) !important;
     box-shadow: none !important;
     outline: none !important;
 }
 
 .tx-pdf-copy-btn:focus-visible {
-    outline: 2px solid #335955 !important;
+    outline: 3px solid var(--principal, #611232) !important;
     outline-offset: 2px !important;
 }
 
