@@ -664,50 +664,38 @@ get_header();
                         Mediante una encuesta en línea y un análisis de subjetividades con personas expertas, se identificaron las percepciones y preocupaciones de la ciudadanía con respecto a las causas, efectos y potenciales soluciones al problema de la corrupción. Se llevaron a cabo 64 entrevistas a profundidad para el análisis de subjetividades, mientras que en la encuesta en línea participaron más de 19 mil personas mexicanas de diversas edades, entidades federativas y sectores del país, de las cuales 14 mil la contestaron al 100%.
                     </p>
 
-                    <div class="reticulaGrid__12 align-items-stretch">
-                        <!-- Imagen Consulta Ciudadana en línea -->
-                        <div class="columna__12 columna__6--lg">
-                            <div class="pna-consulta-media">
-                                <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/consulta_ciudadana_online.svg' ); ?>" alt="Consulta Ciudadana en línea">
-                            </div>
-                        </div>
+                    <!-- Imagen Consulta Ciudadana en línea (ancho completo para legibilidad de los textos del diagrama) -->
+                    <div class="pna-consulta-media mb--24">
+                        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/diseno_pna/consulta_ciudadana_online.svg' ); ?>" alt="Consulta Ciudadana en línea">
+                    </div>
 
-                        <!-- Documentos de consulta -->
-                        <div class="columna__12 columna__6--lg">
-                            <div class="pna-consulta-box">
-                                <h4 class="sh1b mb--16 pna-stage-color--2">Documentos de la consulta</h4>
-                                <div class="muestra--flex flex-direction-column flex-grow justify-content-space-between">
-                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Preguntas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'PREGUNTAS_CONSULTA_PNA.pdf', '2020/03/PREGUNTAS_CONSULTA_PNA.pdf' ) ); ?>">
-                                        <span class="muestra--flex align-items-center gap--12">
-                                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
-                                            <span class="sh1b color--neutro800 mb--0">Preguntas de la Consulta Ciudadana en línea</span>
-                                        </span>
-                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">PDF</span>
-                                    </a>
-                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Respuestas de la Consulta Ciudadana en línea" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Base-Consulta-Linea.xlsx', '2021/06/Base-Consulta-Linea.xlsx' ) ); ?>">
-                                        <span class="muestra--flex align-items-center gap--12">
-                                            <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
-                                            <span class="sh1b color--neutro800 mb--0">Respuestas de la Consulta Ciudadana en línea</span>
-                                        </span>
-                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">XLSX</span>
-                                    </a>
-                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Reporte de evidencias cualitativas sobre corrupción" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Reporte-cualitativo-IIJ.pdf', '2020/03/Reporte-cualitativo-IIJ.pdf' ) ); ?>">
-                                        <span class="muestra--flex align-items-center gap--12">
-                                            <?= sesna_render_snd_svg_icon('snd-document--pdf', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
-                                            <span class="sh1b color--neutro800 mb--0">Reporte de evidencias cualitativas sobre corrupción</span>
-                                        </span>
-                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">PDF</span>
-                                    </a>
-                                    <a href="#" class="pna-doc-item pna-consulta-doc-link" data-modal-target="#pdfViewerModal" data-pdf-title="Anexo de análisis estadístico de subjetividades" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( 'Anexo-Analisis-MQ-IIJ.xlsx', '2021/06/Anexo-Analisis-MQ-IIJ.xlsx' ) ); ?>">
-                                        <span class="muestra--flex align-items-center gap--12">
-                                            <?= sesna_render_snd_svg_icon('snd-document', 'icono--24 flex-shrink-0 pna-stage-color--2') ?>
-                                            <span class="sh1b color--neutro800 mb--0">Anexo de análisis estadístico de subjetividades</span>
-                                        </span>
-                                        <span class="sdsb pna-stage-color--2 flex-none mb--0">XLSX</span>
-                                    </a>
+                    <!-- Documentos de consulta (tarjetas homologadas con Etapa 1: Consejo consultivo y análisis técnico) -->
+                    <div class="reticulaGrid__12 pt--8">
+                        <?php
+                        $consulta_docs = array(
+                            array('titulo' => 'Preguntas de la Consulta Ciudadana en línea', 'file' => 'PREGUNTAS_CONSULTA_PNA.pdf', 'path' => '2020/03/PREGUNTAS_CONSULTA_PNA.pdf', 'icono' => 'snd-document--pdf', 'ext' => 'PDF'),
+                            array('titulo' => 'Respuestas de la Consulta Ciudadana en línea', 'file' => 'Base-Consulta-Linea.xlsx', 'path' => '2021/06/Base-Consulta-Linea.xlsx', 'icono' => 'snd-document', 'ext' => 'XLSX'),
+                            array('titulo' => 'Reporte de evidencias cualitativas sobre corrupción', 'file' => 'Reporte-cualitativo-IIJ.pdf', 'path' => '2020/03/Reporte-cualitativo-IIJ.pdf', 'icono' => 'snd-document--pdf', 'ext' => 'PDF'),
+                            array('titulo' => 'Anexo de análisis estadístico de subjetividades', 'file' => 'Anexo-Analisis-MQ-IIJ.xlsx', 'path' => '2021/06/Anexo-Analisis-MQ-IIJ.xlsx', 'icono' => 'snd-document', 'ext' => 'XLSX'),
+                        );
+                        foreach ( $consulta_docs as $cd ) :
+                        ?>
+                        <div class="columna__12 columna__6--md muestra--flex">
+                            <a href="#" class="pna-stage-doc-card pna-doc-item" data-modal-target="#pdfViewerModal" data-pdf-title="<?php echo esc_attr( $cd['titulo'] ); ?>" data-pdf-url="<?php echo esc_url( sesna_get_media_attachment_url( $cd['file'], $cd['path'] ) ); ?>">
+                                <div class="pna-stage-doc-card__icon" style="background-color: rgba(0,136,122,0.08);">
+                                    <?= sesna_render_snd_svg_icon($cd['icono'], 'icono--32 pna-stage-color--2') ?>
                                 </div>
-                            </div>
+                                <div class="pna-stage-doc-card__rule" aria-hidden="true"></div>
+                                <div class="ancho--100 texto--centro">
+                                    <span class="sh1b color--neutro800 texto--centro"><?php echo esc_html( $cd['titulo'] ); ?></span>
+                                </div>
+                                <div class="mt--auto pt--12 ancho--100 muestra--flex justify-content-flex-end align-items-center gap--8">
+                                    <?= sesna_render_snd_svg_icon($cd['icono'], 'icono--20 pna-stage-color--2') ?>
+                                    <span class="sh1b pna-stage-color--2 mb--0"><?php echo esc_html( $cd['ext'] ); ?></span>
+                                </div>
+                            </a>
                         </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
 
