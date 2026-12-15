@@ -50,7 +50,7 @@ function sesna_register_recurso_cpt() {
         'menu_icon'          => 'dashicons-media-document',
         // 'thumbnail' = portada opcional; si no se define, la portada se
         // genera con el título (ver sesna_recurso_meta_box_html más abajo).
-        'supports'           => array('title', 'excerpt', 'thumbnail'),
+        'supports'           => array('title', 'excerpt', 'thumbnail', 'page-attributes'),
     );
 
     register_post_type('sesna_recurso', $args);
@@ -474,7 +474,14 @@ function sesna_render_recurso_card($post) {
                 <?php echo sesna_render_snd_svg_icon('snd-download', 'icono--16'); ?> Descargar <?php echo esc_html($formato); ?>
             </a>
             <?php endif; ?>
-            <?php if (!empty($video_url)) : ?>
+            <?php
+            $video_id = sesna_get_youtube_id( $video_url );
+            if ( ! empty( $video_id ) ) :
+            ?>
+            <a href="#" class="boton__secundario" data-modal-target="#ri-video-modal" data-video-id="<?php echo esc_attr( $video_id ); ?>" data-video-title="<?php echo esc_attr( $titulo ); ?>">
+                <?php echo sesna_render_snd_svg_icon('snd-play', 'icono--16'); ?> Ver video
+            </a>
+            <?php elseif ( ! empty( $video_url ) ) : ?>
             <a href="<?php echo esc_url($video_url); ?>" class="boton__secundario" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'Ver video de ' . $titulo . ' (se abre en pestaña nueva)' ); ?>">
                 <?php echo sesna_render_snd_svg_icon('snd-play', 'icono--16'); ?> Ver video
             </a>

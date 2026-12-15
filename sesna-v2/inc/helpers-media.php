@@ -302,3 +302,20 @@ function sesna_get_media_attachment_url( $filename, $fallback_path = '' ) {
     
     return $cache[ $cache_key ] = trailingslashit( $upload_dir['baseurl'] ) . ltrim( $path, '/' );
 }
+
+/**
+ * Extrae el ID de un video de YouTube a partir de cualquier formato de URL habitual
+ * (watch?v=, youtu.be/, embed/, shorts/).
+ *
+ * @param string $url URL de YouTube.
+ * @return string ID del video, o cadena vacía si no se reconoce el formato.
+ */
+function sesna_get_youtube_id( $url ) {
+    if ( empty( $url ) ) {
+        return '';
+    }
+    if ( preg_match( '#(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $url, $matches ) ) {
+        return $matches[1];
+    }
+    return '';
+}

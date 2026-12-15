@@ -287,4 +287,21 @@ $ri_cards = array(
 
 <?php get_template_part('template-parts/visor-pdf'); ?>
 
+<!-- Modal Visor de Video (Ver video) SND v1.0.0 -->
+<div class="modal tx-pdf-modal snd-modal" id="ri-video-modal" tabindex="-1" role="dialog" aria-labelledby="ri-video-modal-label" aria-hidden="true">
+    <div class="tx-pdf-modal__dialog">
+        <div class="tx-pdf-modal__content">
+            <div class="tx-pdf-modal__header">
+                <h2 class="tx-pdf-modal__title sh1b color--pguinda800 mb--0" id="ri-video-modal-label">Ver video</h2>
+                <button type="button" class="boton__fantasma tx-pdf-modal__close-btn" data-modal-dismiss aria-label="Cerrar modal">
+                    <?= sesna_render_snd_svg_icon('snd-close', 'icono--24') ?>
+                </button>
+            </div>
+            <div class="tx-pdf-modal__body">
+                <iframe id="ri-video-iframe" class="tx-pdf-modal__iframe" src="" title="Video del recurso" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php get_footer(); ?>
