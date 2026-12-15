@@ -76,6 +76,45 @@
         font-size: 0.875rem;
         line-height: 1.1875rem;
     }
+
+    /* Pictogramas SND (estilos/pictogramas.md): escala segura en Móvil (< 640px) */
+    .snd__pictograma.icono--80,
+    .snd__pictograma.icono--96 {
+        width: 64px;
+        height: 64px;
+    }
+
+    .snd__pictograma.icono--128 {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Íconos y pictogramas SND: evitar compresión flex y corregir especificidad de [class*="boton__"] svg en snd-guinda.css */
+
+.snd__icono,
+.snd__pictograma {
+    flex-shrink: 0;
+}
+
+[class*="boton__"] svg.snd__icono.icono--16 {
+    width: 16px;
+    height: 16px;
+}
+
+[class*="boton__"] svg.snd__icono.icono--20 {
+    width: 20px;
+    height: 20px;
+}
+
+[class*="boton__"] svg.snd__icono.icono--24 {
+    width: 24px;
+    height: 24px;
+}
+
+[class*="boton__"] svg.snd__icono.icono--32 {
+    width: 32px;
+    height: 32px;
 }
 
 /* Gap de snd-guinda.css: .ruta__lista es flex nowrap por defecto. Cualquier
@@ -398,6 +437,17 @@ html.sesna-highlight a:visited {
     display: block !important;
     color: #ffffff !important;
     fill: #ffffff !important;
+}
+
+/* Touch target mínimo 40×40px en Móvil (estilos/iconos.md) conservando círculo visual 32×32px */
+
+@media (max-width: 639.98px) {
+    #sesna-btn-accesibilidad {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
 }
 
 /* Ocultar el botón antiguo redundante inyectado por el CDN */

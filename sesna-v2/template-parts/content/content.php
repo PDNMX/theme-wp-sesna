@@ -21,7 +21,7 @@
             <p class="descripcionEntry"><?php the_excerpt(); ?></p>
 
             <?php if( in_array(get_post_type(), ['normatividad', 'faqs']) ): ?>
-                <a href="<?php the_file('archivo'); ?>" class="boton__secundario btn-download">Descargar PDF  <i class="fas fa-download" aria-hidden="true"></i></a>
+                <a href="<?php the_file('archivo'); ?>" class="boton__secundario btn-download">Descargar PDF <?= sesna_render_snd_svg_icon('snd-download', 'icono--16') ?></a>
             <?php else: ?>
                 <a class="linkEntry" href="<?php the_permalink(); ?>">SEGUIR LEYENDO</a>
             

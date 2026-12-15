@@ -11,7 +11,7 @@
         <table style="height:100%;min-height:100px;width:100%;">  
             <tr>
             <td vertical-align="middle" align="center">
-                <a class="boton__primario" href="<?php the_file('convocatoria') ?>" role="button">Descarga la convocatoria completa <i class="fas fa-download" aria-hidden="true"></i></a>
+                <a class="boton__primario" href="<?php the_file('convocatoria') ?>" role="button">Descarga la convocatoria completa <?= sesna_render_snd_svg_icon('snd-download', 'icono--16') ?></a>
             </td>
             </tr>
         </table>

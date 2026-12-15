@@ -151,7 +151,7 @@
 
 .page-pna-presupuestacion .btn-descargar-todo {
     padding: 6px 12px;
-    min-height: auto;
+    min-height: 40px;
     font-size: 0.875rem;
 }
 
