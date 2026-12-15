@@ -272,17 +272,15 @@
     display: inline-flex;
     align-items: center;
     font-family: "Noto Sans", sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
     color: var(--principal);
     background-color: var(--pguinda100);
     border: 1px solid var(--pguinda300);
     border-radius: 4px;
     padding: 4px 10px;
     margin-bottom: 12px;
-    line-height: 1.3;
+    line-height: 1.1875rem;
 }
 
 /* ── Modal móvil (SND v1.1.0) ── */

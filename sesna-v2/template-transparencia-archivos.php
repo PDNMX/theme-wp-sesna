@@ -12,6 +12,9 @@ get_header();
 
 <div class="transparenciaContainer" id="normatividadContainer">
       <div class="contenedor">
+        <h1 class="normatividadTitulo h1b patria"><?php the_title(); ?></h1>
+      </div>
+      <div class="contenedor">
 		<p class="normatividadTitulo">Consulta <b>información relevante</b> en materia de <b><i>archivos de la SESNA.</i></b></p>
       </div>
 

@@ -195,7 +195,7 @@
 }
 
 .page-pna-diseno .pna-eje-btn__badge-label {
-    font-size: 11px;
+    font-size: 0.875rem;
     line-height: 1;
     opacity: 0.95;
 }
@@ -284,11 +284,11 @@
     }
 
     .page-pna-diseno .pna-wheel-center__label {
-        font-size: 12px;
+        font-size: 0.875rem;
     }
 
     .page-pna-diseno .pna-wheel-center__text {
-        font-size: 10px;
+        font-size: 0.875rem;
     }
 }
 
@@ -299,14 +299,14 @@
 
 .page-pna-diseno .pna-wheel-center__label {
     display: block;
-    font-size: 13px;
-    line-height: 1.1;
+    font-size: 0.875rem;
+    line-height: 1.15;
     margin-bottom: 4px;
 }
 
 .page-pna-diseno .pna-wheel-center__text {
-    font-size: 11px;
-    line-height: 1.25;
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
 }
 
 /* Paneles de detalle de cada Eje */
@@ -338,7 +338,7 @@
     padding: 4px 12px;
     background-color: var(--eje-color);
     color: var(--neutro100);
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 700;
     border-radius: 0 6px 6px 0;
     box-shadow: var(--dropLV1);
@@ -375,7 +375,7 @@
     border-radius: 50%;
     background-color: var(--eje-color);
     color: var(--neutro100);
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -456,7 +456,7 @@
     border-radius: 50%;
     background-color: var(--stage-color);
     color: var(--neutro100);
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -471,7 +471,7 @@
 
 .page-pna-diseno .pna-stage-btn__label {
     color: var(--stage-color);
-    font-size: 13px;
+    font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.25;
 }

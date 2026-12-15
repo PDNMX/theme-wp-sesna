@@ -14,6 +14,9 @@ get_header();
 
     <div class="transparenciaContainer" id="normatividadContainer">
         <div class="contenedor">
+            <h1 class="normatividadTitulo h1b patria"><?php the_title(); ?></h1>
+        </div>
+        <div class="contenedor">
             <p class="normatividadTitulo" style="margin-bottom: 20px">Consulta las <b><i>denuncias presentadas</i></b> en contra de la <b>SESNA</b> <b><i>por incumplimiento y/o por la falta de actualización de las Obligaciones de Transparencia.</i></b></p>
         </div>
 

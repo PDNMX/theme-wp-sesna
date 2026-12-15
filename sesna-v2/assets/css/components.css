@@ -161,7 +161,6 @@
     font-size: 1.125rem;
     font-weight: 700;
     color: var(--pguinda600);
-    text-transform: uppercase;
     margin-bottom: 16px;
 }
 
@@ -298,9 +297,9 @@
 }
 
 .cp-admin-date__text {
-    font-family: var(--font-montserrat);
-    font-size: 13px;
-    line-height: 1.3;
+    font-family: var(--font-noto-sans);
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
 }
 
 .cp-admin-date__text span {

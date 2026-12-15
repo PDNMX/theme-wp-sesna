@@ -22,7 +22,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_sesiones') ?></h3>
-                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 b1b">SESIONES</h4>
                   </div>
                 </div>
               </div>
@@ -34,7 +34,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"> <?= get_option('options_comite_acuerdos') ?></h3>
-                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 b1b">ACUERDOS</h4>
                   </div>
                 </div>
               </div>
@@ -45,7 +45,7 @@ get_header();
                 <div style="cursor: pointer;" class="card mb--24 shadow-sm" data-modal-target="#modal-recomendaciones">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_recomendaciones') ?></h3>
-                    <h4 class="m--0 font-weight-bold">RECOMENDACIONES</h4>
+                    <h4 class="m--0 b1b">RECOMENDACIONES</h4>
                   </div>
                 </div>
               </div>
@@ -56,7 +56,7 @@ get_header();
                 <div style="cursor: pointer;" class="card mb--24 shadow-sm" data-modal-target="#modal-exhortos">
                   <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comite_exhortos') ?></h3>
-                    <h4 class="m--0 font-weight-bold">EXHORTOS</h4>
+                    <h4 class="m--0 b1b">EXHORTOS</h4>
                   </div>
                 </div>
               </div>
@@ -114,7 +114,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_comision_sesiones') ?></h3>
-                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 b1b">SESIONES</h4>
                     </div>
                 </div>
                 </div>
@@ -126,7 +126,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"> <?= get_option('options_comision_acuerdos') ?></h3>
-                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 b1b">ACUERDOS</h4>
                     </div>
                 </div>
                 </div>
@@ -182,7 +182,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_organo_gobierno_sesiones') ?></h3>
-                    <h4 class="m--0 font-weight-bold">SESIONES</h4>
+                    <h4 class="m--0 b1b">SESIONES</h4>
                     </div>
                 </div>
                 </div>
@@ -194,7 +194,7 @@ get_header();
                 <div class="card mb--24 shadow-sm">
                     <div class="card-body">
                     <h3 class="card-title pricing-card-title"><?= get_option('options_organo_gobierno_acuerdos') ?></h3>
-                    <h4 class="m--0 font-weight-bold">ACUERDOS</h4>
+                    <h4 class="m--0 b1b">ACUERDOS</h4>
                     </div>
                 </div>
                 </div>
@@ -236,7 +236,7 @@ get_header();
    <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content" style="background-color: #fff">
          <div class="modal-header muestra--flex align-items-center justify-content-space-between p--16 border-bottom">
-            <h5 id="modalRecomendacionesTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m--0">RECOMENDACIONES</h5>
+            <h5 id="modalRecomendacionesTitle" class="modal-title sh1b color--pguinda600 m--0">RECOMENDACIONES</h5>
             <button type="button" class="boton__fantasma p--8 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
                <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
             </button>
@@ -259,7 +259,7 @@ get_header();
    <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content" style="background-color: #fff">
          <div class="modal-header muestra--flex align-items-center justify-content-space-between p--16 border-bottom">
-            <h5 id="modalExhortosTitle" style="color: var(--color-guinda, #9d2449); font-weight: 600;" class="modal-title m--0">EXHORTOS</h5>
+            <h5 id="modalExhortosTitle" class="modal-title sh1b color--pguinda600 m--0">EXHORTOS</h5>
             <button type="button" class="boton__fantasma p--8 rounded-circle" data-modal-dismiss aria-label="Cerrar modal">
                <?= sesna_render_snd_svg_icon('snd-close', 'icono--20') ?>
             </button>

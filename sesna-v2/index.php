@@ -18,6 +18,11 @@ get_header();
         if ( have_posts() ) :
             while ( have_posts() ) :
                 the_post();
+                if ( stripos( get_the_content(), '<h1' ) === false ) :
+                    ?>
+                    <h1 class="h1b patria color--pguinda600 mb--24"><?php the_title(); ?></h1>
+                    <?php
+                endif;
                 the_content();
             endwhile;
         endif;

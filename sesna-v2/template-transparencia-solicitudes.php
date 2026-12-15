@@ -13,6 +13,9 @@ get_header();
 
 
 <div class="transparenciaContainer" id="normatividadContainer">
+    <div class="contenedor">
+        <h1 class="normatividadTitulo h1b patria"><?php the_title(); ?></h1>
+    </div>
 
     <div class="contenedor" id="blogEntries">
         <img class="imagen" src="<?php if ( function_exists('the_field') ) { the_field('imagen_seccion_solicitudes', 'option'); } ?>" alt="Sección de solicitudes de información" />

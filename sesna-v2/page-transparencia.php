@@ -63,7 +63,7 @@ $tx_cards = [
 
     <!-- ── Hero Banner Transparencia ──────────────────────────── -->
     <section class="tx-banner posicion--relativa" aria-label="Banner institucional de Transparencia y acceso a la información">
-        <h1 class="oculto">Transparencia y acceso a la información</h1>
+        <h1 class="sesna-sr-only">Transparencia y acceso a la información</h1>
         <div class="tx-banner__media">
             <img src="<?= esc_url( get_template_directory_uri() . '/img/home_v2/BannerSESNA_Transparencia.jpg' ); ?>" 
                  alt="Transparencia y acceso a la información"

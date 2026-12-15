@@ -11,6 +11,7 @@
      Dimensión de referencia GOB.mx v3: 2880 × 624 px desktop
      ============================================================ -->
 <section class="sesna-banner" aria-label="Banner institucional SESNA">
+     <h1 class="sesna-sr-only">Secretaría Ejecutiva del Sistema Nacional Anticorrupción</h1>
      <picture>
           <source media="(max-width: 767px)"
                srcset="<?php echo esc_url( get_theme_file_uri( '/img/home_v2/chico_sesna.jpg' ) ); ?>">

@@ -46,9 +46,9 @@ if (!$sna_entrada_cat && !empty($sna_entrada_cats)) {
 
         <!-- Contenido -->
         <div class="flex--1-auto muestra--flex flex-direction-column texto--centro px--16 pt--24 pb--8">
-            <h3 class="sh1b">
+            <h2 class="sh1b">
                 <?php echo wp_trim_words(get_the_title(), 12, '...'); ?>
-            </h3>
+            </h2>
             <p class="b1r mb--24 sna-noticias-excerpt">
                 <?php echo wp_trim_words(get_the_excerpt(), 35, '...'); ?>
             </p>

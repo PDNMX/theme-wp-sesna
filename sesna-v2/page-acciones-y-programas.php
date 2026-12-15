@@ -128,7 +128,7 @@ $acciones_programas = [
 
                                 <!-- Cuerpo de la tarjeta -->
                                 <div class="pt--24 pb--24 px--24 texto--izquierda muestra--flex flex-direction-column flex-grow">
-                                    <h2 class="sh1b color--neutro800 mb--12" style="font-size: 20px; line-height: 1.35; min-height: 54px;">
+                                    <h2 class="sh1b color--neutro800 mb--12" style="min-height: 54px;">
                                         <?php echo esc_html( $prog['title'] ); ?>
                                     </h2>
 

@@ -152,7 +152,7 @@
 .page-pna-presupuestacion .btn-descargar-todo {
     padding: 6px 12px;
     min-height: auto;
-    font-size: 13px;
+    font-size: 0.875rem;
 }
 
 /* ── Bloque 3: Gráficas Chart.js e Instituciones ────────────── */
@@ -170,7 +170,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
+    font-size: 0.875rem;
     padding: 8px 16px;
     min-height: 44px;
 }
@@ -184,7 +184,7 @@
 }
 
 .page-pna-presupuestacion .inst-anio-btn {
-    font-size: 13px;
+    font-size: 0.875rem;
     border-radius: 6px;
     min-width: 64px;
     padding: 6px 12px;
@@ -226,7 +226,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 0.875rem;
     border-radius: 20px;
     padding: 6px 14px;
     border: 1.5px solid var(--eje-color);

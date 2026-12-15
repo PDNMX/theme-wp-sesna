@@ -176,51 +176,74 @@
    Mapeos de nuestras clases legacy a las escalas SND.
    ============================================================ */
 
-/* Escala de encabezados — aligns con SND .h0b/.h1b/.h2b */
+/* Escala base de encabezados sin clase SND (especificidad 0 vía :where para no competir con .h0*/.h1*/.h2*/.sh0*/.sh1*) */
 
-h1, .h1, [class*="titulo--xl"] {
+:where(h1), .h1, [class*="titulo--xl"] {
     font-family: var(--font-patria);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-size: 2.5rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 2.75rem;
     color: var(--neutro800);
 }
 
-h2, .h2, [class*="titulo--lg"] {
-    font-size: clamp(1.375rem, 2.5vw, 2rem);
+:where(h2), .h2, [class*="titulo--lg"] {
+    font-size: 2rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 2.75rem;
     color: var(--neutro800);
 }
 
-h3, .h3, [class*="titulo--md"] {
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
+:where(h3), .h3, [class*="titulo--md"] {
+    font-size: 1.5rem;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 2.0625rem;
     color: var(--neutro800);
 }
 
-h4, h5, h6, .h4 {
+:where(h4, h5, h6), .h4 {
     font-family: var(--font-noto-sans);
+    font-size: 1.25rem;
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.6875rem;
     color: var(--neutro800);
 }
 
-/* Texto corrido — SND .b1r */
+@media (max-width: 639.98px) {
+    :where(h1), .h1, [class*="titulo--xl"] {
+        font-size: 2rem;
+        line-height: 2.5rem;
+    }
 
-p, .b1r {
+    :where(h2), .h2, [class*="titulo--lg"] {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+
+    :where(h3), .h3, [class*="titulo--md"] {
+        font-size: 1.25rem;
+        line-height: 1.6875rem;
+    }
+
+    :where(h4, h5, h6), .h4 {
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+    }
+}
+
+/* Texto corrido base — alineado a SND B1 (sin sobrescribir .b1r oficial) */
+
+:where(p) {
     font-family: var(--font-noto-sans);
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.375rem;
 }
 
-/* Texto secundario — SND .sd */
+/* Texto secundario base — alineado a SND SD (sin sobrescribir .sd oficial) */
 
-.text-muted, .sd, small, .caption {
+.text-muted, .caption {
     font-size: 0.875rem;
     color: var(--neutro600, #767676);
-    line-height: 1.5;
+    line-height: 1.1875rem;
 }
 
 /* Títulos de sección guinda — usado en múltiples páginas */
@@ -608,10 +631,9 @@ nav.navbar .container {
 }
 
 .sna-noticias-date-month {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    line-height: 1.1875rem;
 }
 
 .sna-noticias-title {
@@ -812,9 +834,9 @@ nav.navbar .container {
     background-color: var(--principal);
     color: var(--neutro100);
     font-family: var(--font-noto-sans, 'Noto Sans', sans-serif);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.1875rem;
     padding: 4px 12px;
     border-radius: 100px;
     z-index: 2;
@@ -1254,10 +1276,11 @@ nav.navbar .container {
 }
 
 .qh-video-fake-thumbnail h3 {
-    font-family: var(--font-gmx); /* Excepción: Este sí es un titular interno del video */
+    font-family: var(--font-patria); /* Titular interno del video */
     color: var(--color-burgundi);
     font-weight: 700;
-    font-size: 20px;
+    font-size: 1.25rem;
+    line-height: 1.6875rem;
 }
 
 .qh-video-fake-controls {
@@ -2324,23 +2347,22 @@ select.tx-comite-filter-control:disabled {
 }
 
 .page-pna .pna-wheel-center__title {
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
 }
 
 .page-pna .pna-wheel-center__desc {
-    font-size: 8px;
-    line-height: 1.2;
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
 }
 
 .page-pna .pna-eje-badge {
     color: #ffffff;
     font-weight: 700;
-    font-size: 10px;
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
     padding: 3px 8px;
     border-radius: 4px;
-    text-transform: uppercase;
     white-space: nowrap;
 }
 

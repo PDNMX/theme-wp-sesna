@@ -30,7 +30,7 @@ function print_empty_content()
     <div class="scrollbar scrollbar-primary" id="tableContainer">
         <div class="reticulaGrid__12">
             <div class="columna__12 text-center">
-                <p style="margin: 20px 0; color: #888; font-size: 1.2rem">
+                <p class="sh1r color--neutro600 my--24">
                     No hay documentos disponibles en esta sección.
                 </p>
             </div>
@@ -83,14 +83,14 @@ function print_nav_tab($id, $icon, $text, $isActive = false)
     $activeClass = $isActive ? 'active' : '';
 ?>
     <li class="nav-item" style="flex: 1">
-        <a class="nav-link <?php echo $activeClass; ?>"
+        <a class="nav-link sdsb <?php echo $activeClass; ?>"
             id="<?php echo $id; ?>-tab"
             data-tab-target="#<?php echo $id; ?>"
             href="#<?php echo $id; ?>"
             role="tab"
             aria-controls="<?php echo $id; ?>"
             aria-selected="<?php echo $isActive ? 'true' : 'false'; ?>"
-            style="display: flex; align-items: center; justify-content: center; font-size: 0.85rem; height: 60px; padding: 5px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            style="display: flex; align-items: center; justify-content: center; height: 60px; padding: 5px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
             <?php if ($icon): ?>
                 <?php echo sesna_render_snd_svg_icon($icon, 'icono--16 me-2'); ?>
             <?php endif; ?>
@@ -281,7 +281,7 @@ $documentos = [
 <div style="background-color: #54565a; position: relative; z-index: 10; padding: 80px 0; background-image: url('/wp-content/themes/sesna-300819-2/img/pna/banner.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
     <div class="muestra--flex align-items-center justify-content-center texto--centro">
         <div style="padding: 20px; background-color: rgba(0, 0, 0, 0.5); border-radius: 10px;">
-            <h1 class="h1b patria" style="color: #fff; max-width: 660px; margin: 0 auto; line-height: 1.4; font-size: 2.5rem; font-weight: bold;">
+            <h1 class="h1b patria color--neutro100 mb--0" style="max-width: 660px; margin: 0 auto;">
                 <span style="color: #c22521">R</span>ecursos <br />
                 <span style="color: #c22521">H</span>umanos
             </h1>
@@ -389,16 +389,16 @@ $documentos = [
                 <!-- Submenú IGG -->
                 <ul class="nav nav-tabs muestra--flex justify-content-space-between flex-wrap-wrap" role="tablist" style="margin-bottom: 5px; padding: 0">
                     <li class="nav-item" style="flex: 1">
-                        <a class="nav-link active" id="informe-gestion-tab" data-tab-target="#informe-gestion" href="#informe-gestion" role="tab"
+                        <a class="nav-link sdsb active" id="informe-gestion-tab" data-tab-target="#informe-gestion" href="#informe-gestion" role="tab"
                             aria-controls="informe-gestion" aria-selected="true"
-                            style="display: flex; align-items: center; justify-content: center; font-size: 0.8rem; height: 50px; padding: 0 2px; text-align: center;">
+                            style="display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 2px; text-align: center;">
                             <span>Informe de Gestión</span>
                         </a>
                     </li>
                     <li class="nav-item" style="flex: 1">
-                        <a class="nav-link" id="memorias-documentales-tab" data-tab-target="#memorias-documentales" href="#memorias-documentales" role="tab"
+                        <a class="nav-link sdsb" id="memorias-documentales-tab" data-tab-target="#memorias-documentales" href="#memorias-documentales" role="tab"
                             aria-controls="memorias-documentales" aria-selected="false"
-                            style="display: flex; align-items: center; justify-content: center; font-size: 0.8rem; height: 50px; padding: 0 2px; text-align: center;">
+                            style="display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 2px; text-align: center;">
                             <span>Memorias Documentales</span>
                         </a>
                     </li>
@@ -447,9 +447,9 @@ $documentos = [
                 <!-- Submenú CPC -->
                 <ul class="nav nav-tabs muestra--flex justify-content-space-between flex-wrap-wrap" role="tablist" style="margin-bottom: 5px; padding: 0">
                     <li class="nav-item" style="flex: 1">
-                        <a class="nav-link active" id="informes-mensuales-tab" data-tab-target="#informes-mensuales" href="#informes-mensuales" role="tab"
+                        <a class="nav-link sdsb active" id="informes-mensuales-tab" data-tab-target="#informes-mensuales" href="#informes-mensuales" role="tab"
                             aria-controls="informes-mensuales" aria-selected="true"
-                            style="display: flex; align-items: center; justify-content: center; font-size: 0.8rem; height: 50px; padding: 0 2px; text-align: center;">
+                            style="display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 2px; text-align: center;">
                             <span>Informes Mensuales de Actividades</span>
                         </a>
                     </li>

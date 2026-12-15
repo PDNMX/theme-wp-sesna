@@ -26,9 +26,9 @@ get_header();
 
                 <!-- Izquierda: texto -->
                 <div class="columna__12 columna__8--md columna__6--lg position-relative z-1">
-                    <span class="vp-hero__badge mb--8 fw-bold">Herramienta Especializada</span>
+                    <span class="vp-hero__badge mb--8 sh0b">Herramienta Especializada</span>
                     <h1 class="h1b patria color--pguinda900">Generador de muestras aleatorio</h1>
-                    <p class="vp-hero__subtitle mb--16">Verificación patrimonial</p>
+                    <p class="vp-hero__subtitle sh1b mb--16">Verificación patrimonial</p>
                     <div class="hero-separator"></div>
                     <p class="sh1r">Herramienta para apoyar ejercicios de verificación patrimonial mediante la generación automatizada de muestras, con base en criterios técnicos y parámetros normativos.</p>
                 </div>
@@ -63,7 +63,7 @@ get_header();
                         <?= sesna_render_snd_svg_icon('snd-tag', 'icono--24') ?>
                     </div>
                     <div class="vp-func-item__text">
-                        <h5 class="vp-func-item__title">Generación automatizada</h5>
+                        <h3 class="vp-func-item__title b1b">Generación automatizada</h3>
                         <p class="vp-func-item__desc">Realiza muestreos aleatorios simples con base en parámetros definidos y criterios normativos.</p>
                     </div>
                 </div>
@@ -75,7 +75,7 @@ get_header();
                         <?= sesna_render_snd_svg_icon('snd-security', 'icono--24') ?>
                     </div>
                     <div class="vp-func-item__text">
-                        <h5 class="vp-func-item__title">Apoyo a la verificación</h5>
+                        <h3 class="vp-func-item__title b1b">Apoyo a la verificación</h3>
                         <p class="vp-func-item__desc">Facilita la identificación de casos para la verificación patrimonial y de intereses.</p>
                     </div>
                 </div>
@@ -87,7 +87,7 @@ get_header();
                         <?= sesna_render_snd_svg_icon('snd-document', 'icono--24') ?>
                     </div>
                     <div class="vp-func-item__text">
-                        <h5 class="vp-func-item__title">Criterios técnicos</h5>
+                        <h3 class="vp-func-item__title b1b">Criterios técnicos</h3>
                         <p class="vp-func-item__desc">Basado en lineamientos normativos y metodologías estandarizadas.</p>
                     </div>
                 </div>

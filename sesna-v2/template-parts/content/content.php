@@ -17,7 +17,7 @@
             <?php get_template_part( 'template-parts/content/categories' ); ?> 
 
             </div>
-            <h1 class="tituloEntry"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h1>
+            <h2 class="tituloEntry sh0b"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
             <p class="descripcionEntry"><?php the_excerpt(); ?></p>
 
             <?php if( in_array(get_post_type(), ['normatividad', 'faqs']) ): ?>

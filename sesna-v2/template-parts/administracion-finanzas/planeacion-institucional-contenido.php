@@ -86,7 +86,7 @@ $pi_hclass       = $pi_is_dashboard ? 'h2b' : 'h1b';
                         ?>
                         <div class="fin-doc-row pna-doc-row" data-cf-search="<?php echo $search_attr; ?>">
                             <div class="fin-doc-left">
-                                <h3 class="b1r color--neutro800 mb--0 fin-doc-label"><?php echo esc_html( $doc['label'] ); ?></h3>
+                                <h2 class="b1r color--neutro800 mb--0 fin-doc-label"><?php echo esc_html( $doc['label'] ); ?></h2>
                             </div>
                             <div class="fin-doc-action">
                                 <?php if ( ! empty( $doc['disponible'] ) ) : ?>

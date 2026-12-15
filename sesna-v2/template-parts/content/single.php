@@ -51,9 +51,9 @@ $prensa_title  = $posts_page_id ? get_the_title($posts_page_id) : 'Noticias y ac
                     <!-- Archivos adjuntos (ACF) -->
                     <?php if ( function_exists( 'have_rows' ) && have_rows( 'files' ) ) : ?>
                         <div class="sesna-single-files">
-                            <h3 class="sesna-single-files__title sh1b patria color--pguinda600 mb--12">
+                            <h2 class="sesna-single-files__title sh1b patria color--pguinda600 mb--12">
                                 <?= sesna_render_snd_svg_icon('snd-document--import', 'icono--20 mr--8') ?>Documentos adjuntos
-                            </h3>
+                            </h2>
                             <ul class="sesna-single-files__list list-unstyled mb--0">
                                 <?php while ( have_rows( 'files' ) ) : the_row(); ?>
                                     <li class="sesna-single-files__item mb--8">
@@ -73,7 +73,7 @@ $prensa_title  = $posts_page_id ? get_the_title($posts_page_id) : 'Noticias y ac
 
                     <!-- Compartir -->
                     <div class="sesna-single-share">
-                        <span class="sesna-single-share__label b2sb color--neutro600">Compartir</span>
+                        <span class="sesna-single-share__label sdsb color--neutro600">Compartir</span>
                         <a href="https://www.facebook.com/sharer.php?u=<?= urlencode( get_the_permalink() ) ?>"
                            onclick="window.open(this.href,'_blank','width=600,height=700'); return false;"
                            class="sesna-single-share__btn sesna-single-share__btn--fb"

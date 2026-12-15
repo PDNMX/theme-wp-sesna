@@ -6,36 +6,76 @@
  * El orden relativo original de las reglas se conserva dentro de cada archivo.
  */
 
-/* Tipografía SESNA
-   - Patria: la declara snd-guinda.css v1.1.0 (@font-face → /snd/v1.1.0/fuentes/).
-     No redeclarar aquí: main.css carga después y sustituiría la fuente oficial.
-   - Noto Sans: autohospedada (OFL). Pendiente de revisión: v1.1.0 ya publica
-     la fuente variable (100–900, normal e itálica) en /snd/v1.1.0/fuentes/. */
+/* Tipografía SESNA — Homologada 100% a SND v1.0.0
+   - Patria y Noto Sans (variable 100–900, normal e itálica) se cargan desde
+     snd-guinda.css (CDN oficial). No se redeclaran @font-face locales para
+     no sombrear los pesos 500/800/itálica de la fuente variable oficial. */
 
-@font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-
-@font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-
-@font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-
-/* Fix bug CSS oficial SND: el selector real que vincula la tipografía Patria es
-   [class*="__patria"], no la clase .patria documentada en el PDF — por eso .patria
-   sola no pinta la fuente en el CDN oficial. Hallazgo verificado en vivo (rama
-   snd-migracion), portado aquí al reconciliar snd-dev. */
-
-.patria {
-    font-family: 'Patria', serif !important;
-}
-
-/* Gap de snd-guinda.css: los tamaños de .h1b.patria/.h2b.patria/.h3b.patria...
-   (3.25rem–3.5rem) no traen reducción para Móvil (pestaña DISEÑO incompleta
-   en el CDN). Un título de una sola palabra larga sin espacios para partir
-   (ej. "Pronunciamientos") fuerza un ancho mínimo mayor al viewport y rompe
-   el layout completo en móvil. Se permite partir la palabra como último
-   recurso — no cambia tamaño, peso ni color tipográfico oficial. */
+/* Gap de snd-guinda.css: un título Patria de una sola palabra larga sin espacios
+   (ej. "Pronunciamientos") puede exceder el viewport en móvil. Se permite partir
+   la palabra como último recurso — no cambia tamaño, peso ni color oficial. */
 
 .patria {
     overflow-wrap: anywhere;
+}
+
+/* Accesibilidad: encabezado o etiqueta solo para lectores de pantalla y SEO */
+
+.sesna-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Gap responsivo móvil de snd-guinda.css (estilos/tipografia.md):
+   snd-guinda.css no incluye @media para Móvil (< 640px). La norma SND establece:
+   - Límite de tamaño máximo en móvil: H2 (32px / 2rem)
+   - Límite de tamaño mínimo en móvil: SD (14px / 0.875rem); XSD es solo escritorio */
+
+@media (max-width: 639.98px) {
+    .h0b, .h0bl, .h0m, .h0r, .h0sb,
+    .h1b.patria, .h1r.patria {
+        font-size: 2rem;
+        line-height: 2.5rem;
+    }
+
+    .h1b, .h1bl, .h1m, .h1r, .h1sb,
+    .h2b.patria, .h2r.patria {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+    }
+
+    .h2b, .h2bl, .h2m, .h2r, .h2sb,
+    .h3b.patria, .h3r.patria {
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+
+    .h4b.patria, .h4r.patria {
+        font-size: 1.375rem;
+        line-height: 1.875rem;
+    }
+
+    .h5b.patria, .h5r.patria {
+        font-size: 1.25rem;
+        line-height: 1.6875rem;
+    }
+
+    .h6b.patria, .h6r.patria {
+        font-size: 1.125rem;
+        line-height: 1.5rem;
+    }
+
+    .xsd, .xsdb, .xsdbl, .xsdm, .xsdr, .xsdsb {
+        font-size: 0.875rem;
+        line-height: 1.1875rem;
+    }
 }
 
 /* Gap de snd-guinda.css: .ruta__lista es flex nowrap por defecto. Cualquier
@@ -450,13 +490,10 @@ nav.menu-container a.menu-btn {
     /* Sub-navbar — pguinda950 del SND */
     --color-subnav:          var(--pguinda950, #4A0C26);
 
-    /* Tipografía — solo Noto Sans y Patria (SND v1 permitidas).
+    /* Tipografía — solo Noto Sans y Patria (SND v1.0.0 permitidas).
        Ambas ya vienen con @font-face desde snd-guinda.css (CDN) — no requieren import propio. */
     --font-patria:    'Patria', serif;
     --font-noto-sans: 'Noto Sans', sans-serif;
-    /* Montserrat y GMX: nombres legacy de v3, mapeados a las fuentes SND permitidas */
-    --font-montserrat: var(--font-noto-sans);
-    --font-gmx:        var(--font-patria);
 
     /* Color de texto */
     --text-color-main: var(--neutro800, #161A1D);
@@ -498,9 +535,8 @@ body {
     font-family: var(--font-noto-sans);
     color: var(--text-color-main);
     background-color: var(--neutro200, #F9F9F9);
-    font-size: 18px;
-    /* Tamaño estandarizado */
-    line-height: 1.428;
+    font-size: 1rem;
+    line-height: 1.375rem;
     margin-top: 0 !important;
     overflow-x: hidden;
     /* Tarea 12: Sticky Footer Flexbox setup */
@@ -509,36 +545,27 @@ body {
     min-height: 100vh;
 }
 
-/* Tamaño mínimo permitido por accesibilidad */
+/* Detalle mínimo permitido (SND SD: 14px / 0.875rem) */
 
 small,
 .small {
-    font-size: 16px !important;
+    font-size: 0.875rem;
+    line-height: 1.1875rem;
 }
 
-/* Encabezados principales Web
-   h2 y h3 se quitaron de este grupo: el SND solo aplica Patria vía
-   [class*="__patria"]/.patria (opt-in explícito), no por defecto en cada
-   encabezado. h1 se queda porque el único <h1> real de cada página ya
-   necesita Patria casi siempre (title del hero) — se revisa cuando toque
-   auditar encabezados fuera del home. */
+/* Encabezados base: color neutro800 oficial; Patria se aplica vía .patria (opt-in SND) */
 
-h1,
+:where(h1, h2, h3, h4, h5, h6) {
+    color: var(--text-color-main);
+}
+
 .font-patria {
     font-family: var(--font-patria);
-    color: var(--text-color-main);
-}
-
-h2,
-h3 {
-    color: var(--text-color-main);
 }
 
 /* SND Fase 4 — Módulo 4: page-como-vamos.php tenía 3 <h1> "¿Cómo vamos?" repetidos
-   más 9 <h1> de números de tarjeta, todos sin tamaño propio (heredaban el default
-   de <h1> del navegador, 30.72px/700). Al bajar su nivel semántico (h1→h2/h3) para
-   dejar un solo <h1> real por página, fijamos aquí el tamaño por CLASE —no por
-   etiqueta— para que el cambio de jerarquía no altere el estilo visual. */
+   más 9 <h1> de números de tarjeta. Al bajar su nivel semántico (h1→h2/h3) para
+   dejar un solo <h1> real por página, fijamos aquí el tamaño por CLASE. */
 
 .title-vamos,
 .pricing-card-title {
@@ -546,16 +573,12 @@ h3 {
     font-weight: 700;
 }
 
-/* Documentación Oficial / Textos corridos oficiales */
-
-.font-montserrat {
-    font-family: var(--font-montserrat);
-}
-
-/* Firmas y Títulos oficiales (Estrictamente prohibido en cuerpo) */
-
-.font-gmx {
-    font-family: var(--font-gmx);
+@media (max-width: 639.98px) {
+    .title-vamos,
+    .pricing-card-title {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+    }
 }
 
 /* ------------------------------------------------------------
