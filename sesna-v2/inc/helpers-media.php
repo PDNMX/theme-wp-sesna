@@ -311,11 +311,38 @@ function sesna_get_media_attachment_url( $filename, $fallback_path = '' ) {
  * @return string ID del video, o cadena vacía si no se reconoce el formato.
  */
 function sesna_get_youtube_id( $url ) {
+    $url = trim( (string) $url );
     if ( empty( $url ) ) {
         return '';
     }
-    if ( preg_match( '#(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', $url, $matches ) ) {
-        return $matches[1];
+
+    $parts = wp_parse_url( $url );
+    if ( empty( $parts['host'] ) ) {
+        return '';
     }
+    $host = strtolower( $parts['host'] );
+    $path = isset( $parts['path'] ) ? trim( $parts['path'], '/' ) : '';
+
+    // youtu.be/ID (acepta subdominios y segmentos extra después del ID).
+    if ( strpos( $host, 'youtu.be' ) !== false ) {
+        $segments = explode( '/', $path );
+        return $segments[0] ?: '';
+    }
+
+    // youtube.com / youtube-nocookie.com, con o sin subdominio (www., m., etc.).
+    if ( strpos( $host, 'youtube.com' ) !== false || strpos( $host, 'youtube-nocookie.com' ) !== false ) {
+        // watch?v=ID (el parámetro v puede venir en cualquier posición, ej. ?si=...&v=ID&feature=...).
+        if ( ! empty( $parts['query'] ) ) {
+            parse_str( $parts['query'], $query );
+            if ( ! empty( $query['v'] ) ) {
+                return $query['v'];
+            }
+        }
+        // embed/ID, shorts/ID, live/ID, v/ID
+        if ( preg_match( '#(?:embed|shorts|live|v)/([A-Za-z0-9_-]{11})#', $path, $matches ) ) {
+            return $matches[1];
+        }
+    }
+
     return '';
 }
